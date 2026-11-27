@@ -1,0 +1,84 @@
+/* src/styles/sections/skills.css */
+.skills-categories {
+  display: grid;
+  gap: 2.25rem;
+}
+
+.skill-category-block {
+  background: var(--color-bg-card);
+  border: var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 2rem;
+}
+
+.skill-category-header {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+  padding-bottom: 0.9rem;
+  border-bottom: var(--border-subtle);
+}
+
+.skill-category-header i {
+  color: var(--color-accent-secondary);
+  font-size: 1.15rem;
+}
+
+.skill-category-header h3 {
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
+  gap: 1rem;
+}
+
+.skill-card {
+  background: rgba(255, 255, 255, 0.025);
+  border: var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 1.1rem 1.15rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  transition: border-color var(--transition-fast), background var(--transition-fast), transform var(--transition-fast);
+}
+
+.skill-card:hover {
+  background: var(--color-bg-card-hover);
+  border-color: rgba(99, 102, 241, 0.45);
+  transform: translateY(-2px);
+}
+
+.skill-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.skill-name-wrap {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-weight: 600;
+  font-size: 0.96rem;
+}
+
+.skill-tier {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  padding: 0.2rem 0.55rem;
+  border-radius: var(--radius-full);
+  background: rgba(6, 182, 212, 0.12);
+  color: var(--color-accent-secondary);
+  white-space: nowrap;
+}
+
+.skill-context {
+  font-size: 0.83rem;
+  color: var(--color-text-secondary);
+}

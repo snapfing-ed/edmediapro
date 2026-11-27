@@ -1,0 +1,81 @@
+﻿// api/chat.js
+import { resumeContext } from '../src/data/resume-context.js';
+
+export default async function handler(req, res) {
+  res.setHeader('Access-Control-Allow-Origin', '*');
+  res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS');
+  res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
+
+  if (req.method === 'OPTIONS') {
+    return res.status(200).end();
+  }
+
+  if (req.method !== 'POST') {
+    return res.status(405).json({ error: 'Method not allowed. Use POST.' });
+  }
+
+  const apiKey = process.env.GEMINI_API_KEY;
+  if (!apiKey) {
+    return res.status(500).json({
+      error: 'GEMINI_API_KEY is not configured in environment variables.'
+    });
+  }
+
+  try {
+    const { message, history = [] } = req.body || {};
+    const cleanMessage = String(message || '').trim();
+
+    if (!cleanMessage) {
+      return res.status(400).json({ error: 'Message is required.' });
+    }
+
+    if (cleanMessage.length > 1000) {
+      return res.status(400).json({ error: 'Message exceeds 1000 character limit.' });
+    }
+
+    // Format recent conversation turns for Gemini generateContent
+    const contents = [
+      ...history.slice(-6).map((turn) => ({
+        role: turn.role === 'model' ? 'model' : 'user',
+        parts: [{ text: String(turn.text || '').slice(0, 1000) }]
+      })),
+      {
+        role: 'user',
+        parts: [{ text: cleanMessage }]
+      }
+    ];
+
+    const geminiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`;
+
+    const upstream = await fetch(geminiUrl, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        systemInstruction: {
+          parts: [{ text: resumeContext }]
+        },
+        contents,
+        generationConfig: {
+          temperature: 0.4,
+          maxOutputTokens: 450
+        }
+      })
+    });
+
+    const data = await upstream.json();
+
+    if (!upstream.ok) {
+      const msg = data?.error?.message || 'Upstream Gemini API error.';
+      return res.status(upstream.status).json({ error: msg });
+    }
+
+    const reply =
+      data?.candidates?.[0]?.content?.parts?.[0]?.text ||
+      'I could not generate a response right now. Please contact Edward directly at edmediapro07@gmail.com.';
+
+    return res.status(200).json({ reply });
+  } catch (err) {
+    console.error('Chat API error:', err);
+    return res.status(500).json({ error: 'Internal server error processing chat request.' });
+  }
+}

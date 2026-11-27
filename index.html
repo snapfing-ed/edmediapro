@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Edward Jr. Kasongo | Full-Stack Developer &amp; Creative Designer</title>
+  <meta name="description" content="Portfolio of Edward Jr. Kasongo — Computer Science student at Mulungushi University, Full-Stack Developer, and Founder of ED MEDIA PRO.">
+
+  <!-- Open Graph / Social Share Preview -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Edward Jr. Kasongo | Full-Stack Developer &amp; Creative Designer">
+  <meta property="og:description" content="Building scalable web applications, desktop systems, and brand identities through ED MEDIA PRO.">
+  <meta property="og:image" content="public/og-banner.png">
+
+  <!-- Favicon -->
+  <link rel="icon" href="public/favicon.ico" type="image/x-icon">
+
+  <!-- Fonts & Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+
+  <!-- Modular Stylesheet -->
+  <link rel="stylesheet" href="src/styles/main.css">
+</head>
+<body>
+  <!-- Ambient Background Effects -->
+  <canvas id="particleCanvas" aria-hidden="true"></canvas>
+  <div id="cursorGlow" aria-hidden="true"></div>
+
+  <!-- Navigation -->
+  <header class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="#hero" class="nav-brand">
+        <span class="brand-badge">ED</span>
+        <span>Edward Jr. Kasongo</span>
+      </a>
+
+      <button
+        type="button"
+        class="nav-toggle"
+        id="navToggle"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        aria-controls="navLinks"
+      >
+        <i class="fas fa-bars" aria-hidden="true"></i>
+      </button>
+
+      <nav class="nav-links" id="navLinks" aria-label="Primary Navigation">
+        <a href="#about" class="nav-link">About</a>
+        <a href="#skills" class="nav-link">Skills</a>
+        <a href="#projects" class="nav-link">Projects</a>
+        <a href="#credentials" class="nav-link">Credentials</a>
+        <a href="#contact" class="nav-link">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero" id="hero">
+      <div class="section-container hero-grid">
+        <div class="hero-content">
+          <div class="hero-status">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span>Open to Internships, Dev Projects &amp; Brand Commissions</span>
+          </div>
+
+          <h1 class="hero-title">
+            Hi, I'm <span class="gradient-text">Edward Jr. Kasongo</span>
+          </h1>
+
+          <p class="hero-typing-row">
+            <span id="typingText">Full-Stack Developer</span><span class="typing-cursor" aria-hidden="true"></span>
+          </p>
+
+          <p class="hero-bio">
+            Computer Science student at Mulungushi University, software builder, and founder of
+            <strong>ED MEDIA PRO</strong> — bridging clean system architecture with bold visual storytelling.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#projects" class="btn btn-primary">
+              <i class="fas fa-rocket" aria-hidden="true"></i> View My Work
+            </a>
+            <a href="public/resume-edward-kasongo.pdf" download class="btn btn-secondary">
+              <i class="fas fa-download" aria-hidden="true"></i> Download CV
+            </a>
+            <a href="#contact" class="btn btn-secondary">
+              <i class="fas fa-paper-plane" aria-hidden="true"></i> Let's Talk
+            </a>
+          </div>
+
+          <div class="hero-stats">
+            <div>
+              <span class="stat-value" data-count="20">20+</span>
+              <span class="stat-label">Clients Served</span>
+            </div>
+            <div>
+              <span class="stat-value" data-count="6">6+</span>
+              <span class="stat-label">Major Projects</span>
+            </div>
+            <div>
+              <span class="stat-value" data-count="3">3+</span>
+              <span class="stat-label">Years Experience</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <figure class="profile-frame">
+            <img
+              src="src/assets/images/profile/jr.webp"
+              alt="Portrait of Edward Jr. Kasongo"
+              width="360"
+              height="450"
+            >
+            <figcaption class="profile-caption">
+              <strong>ED MEDIA PRO</strong> &bull; Software &amp; Visual Media
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="section" id="about">
+      <div class="section-container">
+        <div class="section-header" data-animate>
+          <span class="section-eyebrow">About Me</span>
+          <h2 class="section-title">Engineering Logic Meets Creative Design</h2>
+          <p class="section-subtitle">
+            Building practical digital solutions for Zambian communities and organizations while growing an independent media brand.
+          </p>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-narrative" data-animate>
+            <p>
+              I am pursuing a <strong>BSc in Computer Science at Mulungushi University</strong> in Zambia, focusing on full-stack web engineering, relational database design, desktop Java systems, and applied AI integration.
+            </p>
+            <p>
+              Alongside software development, I lead <strong>ED MEDIA PRO</strong>, where I have delivered brand identities, event campaigns, book launch promos, and digital visuals for over 20 clients.
+            </p>
+            <p>
+              Whether architecting an agricultural platform for the ZAMREN Hackathon or designing a commercial campaign, I focus on clarity, usability, and real-world impact.
+            </p>
+          </div>
+
+          <div class="about-pillars" data-animate>
+            <article class="pillar-card">
+              <div class="pillar-icon"><i class="fas fa-compass" aria-hidden="true"></i></div>
+              <h3>My Aim</h3>
+              <p>
+                To become a well-rounded software engineer and creative director solving real-world problems with reliable digital tools while scaling ED MEDIA PRO into a recognized media brand.
+              </p>
+            </article>
+
+            <article class="pillar-card">
+              <div class="pillar-icon"><i class="fas fa-lightbulb" aria-hidden="true"></i></div>
+              <h3>My Mission</h3>
+              <p>
+                Using creativity, technology, and faith to transform ideas into meaningful user experiences and inspire young builders across Zambia.
+              </p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills Section (Populated by src/js/render.js) -->
+    <section class="section" id="skills">
+      <div class="section-container">
+        <div class="section-header" data-animate>
+          <span class="section-eyebrow">Capabilities</span>
+          <h2 class="section-title">Technical &amp; Creative Stack</h2>
+          <p class="section-subtitle">
+            Tools and technologies organized by domain and real project application.
+          </p>
+        </div>
+
+        <div id="skillsContent" class="skills-categories" data-animate></div>
+      </div>
+    </section>
+
+    <!-- Projects Section (Populated by src/js/render.js) -->
+    <section class="section" id="projects">
+      <div class="section-container">
+        <div class="section-header" data-animate>
+          <span class="section-eyebrow">Selected Work</span>
+          <h2 class="section-title">Featured Projects &amp; Design Portfolio</h2>
+          <p class="section-subtitle">
+            Full-stack platforms, Java desktop applications, system architectures, and ED MEDIA PRO campaigns.
+          </p>
+        </div>
+
+        <div class="project-filters" role="group" aria-label="Filter projects by category">
+          <button type="button" class="filter-btn active" data-filter="all">All Work</button>
+          <button type="button" class="filter-btn" data-filter="fullstack">Full-Stack &amp; Systems</button>
+          <button type="button" class="filter-btn" data-filter="desktop">Desktop Apps</button>
+          <button type="button" class="filter-btn" data-filter="design">ED MEDIA PRO</button>
+        </div>
+
+        <div id="projectsGrid" class="projects-grid"></div>
+      </div>
+    </section>
+
+    <!-- Education & Certifications (Populated by src/js/render.js) -->
+    <section class="section" id="credentials">
+      <div class="section-container">
+        <div class="section-header" data-animate>
+          <span class="section-eyebrow">Background</span>
+          <h2 class="section-title">Education, Hackathons &amp; Credentials</h2>
+        </div>
+
+        <div id="certGrid" class="cert-grid" data-animate></div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section" id="contact">
+      <div class="section-container">
+        <div class="section-header" data-animate>
+          <span class="section-eyebrow">Get In Touch</span>
+          <h2 class="section-title">Let's Build Something Meaningful</h2>
+          <p class="section-subtitle">
+            Reach out for software development roles, collaborations, or ED MEDIA PRO design inquiries.
+          </p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-card" data-animate>
+            <div class="contact-item">
+              <div class="contact-item-meta">
+                <i class="fas fa-envelope" aria-hidden="true"></i>
+                <div>
+                  <span class="contact-label">Email</span>
+                  <a href="mailto:edmediapro07@gmail.com" class="contact-value" id="emailAddress">
+                    edmediapro07@gmail.com
+                  </a>
+                </div>
+              </div>
+              <button type="button" class="copy-btn" id="copyEmailBtn">
+                <i class="fas fa-copy" aria-hidden="true"></i> Copy
+              </button>
+            </div>
+
+            <div class="contact-item">
+              <div class="contact-item-meta">
+                <i class="fas fa-phone" aria-hidden="true"></i>
+                <div>
+                  <span class="contact-label">Phone / WhatsApp</span>
+                  <a href="tel:+260775948814" class="contact-value">+260 775 948 814</a>
+                </div>
+              </div>
+            </div>
+
+            <div class="contact-item">
+              <div class="contact-item-meta">
+                <i class="fas fa-location-dot" aria-hidden="true"></i>
+                <div>
+                  <span class="contact-label">Location</span>
+                  <span class="contact-value">Mulungushi University, Kabwe, Zambia</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="social-links" aria-label="Social Media Links">
+              <a
+                href="https://www.linkedin.com/in/edward-jr-kasongo-b0a852259"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="social-link"
+                aria-label="LinkedIn Profile"
+              >
+                <i class="fab fa-linkedin-in" aria-hidden="true"></i>
+              </a>
+              <a
+                href="https://www.instagram.com/edwardjrkasongo"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="social-link"
+                aria-label="Instagram Profile"
+              >
+                <i class="fab fa-instagram" aria-hidden="true"></i>
+              </a>
+              <a
+                href="https://github.com/AstroTechZM"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="social-link"
+                aria-label="GitHub Profile"
+              >
+                <i class="fab fa-github" aria-hidden="true"></i>
+              </a>
+            </div>
+          </div>
+
+          <form class="contact-form" id="contactForm" data-animate>
+            <div class="form-group">
+              <label for="senderName">Your Name</label>
+              <input type="text" id="senderName" name="name" class="form-control" placeholder="Jane Banda" required>
+            </div>
+
+            <div class="form-group">
+              <label for="senderEmail">Email Address</label>
+              <input type="email" id="senderEmail" name="email" class="form-control" placeholder="jane@example.com" required>
+            </div>
+
+            <div class="form-group">
+              <label for="senderSubject">Inquiry Type</label>
+              <input type="text" id="senderSubject" name="subject" class="form-control" placeholder="Web Development / ED MEDIA PRO Branding" required>
+            </div>
+
+            <div class="form-group">
+              <label for="senderMessage">Message</label>
+              <textarea id="senderMessage" name="message" class="form-control" placeholder="Tell me about your project or opportunity..." required></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary" id="contactSubmitBtn">
+              <i class="fas fa-paper-plane" aria-hidden="true"></i> Send Message
+            </button>
+            <p class="form-feedback" id="formFeedback" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <p>&copy; <span id="currentYear">2026</span> Edward Jr. Kasongo &bull; ED MEDIA PRO. All rights reserved.</p>
+      <p>Built with modular HTML5, CSS3 &amp; ES Modules.</p>
+    </div>
+  </footer>
+
+  <!-- Lightbox Modal for ED MEDIA PRO Design Gallery -->
+  <div class="modal-backdrop" id="galleryModal" role="dialog" aria-modal="true" aria-labelledby="galleryModalTitle">
+    <div class="modal-dialog">
+      <button type="button" class="modal-close" id="closeGalleryModal" aria-label="Close gallery">
+        <i class="fas fa-times" aria-hidden="true"></i>
+      </button>
+      <h3 id="galleryModalTitle">ED MEDIA PRO — Campaign Gallery</h3>
+      <div id="galleryModalBody"></div>
+    </div>
+  </div>
+
+  <!-- Floating AI Resume Assistant Mount (Wired in Module 4) -->
+  <div id="aiChatWidget"></div>
+
+  <!-- ES Module Entry Point -->
+  <script type="module" src="src/js/main.js"></script>
+</body>
+</html>
