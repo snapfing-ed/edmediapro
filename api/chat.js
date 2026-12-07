@@ -47,7 +47,9 @@ export default async function handler(req, res) {
 
     const geminiUrl = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent';
 
-    const upstream = await fetch(geminiUrl, {
+    let upstream;
+    for (let attempt = 0; attempt < 2; attempt++) {
+      upstream = await fetch(geminiUrl, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -60,10 +62,14 @@ export default async function handler(req, res) {
         contents,
         generationConfig: {
           temperature: 0.4,
-          maxOutputTokens: 700
+          maxOutputTokens: 1200
         }
       })
     });
+
+      if (upstream.status !== 429 && upstream.status !== 503) break;
+      if (attempt === 0) await new Promise((r) => setTimeout(r, 1200));
+    }
 
     const data = await upstream.json();
 

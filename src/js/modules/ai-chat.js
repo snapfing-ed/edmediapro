@@ -83,10 +83,31 @@ export function initAIChat() {
     if (e.key === 'Escape' && panel.classList.contains('open')) setOpen(false);
   });
 
+  const renderFormattedText = (container, text) => {
+    container.replaceChildren();
+    const cleaned = String(text || '').replace(/^#{1,4}\s+/gm, '');
+    const lines = cleaned.split('\n');
+
+    lines.forEach((line, idx) => {
+      if (idx > 0) container.appendChild(document.createElement('br'));
+      const normalized = line.replace(/^\s*[\*\-]\s+/, '• ');
+      const parts = normalized.split(/(\*\*[^*]+\*\*)/g);
+      parts.forEach((part) => {
+        if (part.startsWith('**') && part.endsWith('**') && part.length > 4) {
+          const strong = document.createElement('strong');
+          strong.textContent = part.slice(2, -2);
+          container.appendChild(strong);
+        } else {
+          container.appendChild(document.createTextNode(part));
+        }
+      });
+    });
+  };
+
   const appendMessage = (role, text) => {
     const div = document.createElement('div');
     div.className = `ai-msg ${role === 'user' ? 'user' : 'bot'}`;
-    div.textContent = text;
+    renderFormattedText(div, text);
     messagesEl.appendChild(div);
     messagesEl.scrollTop = messagesEl.scrollHeight;
     return div;
@@ -110,15 +131,11 @@ export function initAIChat() {
       });
       const data = await res.json();
 
-      if (!res.ok) {
-        throw new Error(data.error || 'Assistant unavailable.');
-      }
+      if (!res.ok) { const err = new Error(data.error || 'Assistant unavailable.'); err.status = res.status; throw err; }
 
-      typingEl.textContent = data.reply;
+      renderFormattedText(typingEl, data.reply);
       history.push({ role: 'user', text: trimmed }, { role: 'model', text: data.reply });
-    } catch {
-      typingEl.textContent =
-        'AI assistant is offline right now. You can contact Edward directly via Email or WhatsApp in the Contact section.';
+    } catch (err) { typingEl.textContent = err?.status === 429 ? 'I am receiving too many questions at once—please wait 15 seconds and ask again, or message us directly on WhatsApp (+260 775 948 814).' : 'AI assistant is temporarily busy. Please try again in a moment or contact Edward directly via WhatsApp (+260 775 948 814) or Email.';
     } finally {
       sendBtn.disabled = false;
       input.focus();
