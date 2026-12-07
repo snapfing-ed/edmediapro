@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#0a0a0f">
+  <title>Portfolio Admin | Edward Jr. Kasongo</title>
+  <link rel="icon" href="/public/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+  <link rel="stylesheet" href="src/styles/admin.css">
+</head>
+<body>
+  <header class="admin-topbar">
+    <a class="admin-brand" href="/"><span class="brand-badge">ED</span> Portfolio Admin</a>
+    <a class="site-link" href="/" target="_blank" rel="noopener noreferrer">View portfolio <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+  </header>
+
+  <main class="admin-main">
+    <section class="intro">
+      <p class="eyebrow">ED MEDIA PRO · CONTENT MANAGEMENT</p>
+      <h1>Manage your projects</h1>
+      <p class="intro-copy">Add new work, update project details, or remove projects from your public portfolio.</p>
+    </section>
+
+    <section class="panel login-panel" id="loginPanel" aria-labelledby="loginTitle">
+      <div class="panel-heading">
+        <div><p class="eyebrow">ADMIN ACCESS</p><h2 id="loginTitle">Sign in to manage content</h2></div>
+        <i class="fas fa-lock heading-icon" aria-hidden="true"></i>
+      </div>
+      <form id="loginForm" class="login-form">
+        <label for="adminToken">Admin token</label>
+        <div class="login-controls">
+          <input id="adminToken" name="token" type="password" autocomplete="current-password" required>
+          <button class="button button-primary" type="submit"><i class="fas fa-right-to-bracket" aria-hidden="true"></i> Connect</button>
+        </div>
+      </form>
+      <p class="hint">Use the value of <code>ADMIN_SECRET_TOKEN</code> from your Vercel environment variables. The token stays in this page’s memory and is cleared when you leave.</p>
+    </section>
+
+    <div id="adminWorkspace" hidden>
+      <div class="workspace-bar">
+        <div class="storage-status" id="storageStatus" role="status"></div>
+        <button class="button button-quiet" id="logoutButton" type="button"><i class="fas fa-arrow-right-from-bracket" aria-hidden="true"></i> Sign out</button>
+      </div>
+
+      <div class="workspace-grid">
+        <section class="panel editor-panel" aria-labelledby="editorTitle">
+          <div class="panel-heading">
+            <div><p class="eyebrow" id="formEyebrow">PROJECT EDITOR</p><h2 id="editorTitle">Add a project</h2></div>
+            <button class="text-button" id="cancelEdit" type="button" hidden>Cancel edit</button>
+          </div>
+
+          <form id="projectForm">
+            <input type="hidden" name="id" id="projectId">
+            <div class="field-row">
+              <div class="field"><label for="projectTitle">Project title <span>*</span></label><input id="projectTitle" name="title" maxlength="120" required></div>
+              <div class="field"><label for="projectCategory">Category</label><select id="projectCategory" name="category"><option value="fullstack">Full-stack & systems</option><option value="desktop">Desktop app</option><option value="design">Design & media</option></select></div>
+            </div>
+            <div class="field-row">
+              <div class="field"><label for="projectTag">Short label</label><input id="projectTag" name="tag" maxlength="80" placeholder="Full-stack web app"></div>
+              <div class="field"><label for="projectTech">Technologies</label><input id="projectTech" name="tech" placeholder="React, TypeScript, PostgreSQL"><small>Separate items with commas.</small></div>
+            </div>
+            <div class="field"><label for="projectDescription">Description <span>*</span></label><textarea id="projectDescription" name="description" rows="5" maxlength="2000" required></textarea></div>
+            <div class="field"><label for="projectImage">Cover image URL or asset path</label><input id="projectImage" name="image" type="text" placeholder="https://… or src/assets/images/…"><small>Use an HTTPS image URL or an image already in <code>src/assets/</code>.</small></div>
+            <div class="field"><label for="projectGallery">Gallery images</label><textarea id="projectGallery" name="gallery" rows="3" placeholder="One image per line. Optional caption after |&#10;https://example.com/work.jpg | Campaign artwork"></textarea><small>Each line is an HTTPS URL or asset path; add an optional caption after a vertical bar.</small></div>
+            <div class="field-row">
+              <div class="field"><label for="projectLive">Live demo URL</label><input id="projectLive" name="liveUrl" type="url" placeholder="https://example.com"></div>
+              <div class="field"><label for="projectRepo">Repository URL</label><input id="projectRepo" name="repoUrl" type="url" placeholder="https://github.com/…"></div>
+            </div>
+            <div class="field"><label for="projectCaseStudy">Case study URL</label><input id="projectCaseStudy" name="caseStudyUrl" type="url" placeholder="https://…"></div>
+            <div class="form-actions">
+              <button class="button button-primary" id="saveButton" type="submit"><i class="fas fa-floppy-disk" aria-hidden="true"></i> Save project</button>
+              <button class="button button-quiet" id="resetButton" type="button">Clear form</button>
+            </div>
+            <p class="feedback" id="formFeedback" role="status" aria-live="polite"></p>
+          </form>
+        </section>
+
+        <section class="project-list-section" aria-labelledby="projectsTitle">
+          <div class="list-heading"><div><p class="eyebrow">PORTFOLIO CONTENT</p><h2 id="projectsTitle">Projects <span id="projectCount">0</span></h2></div><button class="button button-quiet refresh-button" id="refreshButton" type="button" aria-label="Refresh projects"><i class="fas fa-rotate" aria-hidden="true"></i></button></div>
+          <div id="projectList" class="project-list" aria-live="polite"></div>
+        </section>
+      </div>
+    </div>
+
+    <p class="global-feedback" id="globalFeedback" role="status" aria-live="polite"></p>
+  </main>
+  <script type="module" src="src/js/admin.js"></script>
+</body>
+</html>
