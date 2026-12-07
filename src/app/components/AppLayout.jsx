@@ -1,5 +1,6 @@
 import Header from './Header.jsx';
 import Footer from './Footer.jsx';
+import ChatWidget from '../features/chat/ChatWidget.jsx';
 
 export default function AppLayout({ children }) {
   return (
@@ -8,6 +9,7 @@ export default function AppLayout({ children }) {
       <Header />
       <main id="main">{children}</main>
       <Footer />
+      <ChatWidget />
     </>
   );
 }
