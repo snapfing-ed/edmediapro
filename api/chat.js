@@ -1,4 +1,4 @@
-﻿// api/chat.js
+// api/chat.js
 import { resumeContext } from '../src/data/resume-context.js';
 
 export default async function handler(req, res) {
@@ -60,7 +60,7 @@ export default async function handler(req, res) {
         contents,
         generationConfig: {
           temperature: 0.4,
-          maxOutputTokens: 450
+          maxOutputTokens: 700
         }
       })
     });
