@@ -13,8 +13,14 @@ import { initNavbar } from './modules/navbar.js';
 import { initAnimations } from './modules/animations.js';
 import { initContact } from './modules/contact.js';
 import { initAIChat } from './modules/ai-chat.js';
+import { renderHeader } from './components/header.js';
+import { renderFooter } from './components/footer.js';
 
 document.addEventListener('DOMContentLoaded', () => {
+  // 0. Render the shared header and footer components once for every page
+  renderHeader();
+  renderFooter();
+
   // 1. Render sections present on the active route
   renderServices();
   renderOrderSteps();
