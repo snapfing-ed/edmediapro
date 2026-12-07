@@ -7,10 +7,7 @@ import {
   initGalleryModal,
   renderCertifications
 } from './render.js';
-import { initParticles } from './modules/particles.js';
-import { initCursorGlow } from './modules/cursor.js';
 import { initNavbar } from './modules/navbar.js';
-import { initTyping } from './modules/typing.js';
 import { initAnimations } from './modules/animations.js';
 import { initContact } from './modules/contact.js';
 import { initAIChat } from './modules/ai-chat.js';
@@ -26,10 +23,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // 2. Initialize interactive UI, ambient effects & AI Resume Assistant
   initNavbar();
-  initTyping();
   initAnimations();
-  initParticles();
-  initCursorGlow();
   initContact();
   initAIChat();
 

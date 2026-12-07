@@ -7,19 +7,16 @@
 }
 
 .cert-card {
-  background: var(--color-bg-card);
-  border: var(--border-subtle);
-  border-radius: var(--radius-md);
-  padding: 1.5rem;
+  padding: 1rem .4rem 1.2rem;
+  border-top: 1px solid rgba(241, 233, 220, 0.16);
   display: flex;
   flex-direction: column;
   gap: 0.65rem;
-  transition: border-color var(--transition-fast), transform var(--transition-fast);
+  transition: border-color var(--transition-fast);
 }
 
 .cert-card:hover {
-  border-color: rgba(99, 102, 241, 0.45);
-  transform: translateY(-3px);
+  border-color: var(--color-accent-primary);
 }
 
 .cert-header {
@@ -69,11 +66,11 @@
 
 .contact-card,
 .contact-form {
-  background: var(--color-bg-card);
-  border: var(--border-subtle);
-  border-radius: var(--radius-lg);
-  padding: 2rem;
-  box-shadow: var(--shadow-card);
+  background: rgba(38, 34, 29, 0.54);
+  border: 1px solid rgba(241, 233, 220, 0.1);
+  border-radius: 4px;
+  padding: clamp(1.2rem, 3vw, 2rem);
+  box-shadow: none;
 }
 
 .contact-item {
@@ -83,8 +80,9 @@
   gap: 1rem;
   padding: 1rem;
   border-radius: var(--radius-md);
-  background: rgba(255, 255, 255, 0.03);
-  border: var(--border-subtle);
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid rgba(241, 233, 220, 0.1);
   margin-bottom: 1rem;
 }
 
@@ -95,7 +93,7 @@
 }
 
 .contact-item-meta i {
-  color: var(--color-accent-secondary);
+  color: var(--color-accent-primary);
   font-size: 1.15rem;
 }
 
@@ -111,9 +109,9 @@
 }
 
 .copy-btn {
-  background: rgba(99, 102, 241, 0.15);
+  background: rgba(210, 143, 85, 0.12);
   border: var(--border-accent);
-  color: #c7d2fe;
+  color: #edc392;
   padding: 0.42rem 0.8rem;
   border-radius: var(--radius-sm);
   font-size: 0.8rem;
@@ -123,7 +121,7 @@
 }
 
 .copy-btn:hover {
-  background: rgba(99, 102, 241, 0.3);
+  background: rgba(210, 143, 85, 0.24);
 }
 
 .social-links {
@@ -146,8 +144,8 @@
 
 .social-link:hover {
   transform: translateY(-3px);
-  border-color: var(--color-accent-secondary);
-  color: var(--color-accent-secondary);
+  border-color: var(--color-accent-primary);
+  color: var(--color-accent-primary);
 }
 
 /* Form Inputs */
@@ -165,7 +163,7 @@
 
 .form-control {
   width: 100%;
-  background: rgba(10, 10, 15, 0.7);
+  background: rgba(16, 14, 12, 0.72);
   border: var(--border-subtle);
   border-radius: var(--radius-sm);
   padding: 0.8rem 0.95rem;
@@ -176,7 +174,7 @@
 .form-control:focus {
   outline: none;
   border-color: var(--color-accent-primary);
-  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.18);
+  box-shadow: 0 0 0 3px rgba(210, 143, 85, 0.16);
 }
 
 textarea.form-control {

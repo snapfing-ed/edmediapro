@@ -37,12 +37,9 @@ export async function syncDynamicProjects() {
     const res = await fetch('/api/projects');
     if (!res.ok) return;
     const data = await res.json();
-    if (!Array.isArray(data?.projects) || data.projects.length === 0) return;
+    if (!Array.isArray(data?.projects)) return;
 
-    const existingIds = new Set(staticProjects.map((p) => p.id));
-    const dynamicItems = data.projects.filter((p) => p && !existingIds.has(p.id));
-
-    mergedProjects = [...dynamicItems, ...staticProjects];
+    mergedProjects = data.projects;
     renderProjects(activeFilter);
   } catch {
     // Graceful fallback to static projects when hosted without /api serverless runtime
