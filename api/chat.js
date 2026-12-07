@@ -80,7 +80,7 @@ export default async function handler(req, res) {
 
     const reply =
       data?.candidates?.[0]?.content?.parts?.[0]?.text ||
-      'I could not generate a response right now. Please contact ED MEDIA PRO directly at edmediapro07@gmail.com or WhatsApp +260 775 948 814.';
+      'I could not generate a response right now. Please contact ED MEDIA PRO directly at edmediapro7@gmail.com or WhatsApp +260 775 948 814.';
 
     return res.status(200).json({ reply });
   } catch (err) {

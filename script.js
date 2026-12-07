@@ -392,13 +392,13 @@ function initContactForm() {
       const message = document.getElementById('message').value;
 
       // Build mailto link as fallback
-      const mailtoLink = `mailto:edmediapro07@gmail.com?subject=${encodeURIComponent(subject || 'Portfolio Contact')}&body=${encodeURIComponent(`From: ${name}\nEmail: ${email}\n\n${message}`)}`;
+      const mailtoLink = `mailto:edmediapro7@gmail.com?subject=${encodeURIComponent(subject || 'Portfolio Contact')}&body=${encodeURIComponent(`From: ${name}\nEmail: ${email}\n\n${message}`)}`;
 
       // Open mail client
       window.location.href = mailtoLink;
 
       // Show success
-      status.textContent = '✨ Opening your email client! If it doesn\'t open, email me directly at edmediapro07@gmail.com';
+      status.textContent = '✨ Opening your email client! If it doesn\'t open, email me directly at edmediapro7@gmail.com';
       status.className = 'form-status success';
 
       // Reset button

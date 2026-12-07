@@ -1,5 +1,5 @@
 // src/js/modules/contact.js
-const DIRECT_EMAIL = 'edmediapro07@gmail.com';
+const DIRECT_EMAIL = 'edmediapro7@gmail.com';
 const WHATSAPP_NUMBER = '260775948814';
 
 export function initContact() {

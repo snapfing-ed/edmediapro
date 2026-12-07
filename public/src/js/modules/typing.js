@@ -4,10 +4,10 @@ export function initTyping() {
   if (!target) return;
 
   const roles = [
-    'Full-stack engineer · systems builder',
-    'Software developer · problem solver',
-    'Creative designer · brand builder',
-    'Founder · ED MEDIA PRO'
+    'Software Engineering & Web Development',
+    'Printing Shop & Document Service Centre',
+    'Graphic Design & Brand Identity Studio',
+    'Mobile Apps & Custom Business Systems'
   ];
 
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -21,26 +21,18 @@ export function initTyping() {
 
   const tick = () => {
     const current = roles[roleIndex];
+    charIndex = isDeleting ? charIndex - 1 : charIndex + 1;
+    target.textContent = current.slice(0, charIndex);
 
-    if (isDeleting) {
-      charIndex--;
-      target.textContent = current.slice(0, charIndex);
-    } else {
-      charIndex++;
-      target.textContent = current.slice(0, charIndex);
-    }
-
-    let delay = isDeleting ? 42 : 78;
-
+    let delay = isDeleting ? 38 : 72;
     if (!isDeleting && charIndex === current.length) {
-      delay = 1900;
+      delay = 2000;
       isDeleting = true;
     } else if (isDeleting && charIndex === 0) {
       isDeleting = false;
       roleIndex = (roleIndex + 1) % roles.length;
-      delay = 350;
+      delay = 320;
     }
-
     setTimeout(tick, delay);
   };
 

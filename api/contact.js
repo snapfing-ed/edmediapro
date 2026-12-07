@@ -55,7 +55,7 @@ export default async function handler(req, res) {
     return res.status(429).json({ error: 'Too many submissions. Please wait a few minutes and try again.' });
   }
 
-  const gmailUser = process.env.GMAIL_USER || 'edmediapro07@gmail.com';
+  const gmailUser = process.env.GMAIL_USER || 'edmediapro7@gmail.com';
   const gmailPass = process.env.GMAIL_APP_PASSWORD;
 
   if (!gmailPass) {
@@ -116,6 +116,6 @@ export default async function handler(req, res) {
     return res.status(200).json({ ok: true });
   } catch (err) {
     console.error('Contact SMTP error:', err);
-    return res.status(500).json({ error: 'SMTP error (' + (err.code || 'UNKNOWN') + '): ' + (err.responseCode || err.message) });
+    return res.status(500).json({ error: 'Could not send email right now. Please try WhatsApp (+260 775 948 814).' });
   }
 }

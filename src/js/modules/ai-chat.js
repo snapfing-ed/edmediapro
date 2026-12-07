@@ -135,7 +135,7 @@ export function initAIChat() {
       typingEl.textContent =
         err?.status === 429
           ? 'Too many questions at once—please wait 15 seconds and ask again, or message us on WhatsApp (+260 775 948 814).'
-          : 'Ask ED is temporarily offline. Please reach ED MEDIA PRO directly via WhatsApp (+260 775 948 814) or Email (edmediapro07@gmail.com).';
+          : 'Ask ED is temporarily offline. Please reach ED MEDIA PRO directly via WhatsApp (+260 775 948 814) or Email (edmediapro7@gmail.com).';
     } finally {
       input.disabled = false;
       sendBtn.disabled = false;

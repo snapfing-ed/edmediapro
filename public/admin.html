@@ -9,7 +9,7 @@
   <link rel="icon" href="/public/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
   <link rel="stylesheet" href="src/styles/admin.css">
 </head>
@@ -21,7 +21,7 @@
 
   <main class="admin-main">
     <section class="intro">
-      <p class="eyebrow">ED MEDIA PRO · CONTENT MANAGEMENT</p>
+      <p class="eyebrow">ED MEDIA PRO Â· CONTENT MANAGEMENT</p>
       <h1>Manage your projects</h1>
       <p class="intro-copy">Add new work, update project details, or remove projects from your public portfolio.</p>
     </section>
@@ -38,7 +38,7 @@
           <button class="button button-primary" type="submit"><i class="fas fa-right-to-bracket" aria-hidden="true"></i> Connect</button>
         </div>
       </form>
-      <p class="hint">Use the value of <code>ADMIN_SECRET_TOKEN</code> from your Vercel environment variables. The token stays in this page’s memory and is cleared when you leave.</p>
+      <p class="hint">Use the value of <code>ADMIN_SECRET_TOKEN</code> from your Vercel environment variables. The token stays in this pageâ€™s memory and is cleared when you leave.</p>
     </section>
 
     <div id="adminWorkspace" hidden>
@@ -65,13 +65,13 @@
               <div class="field"><label for="projectTech">Technologies</label><input id="projectTech" name="tech" placeholder="React, TypeScript, PostgreSQL"><small>Separate items with commas.</small></div>
             </div>
             <div class="field"><label for="projectDescription">Description <span>*</span></label><textarea id="projectDescription" name="description" rows="5" maxlength="2000" required></textarea></div>
-            <div class="field"><label for="projectImage">Cover image URL or asset path</label><input id="projectImage" name="image" type="text" placeholder="https://… or src/assets/images/…"><small>Use an HTTPS image URL or an image already in <code>src/assets/</code>.</small></div>
+            <div class="field"><label for="projectImage">Cover image URL or asset path</label><input id="projectImage" name="image" type="text" placeholder="https://â€¦ or src/assets/images/â€¦"><small>Use an HTTPS image URL or an image already in <code>src/assets/</code>.</small></div>
             <div class="field"><label for="projectGallery">Gallery images</label><textarea id="projectGallery" name="gallery" rows="3" placeholder="One image per line. Optional caption after |&#10;https://example.com/work.jpg | Campaign artwork"></textarea><small>Each line is an HTTPS URL or asset path; add an optional caption after a vertical bar.</small></div>
             <div class="field-row">
               <div class="field"><label for="projectLive">Live demo URL</label><input id="projectLive" name="liveUrl" type="url" placeholder="https://example.com"></div>
-              <div class="field"><label for="projectRepo">Repository URL</label><input id="projectRepo" name="repoUrl" type="url" placeholder="https://github.com/…"></div>
+              <div class="field"><label for="projectRepo">Repository URL</label><input id="projectRepo" name="repoUrl" type="url" placeholder="https://github.com/â€¦"></div>
             </div>
-            <div class="field"><label for="projectCaseStudy">Case study URL</label><input id="projectCaseStudy" name="caseStudyUrl" type="url" placeholder="https://…"></div>
+            <div class="field"><label for="projectCaseStudy">Case study URL</label><input id="projectCaseStudy" name="caseStudyUrl" type="url" placeholder="https://â€¦"></div>
             <div class="form-actions">
               <button class="button button-primary" id="saveButton" type="submit"><i class="fas fa-floppy-disk" aria-hidden="true"></i> Save project</button>
               <button class="button button-quiet" id="resetButton" type="button">Clear form</button>

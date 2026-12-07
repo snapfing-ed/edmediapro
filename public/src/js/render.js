@@ -2,47 +2,88 @@
 import { projects as staticProjects } from '../data/projects.js';
 import { skillCategories } from '../data/skills.js';
 import { certifications } from '../data/certifications.js';
+import { servicePillars, orderSteps } from '../data/services.js';
 
 let mergedProjects = [...staticProjects];
 let activeFilter = 'all';
 
-function escapeHtml(value) {
-  return String(value ?? '')
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;')
-    .replace(/'/g, '&#39;');
+export function renderServices() {
+  const grid = document.getElementById('servicesGrid');
+  if (!grid) return;
+
+  const isPreview = grid.dataset.preview === 'true';
+
+  grid.innerHTML = servicePillars
+    .map((pillar) => {
+      const displayItems = isPreview ? pillar.items.slice(0, 4) : pillar.items;
+      const itemsHTML = displayItems
+        .map(
+          (item) => `
+          <li>
+            <i class="fas fa-check-circle" aria-hidden="true"></i>
+            <div>
+              <strong>${item.name}</strong>
+              <span>${item.detail}</span>
+            </div>
+          </li>
+        `
+        )
+        .join('');
+
+      const quoteHref = `contact.html?service=${encodeURIComponent(pillar.quoteCategory)}`;
+
+      return `
+        <article class="service-pillar-card" id="${pillar.id}">
+          <div class="service-card-top">
+            <div class="icon-box"><i class="${pillar.icon}" aria-hidden="true"></i></div>
+            <span class="service-turnaround">${pillar.turnaround}</span>
+          </div>
+          <div>
+            <span class="section-eyebrow" style="font-size:0.74rem;">${pillar.badge}</span>
+            <h3>${pillar.title}</h3>
+          </div>
+          <p class="service-pillar-summary">${pillar.summary}</p>
+          <ul class="service-checklist">${itemsHTML}</ul>
+          <a href="${quoteHref}" class="btn btn-primary" style="width:100%;justify-content:center;margin-top:0.5rem;">
+            <i class="fas fa-paper-plane" aria-hidden="true"></i> ${pillar.ctaText}
+          </a>
+        </article>
+      `;
+    })
+    .join('');
 }
 
-function safeUrl(url, allowRelativeAsset = false) {
-  const raw = String(url ?? '').trim();
-  if (!raw) return null;
-  if (allowRelativeAsset && /^src\/assets\/[a-zA-Z0-9_./-]+$/.test(raw) && !raw.includes('..')) {
-    return raw;
-  }
-  try {
-    const parsed = new URL(raw);
-    if (parsed.protocol === 'https:' || parsed.protocol === 'http:') {
-      return parsed.href;
-    }
-  } catch {
-    return null;
-  }
-  return null;
+export function renderOrderSteps() {
+  const container = document.getElementById('orderStepsGrid');
+  if (!container) return;
+
+  container.innerHTML = orderSteps
+    .map(
+      (s) => `
+      <div class="step-card">
+        <div class="step-header"><span class="step-number">STEP ${s.step}</span><div class="icon-box" style="width:34px;height:34px;font-size:0.88rem;"><i class="${s.icon}" aria-hidden="true"></i></div></div><h3>${s.title}</h3>
+        <p>${s.description}</p>
+      </div>
+    `
+    )
+    .join('');
 }
 
 export async function syncDynamicProjects() {
+  const grid = document.getElementById('projectsGrid');
+  if (!grid) return;
   try {
     const res = await fetch('/api/projects');
     if (!res.ok) return;
     const data = await res.json();
-    if (!Array.isArray(data?.projects)) return;
+    if (!Array.isArray(data?.projects) || data.projects.length === 0) return;
 
-    mergedProjects = data.projects;
+    const existingIds = new Set(staticProjects.map((p) => p.id));
+    const dynamicItems = data.projects.filter((p) => !existingIds.has(p.id));
+    mergedProjects = [...dynamicItems, ...staticProjects];
     renderProjects(activeFilter);
   } catch {
-    // Graceful fallback to static projects when hosted without /api serverless runtime
+    // Graceful fallback to static projects
   }
 }
 
@@ -55,8 +96,8 @@ export function renderSkills() {
       (cat) => `
       <div class="skill-category-block">
         <div class="skill-category-header">
-          <i class="${escapeHtml(cat.icon)}" aria-hidden="true"></i>
-          <h3>${escapeHtml(cat.label)}</h3>
+          <div class="icon-box" style="width:36px;height:36px;font-size:0.92rem;"><i class="${cat.icon}" aria-hidden="true"></i></div>
+          <h3>${cat.label}</h3>
         </div>
         <div class="skills-grid">
           ${cat.skills
@@ -65,12 +106,12 @@ export function renderSkills() {
               <div class="skill-card">
                 <div class="skill-top">
                   <span class="skill-name-wrap">
-                    <i class="${escapeHtml(skill.icon)}" style="color: ${escapeHtml(skill.color)};" aria-hidden="true"></i>
-                    <span>${escapeHtml(skill.name)}</span>
+                    <i class="${skill.icon}" style="color: ${skill.color};" aria-hidden="true"></i>
+                    <span>${skill.name}</span>
                   </span>
-                  <span class="skill-tier">${escapeHtml(skill.tier)}</span>
+                  <span class="skill-tier">${skill.tier}</span>
                 </div>
-                <p class="skill-context">${escapeHtml(skill.context)}</p>
+                <p class="skill-context">${skill.context}</p>
               </div>
             `
             )
@@ -87,75 +128,60 @@ export function renderProjects(filter = 'all') {
   const grid = document.getElementById('projectsGrid');
   if (!grid) return;
 
-  const filtered =
+  const limit = Number(grid.dataset.limit) || 0;
+  let filtered =
     filter === 'all'
       ? mergedProjects
       : mergedProjects.filter((project) => project.category === filter);
 
+  if (limit > 0) {
+    filtered = filtered.slice(0, limit);
+  }
+
   grid.innerHTML = filtered
     .map((project) => {
-      const safeImg = safeUrl(project.image, true);
-      const mediaHTML = safeImg
-        ? `<img src="${escapeHtml(safeImg)}" alt="${escapeHtml(project.title)}" class="project-thumb" loading="lazy">`
-        : `<div class="project-placeholder"><i class="${escapeHtml(project.icon ?? 'fas fa-code')}" aria-hidden="true"></i></div>`;
-      const techHTML = (project.tech ?? []).map((t) => `<span>${escapeHtml(t)}</span>`).join('');
+      const mediaHTML = project.image
+        ? `<img src="${project.image}" alt="${project.title}" class="project-thumb" loading="lazy">`
+        : `<div class="project-placeholder"><i class="${project.icon}" aria-hidden="true"></i></div>`;
+
+      const techHTML = (project.tech || []).map((t) => `<span>${t}</span>`).join('');
 
       const links = [];
-      if (Array.isArray(project.gallery) && project.gallery.length > 0) {
+      if (project.gallery && project.gallery.length > 0) {
         links.push(
-          `<button type="button" class="project-link" data-open-gallery="${escapeHtml(project.id)}" style="background:none;border:none;cursor:pointer;padding:0;">
+          `<button type="button" class="project-link" data-open-gallery="${project.id}" style="background:none;border:none;cursor:pointer;padding:0;">
             <i class="fas fa-images" aria-hidden="true"></i> View Gallery (${project.gallery.length})
           </button>`
         );
       }
-
-      if (project.architecture) {
+      if (project.links?.live) {
         links.push(
-          `<button type="button" class="project-link" data-open-specs="${escapeHtml(project.id)}" style="background:none;border:none;cursor:pointer;padding:0;">
-            <i class="fas fa-diagram-project" aria-hidden="true"></i> System Specs
-          </button>`
-        );
-      }
-
-      const liveHref = safeUrl(project.links?.live);
-      if (liveHref) {
-        links.push(
-          `<a href="${escapeHtml(liveHref)}" target="_blank" rel="noopener noreferrer" class="project-link">
-            <i class="fas fa-external-link-alt" aria-hidden="true"></i> ${project.category === 'design' ? 'View Live' : 'Live Demo'}
+          `<a href="${project.links.live}" target="_blank" rel="noopener noreferrer" class="project-link">
+            <i class="fas fa-external-link-alt" aria-hidden="true"></i> ${project.category === 'design' ? 'Instagram' : 'Live Demo'}
           </a>`
         );
       }
-
-      const repoHref = safeUrl(project.links?.repo);
-      if (repoHref) {
+      if (project.links?.repo) {
         links.push(
-          `<a href="${escapeHtml(repoHref)}" target="_blank" rel="noopener noreferrer" class="project-link">
+          `<a href="${project.links.repo}" target="_blank" rel="noopener noreferrer" class="project-link">
             <i class="fab fa-github" aria-hidden="true"></i> Source
           </a>`
         );
       }
 
-      const caseHref = safeUrl(project.links?.caseStudy);
-      if (caseHref) {
-        links.push(
-          `<a href="${escapeHtml(caseHref)}" target="_blank" rel="noopener noreferrer" class="project-link">
-            <i class="fas fa-file-alt" aria-hidden="true"></i> Case Study
-          </a>`
-        );
-      }
-
       return `
-        <article class="project-card" data-category="${escapeHtml(project.category)}">
+        <article class="project-card" data-category="${project.category}">
           <div class="project-image">
             <div class="project-overlay">
-              <span class="project-tag">${escapeHtml(project.tag)}</span>
+              <span class="project-tag">${project.tag}</span>
             </div>
             ${mediaHTML}
           </div>
           <div class="project-info">
-            <h3>${escapeHtml(project.title)}</h3>
-            <p>${escapeHtml(project.description)}</p>
-            <div class="project-tech">${techHTML}</div>${links.length ? `<div class="project-links">${links.join('')}</div>` : ''}
+            <h3>${project.title}</h3>
+            <p>${project.description}</p>
+            <div class="project-tech">${techHTML}</div>
+            ${links.length ? `<div class="project-links">${links.join('')}</div>` : ''}
           </div>
         </article>
       `;
@@ -185,119 +211,43 @@ export function initGalleryModal() {
 
   if (!modal || !modalBody || !projectsGrid) return;
 
-  let lastTrigger = null;
-
-  const getFocusableElements = () =>
-    Array.from(
-      modal.querySelectorAll(
-        'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
-      )
-    );
-
-  const finalizeOpen = (triggerEl) => {
-    lastTrigger = triggerEl || document.activeElement;
-    modal.removeAttribute('hidden');
-    modal.classList.add('open');
-    document.body.style.overflow = 'hidden';
-    requestAnimationFrame(() => {
-      closeBtn?.focus();
-    });
-  };
-
-  const openGallery = (projectId, triggerEl) => {
+  const openModal = (projectId) => {
     const project = mergedProjects.find((p) => p.id === projectId);
-    if (!project || !Array.isArray(project.gallery)) return;
+    if (!project || !project.gallery) return;
 
     if (modalTitle) modalTitle.textContent = project.title;
     modalBody.innerHTML = `
       <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:1rem;margin-top:1.25rem;">
         ${project.gallery
-          .map((item) => {
-            const imgSrc = safeUrl(item.src, true);
-            if (!imgSrc) return '';
-            return `
-              <figure style="background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.08);border-radius:12px;overflow:hidden;">
-                <img src="${escapeHtml(imgSrc)}" alt="${escapeHtml(item.title)}" loading="lazy" style="width:100%;height:240px;object-fit:cover;">
-                <figcaption style="padding:0.65rem 0.85rem;font-size:0.85rem;color:#cbd5e1;font-weight:600;">
-                  ${escapeHtml(item.title)}
-                </figcaption>
-              </figure>
-            `;
-          })
+          .map(
+            (item) => `
+            <figure style="background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.08);border-radius:12px;overflow:hidden;">
+              <img src="${item.src}" alt="${item.title}" loading="lazy" style="width:100%;height:240px;object-fit:cover;">
+              <figcaption style="padding:0.65rem 0.85rem;font-size:0.85rem;color:#cbd5e1;font-weight:600;">
+                ${item.title}
+              </figcaption>
+            </figure>
+          `
+          )
           .join('')}
       </div>
     `;
-    finalizeOpen(triggerEl);
+    modal.classList.add('open');
   };
 
-  const openSpecs = (projectId, triggerEl) => {
-    const project = mergedProjects.find((p) => p.id === projectId);
-    if (!project || !project.architecture) return;
-
-    if (modalTitle) modalTitle.textContent = `${project.title} — Technical Architecture`;
-    const highlights = (project.architecture.highlights || [])
-      .map((h) => `<li style="margin-bottom:0.5rem;">${escapeHtml(h)}</li>`)
-      .join('');
-
-    modalBody.innerHTML = `
-      <div style="margin-top:1.15rem;display:flex;flex-direction:column;gap:1rem;color:#cbd5e1;font-size:0.94rem;line-height:1.6;">
-        <div style="display:inline-flex;align-items:center;gap:0.5rem;padding:0.35rem 0.75rem;border-radius:999px;background:rgba(99,102,241,0.16);border:1px solid rgba(99,102,241,0.35);width:fit-content;font-size:0.8rem;font-weight:600;color:#c7d2fe;">
-          Stage: ${escapeHtml(project.architecture.stage || 'Implementation')}
-        </div>
-        <p>${escapeHtml(project.architecture.overview)}</p>${highlights ? `<div><h4 style="color:#f8fafc;margin-bottom:0.5rem;font-size:0.98rem;">Key Engineering Highlights</h4><ul style="list-style:disc;padding-left:1.3rem;">${highlights}</ul></div>` : ''}
-      </div>
-    `;
-    finalizeOpen(triggerEl);
-  };
-
-  const closeModal = () => {
-    modal.classList.remove('open');
-    modal.setAttribute('hidden', '');
-    document.body.style.overflow = '';
-    if (lastTrigger && typeof lastTrigger.focus === 'function') {
-      lastTrigger.focus();
-    }
-  };
+  const closeModal = () => modal.classList.remove('open');
 
   projectsGrid.addEventListener('click', (e) => {
-    const galleryBtn = e.target.closest('[data-open-gallery]');
-    if (galleryBtn) {
-      openGallery(galleryBtn.dataset.openGallery, galleryBtn);
-      return;
-    }
-    const specsBtn = e.target.closest('[data-open-specs]');
-    if (specsBtn) {
-      openSpecs(specsBtn.dataset.openSpecs, specsBtn);
-    }
+    const trigger = e.target.closest('[data-open-gallery]');
+    if (trigger) openModal(trigger.dataset.openGallery);
   });
 
   closeBtn?.addEventListener('click', closeModal);
   modal.addEventListener('click', (e) => {
     if (e.target === modal) closeModal();
   });
-
   document.addEventListener('keydown', (e) => {
-    if (!modal.classList.contains('open')) return;
-
-    if (e.key === 'Escape') {
-      closeModal();
-      return;
-    }
-
-    if (e.key === 'Tab') {
-      const focusable = getFocusableElements();
-      if (!focusable.length) return;
-      const first = focusable[0];
-      const last = focusable[focusable.length - 1];
-
-      if (e.shiftKey && document.activeElement === first) {
-        e.preventDefault();
-        last.focus();
-      } else if (!e.shiftKey && document.activeElement === last) {
-        e.preventDefault();
-        first.focus();
-      }
-    }
+    if (e.key === 'Escape' && modal.classList.contains('open')) closeModal();
   });
 }
 
@@ -306,24 +256,17 @@ export function renderCertifications() {
   if (!grid) return;
 
   grid.innerHTML = certifications
-    .map((cert) => {
-      const verifyUrl = safeUrl(cert.credentialUrl);
-      return `
-        <article class="cert-card">
-          <div class="cert-header">
-            <i class="${escapeHtml(cert.icon)} cert-icon" aria-hidden="true"></i>
-            <span class="cert-badge ${escapeHtml(cert.badgeType)}">${escapeHtml(cert.status)}</span>
-          </div>
-          <h3>${escapeHtml(cert.title)}</h3>
-          <p class="cert-org">${escapeHtml(cert.organization)}</p>${
-            verifyUrl
-              ? `<a href="${escapeHtml(verifyUrl)}" target="_blank" rel="noopener noreferrer" class="project-link" style="margin-top:auto;">
-                  <i class="fas fa-external-link-alt" aria-hidden="true"></i> Verify Credential
-                </a>`
-              : ''
-          }
-        </article>
-      `;
-    })
+    .map(
+      (cert) => `
+      <article class="cert-card">
+        <div class="cert-header">
+          <i class="${cert.icon} cert-icon" aria-hidden="true"></i>
+          <span class="cert-badge ${cert.badgeType}">${cert.status}</span>
+        </div>
+        <h3>${cert.title}</h3>
+        <p class="cert-org">${cert.organization}</p>
+      </article>
+    `
+    )
     .join('');
 }
