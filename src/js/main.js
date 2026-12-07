@@ -1,4 +1,5 @@
 // src/js/main.js
+import { inject } from '@vercel/analytics';
 import {
   renderSkills,
   renderProjects,
@@ -14,6 +15,9 @@ import { initTyping } from './modules/typing.js';
 import { initAnimations } from './modules/animations.js';
 import { initContact } from './modules/contact.js';
 import { initAIChat } from './modules/ai-chat.js';
+
+// Initialize Vercel Web Analytics
+inject();
 
 document.addEventListener('DOMContentLoaded', () => {
   // 1. Render dynamic data sections & merge CMS items
