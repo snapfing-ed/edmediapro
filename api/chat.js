@@ -29,15 +29,15 @@ export default async function handler(req, res) {
       return res.status(400).json({ error: 'Message is required.' });
     }
 
-    if (cleanMessage.length > 1000) {
-      return res.status(400).json({ error: 'Message exceeds 1000 character limit.' });
+    if (cleanMessage.length > 500) {
+      return res.status(400).json({ error: 'Message exceeds 500 character limit.' });
     }
 
     // Format recent conversation turns for Gemini generateContent
     const contents = [
-      ...history.slice(-6).map((turn) => ({
+      ...history.slice(-4).map((turn) => ({
         role: turn.role === 'model' ? 'model' : 'user',
-        parts: [{ text: String(turn.text || '').slice(0, 1000) }]
+        parts: [{ text: String(turn.text || '').slice(0, 500) }]
       })),
       {
         role: 'user',
@@ -62,7 +62,7 @@ export default async function handler(req, res) {
         contents,
         generationConfig: {
           temperature: 0.4,
-          maxOutputTokens: 1200
+          maxOutputTokens: 1000
         }
       })
     });
