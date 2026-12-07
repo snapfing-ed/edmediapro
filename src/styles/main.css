@@ -4,6 +4,7 @@
 @import './layout.css';
 @import './sections/hero.css';
 @import './sections/about.css';
+@import './sections/services.css';
 @import './sections/skills.css';
 @import './sections/projects.css';
 @import './sections/contact.css';

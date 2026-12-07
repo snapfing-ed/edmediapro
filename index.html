@@ -3,445 +3,186 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Edward Jr. Kasongo | Full-Stack Developer &amp; Creative Designer</title>
-  <meta name="description" content="Portfolio of Edward Jr. Kasongo ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€šÃ‚Â Full-Stack Software Engineer, Systems Builder, and Founder of ED MEDIA PRO.">
-
-  <!-- Open Graph / Social Share Preview -->
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="Edward Jr. Kasongo | Full-Stack Developer &amp; Creative Designer">
-  <meta property="og:description" content="Building scalable web applications, desktop systems, and brand identities through ED MEDIA PRO.">
+  <title>ED MEDIA PRO | Digital, Print & Software Solutions</title>
+  <meta name="description" content="ED MEDIA PRO offers fast printing & document services, graphic design & branding, and custom web, mobile, and software development across Zambia.">
+  <link rel="canonical" href="https://edmediapro.vercel.app/">
+  <meta property="og:title" content="ED MEDIA PRO | Digital, Print & Software Solutions">
+  <meta property="og:description" content="ED MEDIA PRO offers fast printing & document services, graphic design & branding, and custom web, mobile, and software development across Zambia.">
+  <meta property="og:url" content="https://edmediapro.vercel.app/">
   <meta property="og:image" content="https://edmediapro.vercel.app/og-banner.png">
-
-  <!-- Favicon -->
+  <meta property="og:type" content="website">
   <link rel="icon" href="public/favicon.svg" type="image/svg+xml">
-
-  <!-- Fonts & Icons -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
-
-  <!-- Modular Stylesheet -->
   <link rel="stylesheet" href="src/styles/main.css">
-  <!-- Canonical & Structured Data (SEO) -->
-  <link rel="canonical" href="https://edmediapro.vercel.app/">
-  <meta property="og:url" content="https://edmediapro.vercel.app/">
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Person",
-    "name": "Edward Jr. Kasongo",
-    "url": "https://edmediapro.vercel.app/",
-    "image": "https://edmediapro.vercel.app/og-banner.png",
-    "jobTitle": "Full-Stack Software Engineer & Founder",
-    "worksFor": {
-      "@type": "Organization",
-      "name": "ED MEDIA PRO"
-    },
-    "address": {
-      "@type": "PostalAddress",
-      "addressLocality": "Mansa",
-      "addressCountry": "ZM"
-    },
-    "sameAs": [
-      "https://github.com/snapfing-ed",
-      "https://www.linkedin.com/in/edward-jr-kasongo-b0a852259",
-      "https://www.instagram.com/edwardjrkasongo"
-    ]
-  }
-  </script>
 </head>
 <body>
-  <!-- Navigation -->
+  <canvas id="particleCanvas" aria-hidden="true"></canvas>
+  <div id="cursorGlow" aria-hidden="true"></div>
+
   <header class="navbar" id="navbar">
     <div class="nav-container">
-      <a href="#hero" class="nav-brand">
-        <span class="brand-badge">ED</span>
-        <span>Edward Jr. Kasongo</span>
+      <a href="index.html" class="nav-brand">
+        <img src="public/favicon.svg" alt="" class="brand-logo-svg" width="34" height="34">
+        <span class="brand-lockup">
+          <span class="brand-name">ED MEDIA PRO</span>
+          <span class="brand-sub">Print &bull; Design &bull; Software</span>
+        </span>
       </a>
-
-      <button
-        type="button"
-        class="nav-toggle"
-        id="navToggle"
-        aria-label="Toggle navigation menu"
-        aria-expanded="false"
-        aria-controls="navLinks"
-      >
+      <button type="button" class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="navLinks">
         <i class="fas fa-bars" aria-hidden="true"></i>
       </button>
-
       <nav class="nav-links" id="navLinks" aria-label="Primary Navigation">
-        <a href="#about" class="nav-link">About</a>
-        <a href="#skills" class="nav-link">Skills</a>
-        <a href="#projects" class="nav-link">Projects</a>
-        <a href="#credentials" class="nav-link">Credentials</a>
-        <a href="#contact" class="nav-link">Contact</a>
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="services.html" class="nav-link">Services</a>
+        <a href="work.html" class="nav-link">Portfolio</a>
+        <a href="about.html" class="nav-link">About</a>
+        <a href="contact.html" class="nav-link">Contact</a>
+        <a href="contact.html" class="btn btn-primary" style="padding:0.55rem 1.1rem;font-size:0.85rem;">Request Quote</a>
       </nav>
     </div>
-  </header>
+  </header>  <main>
+    <section class="hero-horizontal-banner" id="home">
+      <div class="hero-banner-shell" data-animate>
+        <div class="hero-status">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span>Business Portfolio &amp; Service Centre &bull; Zambia</span>
+        </div>
 
-  <main>
-    <!-- Hero Section -->
-    <section class="hero" id="hero">
-      <div class="section-container hero-grid">
-        <div class="hero-content">
-          <div class="hero-status">
-            <span><span aria-hidden="true"></span> Open to software and design work</span>
+        <h1 class="hero-banner-headline">
+          <span class="brand-lead">ED MEDIA PRO</span> &mdash;
+          <span class="gradient-text">Digital, Print &amp; Software Solutions.</span>
+        </h1>
+
+        <p class="hero-typing-row" style="margin-bottom:0.85rem;">
+          <span id="typingText">Software Engineering &amp; Web Development</span><span class="typing-cursor" aria-hidden="true"></span>
+        </p>
+
+        <p class="hero-banner-sub">
+          We build custom websites and business software, craft standout brand identities, and operate a fast, confidential printing and document service centre for businesses, institutions, and individuals.
+        </p>
+
+        <div class="hero-banner-bar">
+          <div class="hero-actions" style="margin-bottom:0;">
+            <a href="contact.html" class="btn btn-primary">
+              <i class="fas fa-paper-plane" aria-hidden="true"></i> Request a Quote
+            </a>
+            <a href="services.html" class="btn btn-secondary">
+              <i class="fas fa-th-large" aria-hidden="true"></i> Explore Services
+            </a>
+            <a href="https://wa.me/260775948814?text=Hello%20ED%20MEDIA%20PRO%2C%20I%20would%20like%20to%20inquire%20about%20your%20services." target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+              <i class="fab fa-whatsapp" aria-hidden="true"></i> Order on WhatsApp
+            </a>
           </div>
 
-          <h1 class="hero-title">
-            I build <span class="gradient-text">practical software.</span>
-          </h1>
-
-          <p class="hero-typing-row">
-            <span id="typingText">Full-stack engineer Ã‚Â· systems builder</span>
-          </p>
-
-          <p class="hero-bio">
-            I turn operational needs into web platforms and desktop systems. I also lead <strong>ED MEDIA PRO</strong>, creating brand and campaign work for organizations and businesses.
-          </p>
-
-          <div class="hero-actions">
-            <a href="#projects" class="btn btn-primary">
-              View My Work
-            </a>
-            <a href="public/resume-edward-kasongo.pdf" download class="btn btn-secondary">
-              Download CV
-            </a>
-            <a href="#contact" class="btn btn-secondary">
-              Let's Talk
-            </a>
-          </div>
-
-          <div class="hero-stats">
+          <div class="hero-banner-metrics">
             <div>
               <span class="stat-value" data-count="20">20+</span>
               <span class="stat-label">Clients Served</span>
             </div>
             <div>
-              <span class="stat-value" data-count="6">6+</span>
-              <span class="stat-label">Major Projects</span>
+              <span class="stat-value" data-count="3">3</span>
+              <span class="stat-label">Core Service Pillars</span>
             </div>
             <div>
-              <span class="stat-value" data-count="3">3+</span>
-              <span class="stat-label">Years Experience</span>
+              <span class="stat-value">24&ndash;72h</span>
+              <span class="stat-label">Print &amp; Design Turnaround</span>
             </div>
           </div>
-        </div>
-
-        <div class="hero-visual">
-          <figure class="profile-frame">
-            <img
-              src="src/assets/images/profile/jr.webp"
-              alt="Portrait of Edward Jr. Kasongo"
-              width="360"
-              height="450"
-            >
-            <figcaption class="profile-caption">
-              <strong>ED MEDIA PRO</strong> &bull; Software &amp; Visual Media
-            </figcaption>
-          </figure>
         </div>
       </div>
     </section>
 
-    <!-- About Section -->
-    <section class="section" id="about">
+    <section class="section" style="padding: var(--section-pad-y) 1.5rem;">
       <div class="section-container">
         <div class="section-header" data-animate>
-          <span class="section-eyebrow">About Me</span>
-          <h2 class="section-title">Engineering Logic Meets Creative Design</h2>
+          <span class="section-eyebrow">What We Do</span>
+          <h2 class="section-title">Three Service Pillars Under One Roof</h2>
           <p class="section-subtitle">
-            Building practical digital solutions for Zambian communities and organizations while growing an independent media brand.
+            From urgent office document printing to brand campaigns and full-stack software engineering.
           </p>
         </div>
-
-        <div class="about-grid">
-          <div class="about-narrative" data-animate>
-            <p>
-              I am pursuing a <strong>BSc in Computer Science at Mulungushi University</strong> in Zambia, focusing on full-stack web engineering, relational database design, desktop Java systems, and applied AI integration.
-            </p>
-            <p>
-              Alongside software development, I lead <strong>ED MEDIA PRO</strong>, where I have delivered brand identities, event campaigns, book launch promos, and digital visuals for over 20 clients.
-            </p>
-            <p>
-              Whether architecting an agricultural platform for the ZAMREN Hackathon or designing a commercial campaign, I focus on clarity, usability, and real-world impact.
-            </p>
-          </div>
-
-          <div class="about-pillars" data-animate>
-            <article class="pillar-card">
-              <div class="pillar-icon"><i class="fas fa-compass" aria-hidden="true"></i></div>
-              <h3>My Aim</h3>
-              <p>
-                To become a well-rounded software engineer and creative director solving real-world problems with reliable digital tools while scaling ED MEDIA PRO into a recognized media brand.
-              </p>
-            </article>
-
-            <article class="pillar-card">
-              <div class="pillar-icon"><i class="fas fa-lightbulb" aria-hidden="true"></i></div>
-              <h3>My Mission</h3>
-              <p>
-                Using creativity, technology, and faith to transform ideas into meaningful user experiences and inspire young builders across Zambia.
-              </p>
-            </article>
-          </div>
+        <div class="services-grid" id="servicesGrid" data-preview="true" data-animate></div>
+        <div style="text-align:center;margin-top:2rem;">
+          <a href="services.html" class="btn btn-secondary">
+            View Full Service Centre Catalog <i class="fas fa-arrow-right" aria-hidden="true"></i>
+          </a>
         </div>
       </div>
     </section>
 
-    <!-- Skills Section (Populated by src/js/render.js) -->
-    <section class="section" id="skills">
+    <section class="section" style="padding: var(--section-pad-y) 1.5rem; background: var(--color-bg-secondary);">
       <div class="section-container">
         <div class="section-header" data-animate>
-          <span class="section-eyebrow">Capabilities</span>
-          <h2 class="section-title">Technical &amp; Creative Stack</h2>
+          <span class="section-eyebrow">Simple Ordering</span>
+          <h2 class="section-title">How to Work With ED MEDIA PRO</h2>
           <p class="section-subtitle">
-            Tools and technologies organized by domain and real project application.
+            Walk-in service in Mansa &amp; Kabwe, or seamless remote ordering via WhatsApp and email.
           </p>
         </div>
-
-        <div id="skillsContent" class="skills-categories" data-animate>
-          <div class="skill-category-block">
-            <h3>Development</h3>
-            <p>HTML5, CSS3, JavaScript (ES6+), React, TypeScript, Node.js, Express, Java (Swing, Maven), SQL (PostgreSQL, MySQL), Python.</p>
-          </div>
-          <div class="skill-category-block">
-            <h3>Design &amp; Media (ED MEDIA PRO)</h3>
-            <p>Graphic Design, Digital Branding, Adobe Photoshop, UI/UX Design, Figma, Commercial &amp; Event Photography.</p>
-          </div>
-          <div class="skill-category-block">
-            <h3>Tools &amp; Infrastructure</h3>
-            <p>Git, GitHub, Google AI / Gemini API Integration, Postman, Vite, VS Code, Technical Documentation.</p>
-          </div>
-        </div>
+        <div class="steps-grid" id="orderStepsGrid" data-animate></div>
       </div>
     </section>
 
-    <!-- Projects Section (Populated by src/js/render.js) -->
-    <section class="section" id="projects">
+    <section class="section" style="padding: var(--section-pad-y) 1.5rem;">
       <div class="section-container">
         <div class="section-header" data-animate>
-          <span class="section-eyebrow">Selected Work</span>
-          <h2 class="section-title">Featured Projects &amp; Design Portfolio</h2>
+          <span class="section-eyebrow">Selected Proof</span>
+          <h2 class="section-title">Featured Software &amp; Brand Work</h2>
           <p class="section-subtitle">
-            Full-stack platforms, Java desktop applications, system architectures, and ED MEDIA PRO campaigns.
+            Real systems and visual campaigns delivered for businesses, organizations, and communities.
           </p>
         </div>
-
-        <div class="project-filters" role="group" aria-label="Filter projects by category">
-          <button type="button" class="filter-btn active" data-filter="all">All Work</button>
-          <button type="button" class="filter-btn" data-filter="fullstack">Full-Stack &amp; Systems</button>
-          <button type="button" class="filter-btn" data-filter="desktop">Desktop Apps</button>
-          <button type="button" class="filter-btn" data-filter="design">ED MEDIA PRO</button>
-        </div>
-
-        <div id="projectsGrid" class="projects-grid">
-          <article class="project-card">
-            <div class="project-info">
-              <h3>AgriTech Smart Service</h3>
-              <p>Full-stack agricultural supply-chain web application built for the ZAMREN Hackathon using React, TypeScript, Node.js, PostgreSQL, and Google AI.</p>
-            </div>
-          </article>
-          <article class="project-card">
-            <div class="project-info">
-              <h3>Library Management System</h3>
-              <p>Role-based desktop application built with Java Swing, MySQL, HikariCP, iText PDF, and jBCrypt for automated book circulation and reporting.</p>
-            </div>
-          </article>
-          <article class="project-card">
-            <div class="project-info">
-              <h3>Selah Church App &amp; SafeRide Platform</h3>
-              <p>Microservices architecture, relational data modeling, and REST API platform designs for digital ministry and safety-first ride-hailing.</p>
-            </div>
-          </article>
-          <article class="project-card">
-            <div class="project-info">
-              <h3>Institutional ID Generator</h3>
-              <p>Batch-processing Java and shell-script automation utility for print-ready institutional ID card production.</p>
-            </div>
-          </article>
-          <article class="project-card">
-            <div class="project-info">
-              <h3>ED MEDIA PRO — Brand &amp; Campaign Design</h3>
-              <p>Commercial brand identities, event posters, book launch campaigns, and digital advertising delivered for 20+ clients in Zambia.</p>
-            </div>
-          </article>
+        <div class="projects-grid" id="projectsGrid" data-limit="3" data-animate></div>
+        <div style="text-align:center;margin-top:2rem;">
+          <a href="work.html" class="btn btn-secondary">
+            Explore All Projects &amp; Design Gallery <i class="fas fa-arrow-right" aria-hidden="true"></i>
+          </a>
         </div>
       </div>
     </section>
 
-    <!-- Education & Certifications (Populated by src/js/render.js) -->
-    <section class="section" id="credentials">
-      <div class="section-container">
-        <div class="section-header" data-animate>
-          <span class="section-eyebrow">Background</span>
-          <h2 class="section-title">Education, Hackathons &amp; Credentials</h2>
-        </div>
-
-        <div id="certGrid" class="cert-grid" data-animate></div>
-      </div>
-    </section>
-
-    <!-- Contact Section -->
-    <section class="section" id="contact">
-      <div class="section-container">
-        <div class="section-header" data-animate>
-          <span class="section-eyebrow">Get In Touch</span>
-          <h2 class="section-title">Let's Build Something Meaningful</h2>
-          <p class="section-subtitle">
-            Reach out for software development roles, collaborations, or ED MEDIA PRO design inquiries.
-          </p>
-        </div>
-
-        <div class="contact-grid">
-          <div class="contact-card" data-animate>
-            <div class="contact-item">
-              <div class="contact-item-meta">
-                <i class="fas fa-envelope" aria-hidden="true"></i>
-                <div>
-                  <span class="contact-label">Email</span>
-                  <a href="mailto:edmediapro07@gmail.com" class="contact-value" id="emailAddress">
-                    edmediapro07@gmail.com
-                  </a>
-                </div>
-              </div>
-              <button type="button" class="copy-btn" id="copyEmailBtn">
-                <i class="fas fa-copy" aria-hidden="true"></i> Copy
-              </button>
-            </div>
-
-            <div class="contact-item">
-              <div class="contact-item-meta">
-                <i class="fab fa-whatsapp" aria-hidden="true"></i>
-                <div>
-                  <span class="contact-label">Phone / WhatsApp</span>
-                  <a href="tel:+260775948814" class="contact-value">+260 775 948 814</a>
-                </div>
-              </div>
-              <a
-                href="https://wa.me/260775948814?text=Hi%20Edward%2C%20I%20visited%20your%20portfolio%20and%20would%20like%20to%20connect."
-                target="_blank"
-                rel="noopener noreferrer"
-                class="copy-btn"
-              >
-                <i class="fab fa-whatsapp" aria-hidden="true"></i> Chat
-              </a>
-            </div>
-
-            <div class="contact-item">
-              <div class="contact-item-meta">
-                <i class="fas fa-location-dot" aria-hidden="true"></i>
-                <div>
-                  <span class="contact-label">Location</span>
-                  <span class="contact-value">Mansa, Zambia</span>
-                </div>
-              </div>
-            </div>
-
-            <div class="social-links" aria-label="Social Media Links">
-              <a
-                href="https://www.linkedin.com/in/edward-jr-kasongo-b0a852259"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="social-link"
-                aria-label="LinkedIn Profile"
-              >
-                <i class="fab fa-linkedin-in" aria-hidden="true"></i>
-              </a>
-              <a
-                href="https://www.instagram.com/edwardjrkasongo"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="social-link"
-                aria-label="Instagram Profile"
-              >
-                <i class="fab fa-instagram" aria-hidden="true"></i>
-              </a>
-              <a
-                href="https://github.com/snapfing-ed"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="social-link"
-                aria-label="GitHub Profile"
-              >
-                <i class="fab fa-github" aria-hidden="true"></i>
-              </a>
-            </div>
-          </div>
-
-          <form class="contact-form" id="contactForm" data-animate>
-            <div class="form-group">
-              <label for="senderName">Your Name</label>
-              <input type="text" id="senderName" name="name" class="form-control" placeholder="Jane Banda" required>
-            </div>
-
-            <div class="form-group">
-              <label for="senderEmail">Email Address</label>
-              <input type="email" id="senderEmail" name="email" class="form-control" placeholder="jane@example.com" required>
-            </div>
-
-            <div class="form-group">
-              <label for="senderSubject">Inquiry Type</label>
-              <input type="text" id="senderSubject" name="subject" class="form-control" placeholder="Web Development / ED MEDIA PRO Branding" required>
-            </div>
-
-            <div class="form-group">
-              <label for="senderMessage">Message</label>
-              <textarea id="senderMessage" name="message" class="form-control" placeholder="Tell me about your project or opportunity..." required></textarea>
-            </div>
-
-            <div style="display:flex;flex-wrap:wrap;gap:0.75rem;">
-              <button type="submit" class="btn btn-primary" id="contactSubmitBtn">
-                <i class="fas fa-envelope" aria-hidden="true"></i> Prepare Email
-              </button>
-              <button type="button" class="btn btn-secondary" id="sendWhatsAppBtn">
-                <i class="fab fa-whatsapp" aria-hidden="true"></i> Send via WhatsApp
-              </button>
-            </div>
-            <p style="font-size:0.78rem;color:var(--color-text-muted);margin-top:0.5rem;">Opens your email app or WhatsApp with your message pre-filled so you can review and send.</p>
-            <p class="form-feedback" id="formFeedback" role="status" aria-live="polite"></p>
-          </form>
+    <section class="section" style="padding: 0 1.5rem var(--section-pad-y);">
+      <div class="cta-banner" data-animate>
+        <span class="section-eyebrow">Ready to Start?</span>
+        <h2>Need Documents Printed, a Brand Designed, or Software Built?</h2>
+        <p>Send your document file, design brief, or software idea today for a fast, transparent quote.</p>
+        <div class="cta-actions">
+          <a href="contact.html" class="btn btn-primary"><i class="fas fa-file-invoice" aria-hidden="true"></i> Request a Quote</a>
+          <a href="https://wa.me/260775948814" target="_blank" rel="noopener noreferrer" class="btn btn-secondary"><i class="fab fa-whatsapp" aria-hidden="true"></i> WhatsApp +260 775 948 814</a>
         </div>
       </div>
     </section>
-  </main>
-
-  <footer class="footer">
-    <div class="footer-inner">
+  </main>  <footer class="footer">
+    <div class="section-container footer-inner">
       <div>
-        <p>&copy; <span id="currentYear">2026</span> Edward Jr. Kasongo &bull; <strong>ED MEDIA PRO</strong>. All rights reserved.</p>
-        <p style="font-size:0.82rem;opacity:0.75;margin-top:0.25rem;">Software Engineering &amp; Creative Media &bull; Kabwe, Zambia</p>
+        <a href="index.html" class="nav-brand">
+        <img src="public/favicon.svg" alt="" class="brand-logo-svg" width="34" height="34">
+        <span class="brand-lockup">
+          <span class="brand-name">ED MEDIA PRO</span>
+          <span class="brand-sub">Print &bull; Design &bull; Software</span>
+        </span>
+      </a>
+        <p style="font-size:0.88rem;color:var(--color-text-secondary);">
+          Software Engineering, Graphic Design &amp; Document Service Centre &bull; Mansa &amp; Kabwe, Zambia
+        </p>
       </div>
-      <div class="footer-links" style="display:flex;flex-wrap:wrap;gap:1.1rem;align-items:center;font-size:0.88rem;">
-        <a href="#projects">Projects</a>
-        <a href="#credentials">Credentials</a>
-        <a href="#contact">Contact</a>
-        <a href="#hero" aria-label="Back to top"><i class="fas fa-arrow-up" aria-hidden="true"></i> Top</a>
+      <div class="footer-links" style="display:flex;flex-wrap:wrap;gap:1.1rem;font-size:0.9rem;">
+        <a href="index.html">Home</a>
+        <a href="services.html">Services</a>
+        <a href="work.html">Portfolio</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
       </div>
+    </div>
+    <div class="section-container" style="margin-top:1.5rem;padding-top:1.25rem;border-top:var(--border-subtle);display:flex;flex-wrap:wrap;justify-content:space-between;gap:0.75rem;font-size:0.82rem;color:var(--color-text-muted);">
+      <span>&copy; <span id="currentYear">2026</span> ED MEDIA PRO. All rights reserved.</span>
+      <span>WhatsApp / Call: +260 775 948 814 &bull; edmediapro07@gmail.com</span>
     </div>
   </footer>
-
-  <!-- Lightbox Modal for ED MEDIA PRO Design Gallery -->
-  <div class="modal-backdrop" id="galleryModal" role="dialog" aria-modal="true" aria-labelledby="galleryModalTitle" hidden>
-    <div class="modal-dialog">
-      <button type="button" class="modal-close" id="closeGalleryModal" aria-label="Close gallery">
-        <i class="fas fa-times" aria-hidden="true"></i>
-      </button>
-      <h3 id="galleryModalTitle">ED MEDIA PRO ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â‚¬Å¾Ã‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€šÃ‚Â ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¾Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Â¦Ãƒâ€šÃ‚Â¡ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â‚¬Å¾Ã‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Â¦Ãƒâ€šÃ‚Â¡ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€šÃ‚Â¦ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¡ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Â¦Ãƒâ€šÃ‚Â¡ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â‚¬Å¾Ã‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â¦ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¡ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Â¦Ãƒâ€šÃ‚Â¡ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â Campaign Gallery</h3>
-      <div id="galleryModalBody"></div>
-    </div>
-  </div>
-
-  <!-- Floating AI Resume Assistant Mount (Wired in Module 4) -->
   <div id="aiChatWidget"></div>
-
-  <!-- ES Module Entry Point -->
   <script type="module" src="src/js/main.js"></script>
-  <script>
-    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
-  </script>
-  <script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>

@@ -1,5 +1,7 @@
 // src/js/main.js
 import {
+  renderServices,
+  renderOrderSteps,
   renderSkills,
   renderProjects,
   syncDynamicProjects,
@@ -7,14 +9,18 @@ import {
   initGalleryModal,
   renderCertifications
 } from './render.js';
+import { initParticles } from './modules/particles.js';
+import { initCursorGlow } from './modules/cursor.js';
 import { initNavbar } from './modules/navbar.js';
+import { initTyping } from './modules/typing.js';
 import { initAnimations } from './modules/animations.js';
 import { initContact } from './modules/contact.js';
 import { initAIChat } from './modules/ai-chat.js';
-import { initTyping } from './modules/typing.js';
 
 document.addEventListener('DOMContentLoaded', () => {
-  // 1. Render dynamic data sections & merge CMS items
+  // 1. Render sections present on the active route
+  renderServices();
+  renderOrderSteps();
   renderSkills();
   renderProjects('all');
   syncDynamicProjects();
@@ -22,16 +28,27 @@ document.addEventListener('DOMContentLoaded', () => {
   initGalleryModal();
   renderCertifications();
 
-  // 2. Initialize interactive UI, ambient effects & AI Resume Assistant
+  // 2. Pre-fill service dropdown on contact.html if ?service=... is in URL
+  const serviceSelect = document.getElementById('senderSubject');
+  if (serviceSelect) {
+    const requested = new URLSearchParams(window.location.search).get('service');
+    if (requested) {
+      const match = Array.from(serviceSelect.options).find(
+        (opt) => opt.value.toLowerCase() === requested.toLowerCase()
+      );
+      if (match) serviceSelect.value = match.value;
+    }
+  }
+
+  // 3. Initialize shared UI, ambient effects & AI Client Assistant
   initNavbar();
-  initAnimations();
   initTyping();
+  initAnimations();
+  initParticles();
+  initCursorGlow();
   initContact();
   initAIChat();
 
-  // 3. Keep footer copyright year current
   const yearEl = document.getElementById('currentYear');
-  if (yearEl) {
-    yearEl.textContent = String(new Date().getFullYear());
-  }
+  if (yearEl) yearEl.textContent = String(new Date().getFullYear());
 });

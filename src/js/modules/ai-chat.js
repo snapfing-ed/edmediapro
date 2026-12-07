@@ -7,20 +7,20 @@ export function initAIChat() {
 
   mount.innerHTML = `
     <button type="button" class="ai-chat-launcher" id="aiChatToggle" aria-expanded="false" aria-controls="aiChatPanel">
-      <i class="fas fa-robot" aria-hidden="true"></i>
-      <span>Ask AI About Edward</span>
+      <i class="fas fa-sparkles" aria-hidden="true"></i>
+      <span>Ask ED</span>
     </button>
 
-    <section class="ai-chat-panel" id="aiChatPanel" aria-label="AI Resume Assistant" aria-hidden="true" hidden>
+    <section class="ai-chat-panel" id="aiChatPanel" aria-label="ED MEDIA PRO Assistant" hidden aria-hidden="true">
       <header class="ai-chat-header">
         <div class="ai-chat-title-wrap">
           <div class="ai-chat-avatar"><i class="fas fa-sparkles" aria-hidden="true"></i></div>
           <div>
-            <h3>Edward's AI Assistant</h3>
-            <span>Grounded in Experience &amp; Projects</span>
+            <h3>Ask ED</h3>
+            <span>ED MEDIA PRO Service Desk</span>
           </div>
         </div>
-        <button type="button" class="ai-chat-close" id="aiChatClose" aria-label="Close AI chat">
+        <button type="button" class="ai-chat-close" id="aiChatClose" aria-label="Close Ask ED chat">
           <i class="fas fa-times" aria-hidden="true"></i>
         </button>
       </header>
@@ -41,7 +41,7 @@ export function initAIChat() {
           type="text"
           id="aiChatInput"
           class="ai-chat-input"
-          placeholder="Ask a question..."
+          placeholder="Ask about printing, design, or software..."
           maxlength="1000"
           required
         >
@@ -62,19 +62,11 @@ export function initAIChat() {
   const sendBtn = document.getElementById('aiChatSend');
 
   const setOpen = (open) => {
-    if (open) {
-      panel.removeAttribute('hidden');
-      panel.setAttribute('aria-hidden', 'false');
-      panel.classList.add('open');
-      toggleBtn.setAttribute('aria-expanded', 'true');
-      input.focus();
-    } else {
-      panel.classList.remove('open');
-      panel.setAttribute('aria-hidden', 'true');
-      panel.setAttribute('hidden', '');
-      toggleBtn.setAttribute('aria-expanded', 'false');
-      toggleBtn.focus();
-    }
+    panel.hidden = !open;
+    panel.classList.toggle('open', open);
+    panel.setAttribute('aria-hidden', String(!open));
+    toggleBtn.setAttribute('aria-expanded', String(open));
+    if (open) input.focus();
   };
 
   toggleBtn.addEventListener('click', () => setOpen(!panel.classList.contains('open')));
@@ -119,6 +111,7 @@ export function initAIChat() {
 
     appendMessage('user', trimmed);
     input.value = '';
+    input.disabled = true;
     sendBtn.disabled = true;
 
     const typingEl = appendMessage('bot', 'Thinking...');
@@ -130,24 +123,32 @@ export function initAIChat() {
         body: JSON.stringify({ message: trimmed, history })
       });
       const data = await res.json();
-
-      if (!res.ok) { const err = new Error(data.error || 'Assistant unavailable.'); err.status = res.status; throw err; }
+      if (!res.ok) {
+        const err = new Error(data.error || 'Assistant unavailable.');
+        err.status = res.status;
+        throw err;
+      }
 
       renderFormattedText(typingEl, data.reply);
       history.push({ role: 'user', text: trimmed }, { role: 'model', text: data.reply });
-    } catch (err) { typingEl.textContent = err?.status === 429 ? 'I am receiving too many questions at once—please wait 15 seconds and ask again, or message us directly on WhatsApp (+260 775 948 814).' : 'AI assistant is temporarily busy. Please try again in a moment or contact Edward directly via WhatsApp (+260 775 948 814) or Email.';
+    } catch (err) {
+      typingEl.textContent =
+        err?.status === 429
+          ? 'Too many questions at once—please wait 15 seconds and ask again, or message us on WhatsApp (+260 775 948 814).'
+          : 'Ask ED is temporarily offline. Please reach ED MEDIA PRO directly via WhatsApp (+260 775 948 814) or Email (edmediapro07@gmail.com).';
     } finally {
+      input.disabled = false;
       sendBtn.disabled = false;
       input.focus();
     }
   };
 
   chipsEl?.addEventListener('click', (e) => {
-    const chip = e.target.closest('[data-prompt]');
-    if (chip) sendPrompt(chip.dataset.prompt);
+    const chip = e.target.closest('.ai-chip');
+    if (chip?.dataset.prompt) sendPrompt(chip.dataset.prompt);
   });
 
-  form.addEventListener('submit', (e) => {
+  form?.addEventListener('submit', (e) => {
     e.preventDefault();
     sendPrompt(input.value);
   });
