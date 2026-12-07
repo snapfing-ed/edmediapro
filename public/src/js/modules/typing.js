@@ -4,10 +4,10 @@ export function initTyping() {
   if (!target) return;
 
   const roles = [
-    'Full-Stack Developer',
-    'Systems Architect & Software Builder',
-    'Founder & Creative Director @ ED MEDIA PRO',
-    'Java & Applied AI Builder'
+    'Full-stack engineer · systems builder',
+    'Software developer · problem solver',
+    'Creative designer · brand builder',
+    'Founder · ED MEDIA PRO'
   ];
 
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {

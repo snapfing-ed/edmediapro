@@ -21,7 +21,7 @@
   border-radius: 0;
   background: transparent;
   border: 0;
-  border-bottom: var(--border-accent);
+  border-bottom: 0;
   font-size: 0.84rem;
   font-weight: 500;
   color: var(--color-text-secondary);
@@ -54,13 +54,7 @@
 }
 
 .typing-cursor {
-  display: inline-block;
-  width: 2px;
-  height: 1.15em;
-  background: var(--color-accent-secondary);
-  vertical-align: middle;
-  margin-left: 3px;
-  animation: blinkCursor 0.9s infinite;
+  display: none;
 }
 
 .hero-bio {
@@ -75,6 +69,10 @@
   flex-wrap: wrap;
   gap: 1rem;
   margin-bottom: 2rem;
+}
+
+.hero-actions .btn {
+  border-radius: 3px;
 }
 
 .hero-stats {

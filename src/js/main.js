@@ -11,6 +11,7 @@ import { initNavbar } from './modules/navbar.js';
 import { initAnimations } from './modules/animations.js';
 import { initContact } from './modules/contact.js';
 import { initAIChat } from './modules/ai-chat.js';
+import { initTyping } from './modules/typing.js';
 
 document.addEventListener('DOMContentLoaded', () => {
   // 1. Render dynamic data sections & merge CMS items
@@ -24,6 +25,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // 2. Initialize interactive UI, ambient effects & AI Resume Assistant
   initNavbar();
   initAnimations();
+  initTyping();
   initContact();
   initAIChat();
 
