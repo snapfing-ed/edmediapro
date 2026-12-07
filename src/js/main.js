@@ -9,10 +9,7 @@ import {
   initGalleryModal,
   renderCertifications
 } from './render.js';
-import { initParticles } from './modules/particles.js';
-import { initCursorGlow } from './modules/cursor.js';
 import { initNavbar } from './modules/navbar.js';
-import { initTyping } from './modules/typing.js';
 import { initAnimations } from './modules/animations.js';
 import { initContact } from './modules/contact.js';
 import { initAIChat } from './modules/ai-chat.js';
@@ -40,12 +37,9 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
-  // 3. Initialize shared UI, ambient effects & AI Client Assistant
+  // 3. Initialize shared UI and the client assistant
   initNavbar();
-  initTyping();
   initAnimations();
-  initParticles();
-  initCursorGlow();
   initContact();
   initAIChat();
 

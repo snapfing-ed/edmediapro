@@ -19,13 +19,7 @@ export function renderServices() {
       const itemsHTML = displayItems
         .map(
           (item) => `
-          <li>
-            <i class="fas fa-check-circle" aria-hidden="true"></i>
-            <div>
-              <strong>${item.name}</strong>
-              <span>${item.detail}</span>
-            </div>
-          </li>
+          <li><i class="fas fa-check" aria-hidden="true"></i> ${item.name}</li>
         `
         )
         .join('');
@@ -33,20 +27,15 @@ export function renderServices() {
       const quoteHref = `contact.html?service=${encodeURIComponent(pillar.quoteCategory)}`;
 
       return `
-        <article class="service-pillar-card" id="${pillar.id}">
-          <div class="service-card-top">
-            <div class="icon-box"><i class="${pillar.icon}" aria-hidden="true"></i></div>
-            <span class="service-turnaround">${pillar.turnaround}</span>
+        <article class="featured-card" id="${pillar.id}">
+          <div class="featured-card-top">
+            <span class="featured-icon"><i class="${pillar.icon}" aria-hidden="true"></i></span>
+            <span class="featured-tag">${pillar.turnaround}</span>
           </div>
-          <div>
-            <span class="section-eyebrow" style="font-size:0.74rem;">${pillar.badge}</span>
-            <h3>${pillar.title}</h3>
-          </div>
-          <p class="service-pillar-summary">${pillar.summary}</p>
-          <ul class="service-checklist">${itemsHTML}</ul>
-          <a href="${quoteHref}" class="btn btn-primary" style="width:100%;justify-content:center;margin-top:0.5rem;">
-            <i class="fas fa-paper-plane" aria-hidden="true"></i> ${pillar.ctaText}
-          </a>
+          <h3>${pillar.title}</h3>
+          <p>${pillar.summary}</p>
+          <ul class="featured-bullets">${itemsHTML}</ul>
+          <a href="${quoteHref}" class="featured-link">${pillar.ctaText} <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
         </article>
       `;
     })
@@ -61,7 +50,7 @@ export function renderOrderSteps() {
     .map(
       (s) => `
       <div class="step-card">
-        <div class="step-header"><span class="step-number">STEP ${s.step}</span><div class="icon-box" style="width:34px;height:34px;font-size:0.88rem;"><i class="${s.icon}" aria-hidden="true"></i></div></div><h3>${s.title}</h3>
+        <div class="step-header"><span class="step-number">STEP ${s.step}</span><div class="icon-box icon-box-sm"><i class="${s.icon}" aria-hidden="true"></i></div></div><h3>${s.title}</h3>
         <p>${s.description}</p>
       </div>
     `
@@ -96,7 +85,7 @@ export function renderSkills() {
       (cat) => `
       <div class="skill-category-block">
         <div class="skill-category-header">
-          <div class="icon-box" style="width:36px;height:36px;font-size:0.92rem;"><i class="${cat.icon}" aria-hidden="true"></i></div>
+          <div class="icon-box icon-box-md"><i class="${cat.icon}" aria-hidden="true"></i></div>
           <h3>${cat.label}</h3>
         </div>
         <div class="skills-grid">
@@ -106,7 +95,7 @@ export function renderSkills() {
               <div class="skill-card">
                 <div class="skill-top">
                   <span class="skill-name-wrap">
-                    <i class="${skill.icon}" style="color: ${skill.color};" aria-hidden="true"></i>
+                    <i class="${skill.icon}" aria-hidden="true"></i>
                     <span>${skill.name}</span>
                   </span>
                   <span class="skill-tier">${skill.tier}</span>
@@ -149,7 +138,7 @@ export function renderProjects(filter = 'all') {
       const links = [];
       if (project.gallery && project.gallery.length > 0) {
         links.push(
-          `<button type="button" class="project-link" data-open-gallery="${project.id}" style="background:none;border:none;cursor:pointer;padding:0;">
+          `<button type="button" class="project-link" data-open-gallery="${project.id}">
             <i class="fas fa-images" aria-hidden="true"></i> View Gallery (${project.gallery.length})
           </button>`
         );
@@ -170,14 +159,10 @@ export function renderProjects(filter = 'all') {
       }
 
       return `
-        <article class="project-card" data-category="${project.category}">
-          <div class="project-image">
-            <div class="project-overlay">
-              <span class="project-tag">${project.tag}</span>
-            </div>
-            ${mediaHTML}
-          </div>
-          <div class="project-info">
+        <article class="work-row" data-category="${project.category}">
+          <div class="work-media">${mediaHTML}</div>
+          <div class="work-body">
+            <span class="work-eyebrow">${project.tag}</span>
             <h3>${project.title}</h3>
             <p>${project.description}</p>
             <div class="project-tech">${techHTML}</div>
@@ -217,13 +202,13 @@ export function initGalleryModal() {
 
     if (modalTitle) modalTitle.textContent = project.title;
     modalBody.innerHTML = `
-      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:1rem;margin-top:1.25rem;">
+      <div class="gallery-grid">
         ${project.gallery
           .map(
             (item) => `
-            <figure style="background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.08);border-radius:12px;overflow:hidden;">
-              <img src="${item.src}" alt="${item.title}" loading="lazy" style="width:100%;height:240px;object-fit:cover;">
-              <figcaption style="padding:0.65rem 0.85rem;font-size:0.85rem;color:#cbd5e1;font-weight:600;">
+            <figure class="gallery-item">
+              <img src="${item.src}" alt="${item.title}" loading="lazy">
+              <figcaption class="gallery-caption">
                 ${item.title}
               </figcaption>
             </figure>

@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0f2544">
   <title>ED MEDIA PRO | Commercial Printing, Graphic Design &amp; Software Solutions</title>
   <meta name="description" content="ED MEDIA PRO delivers commercial printing, confidential document services, graphic design, and custom web &amp; software development across Zambia and remotely worldwide.">
   <meta property="og:type" content="website">
@@ -14,17 +15,21 @@
   <link rel="icon" href="public/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Manrope:wght@400;500;600;700;800&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
   <link rel="stylesheet" href="src/styles/main.css">
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
   <!-- Primary Navigation -->
   <header class="navbar" id="navbar">
     <div class="nav-container">
-      <a href="index.html" class="nav-brand">
-        <span class="brand-badge">ED</span>
-        <span>ED MEDIA PRO</span>
+      <a href="index.html" class="nav-brand" aria-label="ED MEDIA PRO home">
+        <img src="src/assets/images/logo.svg" alt="" class="brand-logo-img" width="36" height="36">
+        <span class="brand-lockup">
+          <span class="brand-name">ED MEDIA PRO</span>
+          <span class="brand-sub">Quality Our Priority</span>
+        </span>
       </a>
 
       <button
@@ -43,56 +48,45 @@
         <a href="services.html" class="nav-link">Services</a>
         <a href="work.html" class="nav-link">Work</a>
         <a href="about.html" class="nav-link">About</a>
-        <a href="contact.html" class="nav-link">Contact</a>
+        <a href="contact.html" class="btn btn-primary nav-cta">Request a Quote</a>
       </nav>
     </div>
   </header>
 
-  <main>
+  <main id="main">
     <!-- End-to-End Full-Bleed Hero (No Enclosed Banner Box) -->
     <section class="hero-fullbleed" id="hero">
       <div class="hero-inner">
-        <div class="hero-kicker">
-          <span class="status-dot" aria-hidden="true"></span>
-          <span>Printing Shop &bull; Design Studio &bull; Software Engineering</span>
-        </div>
-
         <h1 class="hero-headline">
-          Print, Brand &amp; Build Digital Systems That <span>Move Your Business</span>
+          Print, design &amp; software for the <span>businesses Zambia is building.</span>
         </h1>
-
         <p class="hero-subline">
-          ED MEDIA PRO combines high-precision commercial printing, standout graphic design, and custom web &amp; mobile software under one roof &mdash; serving organizations in Mansa, Kabwe, Lusaka, and clients worldwide.
+          From a same-day print job to a custom business system, ED MEDIA PRO handles the printing, the branding and the software under one roof &mdash; serving organizations in Mansa, Kabwe, Lusaka and clients worldwide.
         </p>
-
         <div class="hero-cta-row">
-          <a href="services.html" class="hero-btn-primary">
-            <i class="fas fa-layer-group" aria-hidden="true"></i> Explore Services
-          </a>
-          <a href="contact.html" class="hero-btn-outline">
-            <i class="fas fa-paper-plane" aria-hidden="true"></i> Request a Quote
-          </a>
+          <a href="services.html" class="hero-btn-primary">Explore Services</a>
+          <a href="contact.html" class="hero-btn-outline">Request a Quote</a>
         </div>
       </div>
+    </section>
 
-      <div class="hero-strip">
-        <div class="hero-strip-inner">
-          <div class="hero-strip-item">
-            <strong>20+ Organizations</strong>
-            <span>Businesses, schools &amp; ministries served</span>
-          </div>
-          <div class="hero-strip-item">
-            <strong>Same-Day Print</strong>
-            <span>Confidential document &amp; WhatsApp print desk</span>
-          </div>
-          <div class="hero-strip-item">
-            <strong>Full-Stack &amp; Mobile</strong>
-            <span>Custom websites, portals &amp; desktop apps</span>
-          </div>
-          <div class="hero-strip-item">
-            <strong>Zambia &amp; Remote</strong>
-            <span>Mansa, Kabwe, Lusaka &amp; global delivery</span>
-          </div>
+    <section class="stats-band" aria-label="ED MEDIA PRO at a glance">
+      <div class="stats-inner">
+        <div class="stat-item">
+          <span class="stat-value">20+</span>
+          <span class="stat-label">Businesses, schools &amp; ministries served</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-value">24h</span>
+          <span class="stat-label">Print &amp; document turnaround, walk-in or WhatsApp</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-value">3</span>
+          <span class="stat-label">Cities served: Mansa, Kabwe &amp; Lusaka</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-value">24&ndash;72h</span>
+          <span class="stat-label">Design turnaround, flyers to brand kits</span>
         </div>
       </div>
     </section>
@@ -195,7 +189,7 @@
     <!-- Card-Free Editorial Band: How We Work -->
     <section class="open-band" aria-labelledby="howWeWorkHeading">
       <div class="section-container">
-        <div class="section-header" style="text-align:left;margin:0 0 2.5rem;max-width:640px;">
+        <div class="section-header">
           <span class="section-eyebrow">Why ED MEDIA PRO</span>
           <h2 class="section-title" id="howWeWorkHeading">Practical Execution, Zero Friction</h2>
         </div>
@@ -251,9 +245,12 @@
     <div class="section-container">
       <div class="footer-grid">
         <div class="footer-col">
-          <a href="index.html" class="footer-brand-link">
-            <span class="footer-brand-badge">ED</span>
-            <span>ED MEDIA PRO</span>
+          <a href="index.html" class="footer-brand-link" aria-label="ED MEDIA PRO home">
+            <img src="src/assets/images/logo.svg" alt="" class="brand-logo-img" width="36" height="36">
+            <span class="brand-lockup">
+              <span class="brand-name">ED MEDIA PRO</span>
+              <span class="brand-sub">Quality Our Priority</span>
+            </span>
           </a>
           <p class="footer-tagline">
             Commercial printing, document services, graphic design, and custom web &amp; software engineering led by Edward Jr. Kasongo.

@@ -8,7 +8,7 @@
 
 .about-narrative {
   padding: 0 2rem 0 0;
-  border-right: 1px solid rgba(241, 233, 220, 0.14);
+  border-right: 1px solid var(--color-border);
 }
 
 .about-narrative p + p {
@@ -27,7 +27,7 @@
 
 .pillar-card {
   padding: 1.2rem 0;
-  border-top: 1px solid rgba(241, 233, 220, 0.14);
+  border-top: 1px solid var(--color-border);
   transition: border-color var(--transition-fast);
 }
 
@@ -66,6 +66,6 @@
   .about-narrative {
     padding: 0 0 1.5rem;
     border-right: 0;
-    border-bottom: 1px solid rgba(241, 233, 220, 0.14);
+    border-bottom: 1px solid var(--color-border);
   }
 }

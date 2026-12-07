@@ -7,14 +7,14 @@ export function initAIChat() {
 
   mount.innerHTML = `
     <button type="button" class="ai-chat-launcher" id="aiChatToggle" aria-expanded="false" aria-controls="aiChatPanel">
-      <i class="fas fa-sparkles" aria-hidden="true"></i>
+      <i class="fas fa-comments" aria-hidden="true"></i>
       <span>Ask ED</span>
     </button>
 
     <section class="ai-chat-panel" id="aiChatPanel" aria-label="ED MEDIA PRO Assistant" hidden aria-hidden="true">
       <header class="ai-chat-header">
         <div class="ai-chat-title-wrap">
-          <div class="ai-chat-avatar"><i class="fas fa-sparkles" aria-hidden="true"></i></div>
+          <div class="ai-chat-avatar"><i class="fas fa-headset" aria-hidden="true"></i></div>
           <div>
             <h3>Ask ED</h3>
             <span>ED MEDIA PRO Service Desk</span>
@@ -114,7 +114,7 @@ export function initAIChat() {
     input.disabled = true;
     sendBtn.disabled = true;
 
-    const typingEl = appendMessage('bot', 'Thinking...');
+    const typingEl = appendMessage('bot', 'Typing...');
 
     try {
       const res = await fetch('/api/chat', {

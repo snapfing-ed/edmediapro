@@ -3,11 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>About ED MEDIA PRO | Software, Design & Document Centre</title>
-  <meta name="description" content="Learn about ED MEDIA PRO Ã¢â‚¬&rdquo; a multidisciplinary digital studio, software engineering agency, and document service centre serving Zambia.">
+  <meta name="theme-color" content="#0f2544">
+  <title>About ED MEDIA PRO | Software, Design &amp; Document Centre</title>
+  <meta name="description" content="Learn about ED MEDIA PRO &mdash; a multidisciplinary digital studio, software engineering agency, and document service centre serving Zambia.">
   <link rel="canonical" href="https://edmediapro.vercel.app/about">
-  <meta property="og:title" content="About ED MEDIA PRO | Software, Design & Document Centre">
-  <meta property="og:description" content="Learn about ED MEDIA PRO Ã¢â‚¬&rdquo; a multidisciplinary digital studio, software engineering agency, and document service centre serving Zambia.">
+  <meta property="og:title" content="About ED MEDIA PRO | Software, Design &amp; Document Centre">
+  <meta property="og:description" content="Learn about ED MEDIA PRO &mdash; a multidisciplinary digital studio, software engineering agency, and document service centre serving Zambia.">
   <meta property="og:url" content="https://edmediapro.vercel.app/about">
   <meta property="og:image" content="https://edmediapro.vercel.app/og-banner.png">
   <meta property="og:type" content="website">
@@ -19,13 +20,12 @@
   <link rel="stylesheet" href="src/styles/main.css">
 </head>
 <body>
-  <canvas id="particleCanvas" aria-hidden="true"></canvas>
-  <div id="cursorGlow" aria-hidden="true"></div>
+  <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="navbar" id="navbar">
     <div class="nav-container">
-      <a href="index.html" class="nav-brand">
-        <img src="public/favicon.svg" alt="" class="brand-logo-svg" width="34" height="34">
+      <a href="index.html" class="nav-brand" aria-label="ED MEDIA PRO home">
+        <img src="src/assets/images/logo.svg" alt="" class="brand-logo-img" width="36" height="36">
         <span class="brand-lockup">
           <span class="brand-name">ED MEDIA PRO</span>
           <span class="brand-sub">Print &bull; Design &bull; Software</span>
@@ -37,13 +37,12 @@
       <nav class="nav-links" id="navLinks" aria-label="Primary Navigation">
         <a href="index.html" class="nav-link">Home</a>
         <a href="services.html" class="nav-link">Services</a>
-        <a href="work.html" class="nav-link">Portfolio</a>
-        <a href="about.html" class="nav-link">About</a>
-        <a href="contact.html" class="nav-link">Contact</a>
-        <a href="contact.html" class="btn btn-primary" style="padding:0.55rem 1.1rem;font-size:0.85rem;">Request Quote</a>
+        <a href="work.html" class="nav-link">Work</a>
+        <a href="about.html" class="nav-link active">About</a>
+        <a href="contact.html" class="btn btn-primary nav-cta">Request a Quote</a>
       </nav>
     </div>
-  </header>  <main>
+  </header>  <main id="main">
     <section class="page-banner">
       <div class="page-banner-inner">
         <span class="section-eyebrow">About Us</span>
@@ -54,18 +53,18 @@
       </div>
     </section>
 
-    <section class="section" style="padding: var(--section-pad-y) 1.5rem;">
+    <section class="section">
       <div class="section-container about-grid" data-animate>
         <div class="about-narrative">
           <span class="section-eyebrow">Our Story</span>
-          <h2 style="font-size:1.85rem;margin:0.5rem 0 1rem;">Built for Practical, Real-World Impact</h2>
-          <p style="color:var(--color-text-secondary);margin-bottom:1rem;">
+          <h2 class="section-title">Built for Practical, Real-World Impact</h2>
+          <p class="body-copy">
             <strong>ED MEDIA PRO</strong> is a multidisciplinary digital studio, software engineering practice, and document service centre serving businesses, schools, churches, authors, and individuals across Zambia.
           </p>
-          <p style="color:var(--color-text-secondary);margin-bottom:1.5rem;">
+          <p class="body-copy body-copy-last">
             Instead of splitting your brand across separate printers, graphic designers, and software developers, ED MEDIA PRO delivers cohesive visual identity, print-ready production, and custom digital systems under one roof.
           </p>
-          <div style="display:flex;flex-wrap:wrap;gap:0.75rem;">
+          <div class="actions-row">
             <a href="services.html" class="btn btn-primary">Explore Our Services</a>
             <a href="contact.html" class="btn btn-secondary">Request a Quote</a>
           </div>
@@ -91,7 +90,7 @@
       </div>
     </section>
 
-    <section class="section" style="padding: var(--section-pad-y) 1.5rem; background: var(--color-bg-secondary);">
+    <section class="section section-alt">
       <div class="section-container">
         <div class="section-header" data-animate>
           <span class="section-eyebrow">Technical &amp; Creative Capabilities</span>
@@ -100,13 +99,15 @@
         <div id="skillsContent" data-animate></div>
       </div>
     </section>
-  </main>    <footer class="site-footer">
+  </main>
+
+  <footer class="site-footer">
     <div class="section-container">
       <div class="footer-grid">
         <div class="footer-col">
-          <a href="index.html" class="footer-brand-link">
-            <span class="footer-brand-badge">ED</span>
-            <span>ED MEDIA PRO</span>
+          <a href="index.html" class="footer-brand-link" aria-label="ED MEDIA PRO home">
+            <img src="src/assets/images/logo.svg" alt="" class="brand-logo-img" width="36" height="36">
+            <span class="brand-name">ED MEDIA PRO</span>
           </a>
           <p class="footer-tagline">
             Commercial printing, document services, graphic design, and custom web &amp; software engineering led by Edward Jr. Kasongo.

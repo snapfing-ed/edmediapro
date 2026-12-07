@@ -3,11 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Portfolio & Client Work | ED MEDIA PRO</title>
-  <meta name="description" content="Browse software systems, web applications, automation utilities, and ED MEDIA PRO graphic design & branding campaigns delivered across Zambia.">
+  <meta name="theme-color" content="#0f2544">
+  <title>Portfolio &amp; Client Work | ED MEDIA PRO</title>
+  <meta name="description" content="Browse software systems, web applications, automation utilities, and ED MEDIA PRO graphic design &amp; branding campaigns delivered across Zambia.">
   <link rel="canonical" href="https://edmediapro.vercel.app/work">
-  <meta property="og:title" content="Portfolio & Client Work | ED MEDIA PRO">
-  <meta property="og:description" content="Browse software systems, web applications, automation utilities, and ED MEDIA PRO graphic design & branding campaigns delivered across Zambia.">
+  <meta property="og:title" content="Portfolio &amp; Client Work | ED MEDIA PRO">
+  <meta property="og:description" content="Browse software systems, web applications, automation utilities, and ED MEDIA PRO graphic design &amp; branding campaigns delivered across Zambia.">
   <meta property="og:url" content="https://edmediapro.vercel.app/work">
   <meta property="og:image" content="https://edmediapro.vercel.app/og-banner.png">
   <meta property="og:type" content="website">
@@ -19,13 +20,12 @@
   <link rel="stylesheet" href="src/styles/main.css">
 </head>
 <body>
-  <canvas id="particleCanvas" aria-hidden="true"></canvas>
-  <div id="cursorGlow" aria-hidden="true"></div>
+  <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="navbar" id="navbar">
     <div class="nav-container">
-      <a href="index.html" class="nav-brand">
-        <img src="public/favicon.svg" alt="" class="brand-logo-svg" width="34" height="34">
+      <a href="index.html" class="nav-brand" aria-label="ED MEDIA PRO home">
+        <img src="src/assets/images/logo.svg" alt="" class="brand-logo-img" width="36" height="36">
         <span class="brand-lockup">
           <span class="brand-name">ED MEDIA PRO</span>
           <span class="brand-sub">Print &bull; Design &bull; Software</span>
@@ -37,13 +37,12 @@
       <nav class="nav-links" id="navLinks" aria-label="Primary Navigation">
         <a href="index.html" class="nav-link">Home</a>
         <a href="services.html" class="nav-link">Services</a>
-        <a href="work.html" class="nav-link">Portfolio</a>
+        <a href="work.html" class="nav-link active">Work</a>
         <a href="about.html" class="nav-link">About</a>
-        <a href="contact.html" class="nav-link">Contact</a>
-        <a href="contact.html" class="btn btn-primary" style="padding:0.55rem 1.1rem;font-size:0.85rem;">Request Quote</a>
+        <a href="contact.html" class="btn btn-primary nav-cta">Request a Quote</a>
       </nav>
     </div>
-  </header>  <main>
+  </header>  <main id="main">
     <section class="page-banner">
       <div class="page-banner-inner">
         <span class="section-eyebrow">Proven Delivery</span>
@@ -54,9 +53,9 @@
       </div>
     </section>
 
-    <section class="section" style="padding: var(--section-pad-y) 1.5rem;">
+    <section class="section">
       <div class="section-container">
-        <div class="project-filters" role="group" aria-label="Filter portfolio work" style="display:flex;flex-wrap:wrap;justify-content:center;gap:0.65rem;margin-bottom:2.25rem;">
+        <div class="project-filters" role="group" aria-label="Filter portfolio work">
           <button type="button" class="filter-btn active" data-filter="all">All Work</button>
           <button type="button" class="filter-btn" data-filter="design">Design &amp; Branding</button>
           <button type="button" class="filter-btn" data-filter="fullstack">Full-Stack &amp; Systems</button>
@@ -65,7 +64,7 @@
 
         <div class="projects-grid" id="projectsGrid" data-animate></div>
 
-        <div class="cta-banner" style="margin-top:3.5rem;" data-animate>
+        <div class="cta-banner" data-animate>
           <h2>Want Similar Results for Your Organization?</h2>
           <p>Whether you need an event campaign kit or a custom management system, let's scope your project.</p>
           <div class="cta-actions">
@@ -85,13 +84,15 @@
         <div id="galleryModalBody"></div>
       </div>
     </div>
-  </main>    <footer class="site-footer">
+  </main>
+
+  <footer class="site-footer">
     <div class="section-container">
       <div class="footer-grid">
         <div class="footer-col">
-          <a href="index.html" class="footer-brand-link">
-            <span class="footer-brand-badge">ED</span>
-            <span>ED MEDIA PRO</span>
+          <a href="index.html" class="footer-brand-link" aria-label="ED MEDIA PRO home">
+            <img src="src/assets/images/logo.svg" alt="" class="brand-logo-img" width="36" height="36">
+            <span class="brand-name">ED MEDIA PRO</span>
           </a>
           <p class="footer-tagline">
             Commercial printing, document services, graphic design, and custom web &amp; software engineering led by Edward Jr. Kasongo.

@@ -58,7 +58,7 @@
 }
 
 .skill-name-wrap i {
-  color: var(--color-navy) !important;
+  color: var(--color-navy);
   font-size: 1rem;
   width: 18px;
   text-align: center;

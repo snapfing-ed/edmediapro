@@ -3,11 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Request a Quote & Contact | ED MEDIA PRO</title>
-  <meta name="description" content="Contact ED MEDIA PRO in Mansa & Kabwe, Zambia or online. Request quotes for document printing, graphic design, websites, mobile apps, and custom software.">
+  <meta name="theme-color" content="#0f2544">
+  <title>Request a Quote &amp; Contact | ED MEDIA PRO</title>
+  <meta name="description" content="Contact ED MEDIA PRO in Mansa &amp; Kabwe, Zambia or online. Request quotes for document printing, graphic design, websites, mobile apps, and custom software.">
   <link rel="canonical" href="https://edmediapro.vercel.app/contact">
-  <meta property="og:title" content="Request a Quote & Contact | ED MEDIA PRO">
-  <meta property="og:description" content="Contact ED MEDIA PRO in Mansa & Kabwe, Zambia or online. Request quotes for document printing, graphic design, websites, mobile apps, and custom software.">
+  <meta property="og:title" content="Request a Quote &amp; Contact | ED MEDIA PRO">
+  <meta property="og:description" content="Contact ED MEDIA PRO in Mansa &amp; Kabwe, Zambia or online. Request quotes for document printing, graphic design, websites, mobile apps, and custom software.">
   <meta property="og:url" content="https://edmediapro.vercel.app/contact">
   <meta property="og:image" content="https://edmediapro.vercel.app/og-banner.png">
   <meta property="og:type" content="website">
@@ -19,13 +20,12 @@
   <link rel="stylesheet" href="src/styles/main.css">
 </head>
 <body>
-  <canvas id="particleCanvas" aria-hidden="true"></canvas>
-  <div id="cursorGlow" aria-hidden="true"></div>
+  <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="navbar" id="navbar">
     <div class="nav-container">
-      <a href="index.html" class="nav-brand">
-        <img src="public/favicon.svg" alt="" class="brand-logo-svg" width="34" height="34">
+      <a href="index.html" class="nav-brand" aria-label="ED MEDIA PRO home">
+        <img src="src/assets/images/logo.svg" alt="" class="brand-logo-img" width="36" height="36">
         <span class="brand-lockup">
           <span class="brand-name">ED MEDIA PRO</span>
           <span class="brand-sub">Print &bull; Design &bull; Software</span>
@@ -37,13 +37,12 @@
       <nav class="nav-links" id="navLinks" aria-label="Primary Navigation">
         <a href="index.html" class="nav-link">Home</a>
         <a href="services.html" class="nav-link">Services</a>
-        <a href="work.html" class="nav-link">Portfolio</a>
+        <a href="work.html" class="nav-link">Work</a>
         <a href="about.html" class="nav-link">About</a>
-        <a href="contact.html" class="nav-link">Contact</a>
-        <a href="contact.html" class="btn btn-primary" style="padding:0.55rem 1.1rem;font-size:0.85rem;">Request Quote</a>
+        <a href="contact.html" class="btn btn-primary nav-cta" aria-current="page">Request a Quote</a>
       </nav>
     </div>
-  </header>  <main>
+  </header>  <main id="main">
     <section class="page-banner">
       <div class="page-banner-inner">
         <span class="section-eyebrow">Quote &amp; Order Desk</span>
@@ -63,7 +62,7 @@
               <h3>Fast WhatsApp Order Desk</h3>
             </div>
             <p>Best for sending print documents, flyer briefs, or quick service inquiries.</p>
-            <a href="https://wa.me/260775948814?text=Hello%20ED%20MEDIA%20PRO%2C%20I%20would%20like%20to%20request%20a%20quote." target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="width:100%;">
+            <a href="https://wa.me/260775948814?text=Hello%20ED%20MEDIA%20PRO%2C%20I%20would%20like%20to%20request%20a%20quote." target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-block">
               <i class="fab fa-whatsapp" aria-hidden="true"></i> Chat on WhatsApp (+260 775 948 814)
             </a>
           </div>
@@ -74,7 +73,7 @@
               <h3>Official Email</h3>
             </div>
             <div class="contact-mono-value" id="emailAddress">edmediapro7@gmail.com</div>
-            <button type="button" id="copyEmailBtn" class="btn btn-secondary" style="padding:0.55rem 1.05rem;font-size:0.86rem;">
+            <button type="button" id="copyEmailBtn" class="btn btn-secondary btn-sm">
               <i class="fas fa-copy" aria-hidden="true"></i> Copy Email Address
             </button>
           </div>
@@ -84,7 +83,7 @@
               <div class="icon-box"><i class="fas fa-map-marker-alt" aria-hidden="true"></i></div>
               <h3>Service Coverage</h3>
             </div>
-            <p style="margin-bottom:0;">
+            <p class="mb-0">
               <strong>Mansa &amp; Kabwe, Zambia</strong> (Walk-in &amp; local delivery)<br>
               <strong>Nationwide &amp; International</strong> (Remote design, websites &amp; software)
             </p>
@@ -131,31 +130,85 @@
         </form>
       </div>
     </section>
-  </main>  <footer class="footer">
-    <div class="section-container footer-inner">
-      <div>
-        <a href="index.html" class="nav-brand">
-        <img src="public/favicon.svg" alt="" class="brand-logo-svg" width="34" height="34">
-        <span class="brand-lockup">
-          <span class="brand-name">ED MEDIA PRO</span>
-          <span class="brand-sub">Print &bull; Design &bull; Software</span>
-        </span>
-      </a>
-        <p style="font-size:0.88rem;color:var(--color-text-secondary);">
-          Software Engineering, Graphic Design &amp; Document Service Centre &bull; Mansa &amp; Kabwe, Zambia
-        </p>
+  </main>
+
+  <footer class="site-footer">
+    <div class="section-container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <a href="index.html" class="footer-brand-link" aria-label="ED MEDIA PRO home">
+            <img src="src/assets/images/logo.svg" alt="" class="brand-logo-img" width="36" height="36">
+            <span class="brand-name">ED MEDIA PRO</span>
+          </a>
+          <p class="footer-tagline">
+            Commercial printing, document services, graphic design, and custom web &amp; software engineering led by Edward Jr. Kasongo.
+          </p>
+          <div class="footer-socials" aria-label="Social Media Links">
+            <a href="https://wa.me/260775948814" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
+              <i class="fab fa-whatsapp" aria-hidden="true"></i>
+            </a>
+            <a href="https://www.linkedin.com/in/edward-jr-kasongo-b0a852259" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+              <i class="fab fa-linkedin-in" aria-hidden="true"></i>
+            </a>
+            <a href="https://www.instagram.com/edwardjrkasongo" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+              <i class="fab fa-instagram" aria-hidden="true"></i>
+            </a>
+            <a href="https://github.com/AstroTechZM" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+              <i class="fab fa-github" aria-hidden="true"></i>
+            </a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h3>Quick Links</h3>
+          <ul class="footer-list">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="work.html">Selected Work</a></li>
+            <li><a href="about.html">About &amp; Credentials</a></li>
+            <li><a href="contact.html">Request a Quote</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3>Core Services</h3>
+          <ul class="footer-list">
+            <li><a href="services.html#printing">Printing &amp; Document Shop</a></li>
+            <li><a href="services.html#design">Graphic Design &amp; Branding</a></li>
+            <li><a href="services.html#software">Web, Mobile &amp; Software Dev</a></li>
+            <li><a href="contact.html">Bulk &amp; Corporate Orders</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3>Contact &amp; Hours</h3>
+          <ul class="footer-list footer-contact-list">
+            <li>
+              <i class="fab fa-whatsapp" aria-hidden="true"></i>
+              <a href="https://wa.me/260775948814" target="_blank" rel="noopener noreferrer">+260 775 948 814</a>
+            </li>
+            <li>
+              <i class="fas fa-envelope" aria-hidden="true"></i>
+              <a href="mailto:edmediapro7@gmail.com">edmediapro7@gmail.com</a>
+            </li>
+            <li>
+              <i class="fas fa-location-dot" aria-hidden="true"></i>
+              <span>Mansa, Kabwe &amp; Lusaka, Zambia (Remote Worldwide)</span>
+            </li>
+            <li>
+              <i class="fas fa-clock" aria-hidden="true"></i>
+              <span>Mon &ndash; Sat: 08:00 &ndash; 18:00 CAT</span>
+            </li>
+          </ul>
+        </div>
       </div>
-      <div class="footer-links" style="display:flex;flex-wrap:wrap;gap:1.1rem;font-size:0.9rem;">
-        <a href="index.html">Home</a>
-        <a href="services.html">Services</a>
-        <a href="work.html">Portfolio</a>
-        <a href="about.html">About</a>
-        <a href="contact.html">Contact</a>
+
+      <div class="footer-bottom">
+        <p>&copy; <span id="currentYear">2026</span> ED MEDIA PRO &bull; Edward Jr. Kasongo. All rights reserved.</p>
+        <a href="#" class="footer-top-link" aria-label="Back to top">
+          <i class="fas fa-arrow-up" aria-hidden="true"></i> Back to Top
+        </a>
       </div>
-    </div>
-    <div class="section-container" style="margin-top:1.5rem;padding-top:1.25rem;border-top:var(--border-subtle);display:flex;flex-wrap:wrap;justify-content:space-between;gap:0.75rem;font-size:0.82rem;color:var(--color-text-muted);">
-      <span>&copy; <span id="currentYear">2026</span> ED MEDIA PRO. All rights reserved.</span>
-      <span>WhatsApp / Call: +260 775 948 814 &bull; edmediapro7@gmail.com</span>
     </div>
   </footer>
   <div id="aiChatWidget"></div>
