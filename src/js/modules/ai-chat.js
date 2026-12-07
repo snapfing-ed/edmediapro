@@ -26,13 +26,14 @@ export function initAIChat() {
       </header>
 
       <div class="ai-chat-messages" id="aiChatMessages" role="log" aria-live="polite">
-        <div class="ai-msg bot">Hi! I'm Edward Jr. Kasongo's portfolio assistant. Ask me about his full-stack tech stack, AgriTech hackathon build, Java systems, or ED MEDIA PRO design services.</div>
+        <div class="ai-msg bot">Welcome to ED MEDIA PRO! Ask me about our printing &amp; document services, graphic design, or custom web, mobile, and software development.</div>
       </div>
 
       <div class="ai-chat-chips" id="aiChatChips">
-        <button type="button" class="ai-chip" data-prompt="What is Edward's core tech stack?">Core tech stack?</button>
-        <button type="button" class="ai-chip" data-prompt="Tell me about AgriTech Smart Service.">AgriTech project</button>
-        <button type="button" class="ai-chip" data-prompt="Is Edward open to roles or freelance work?">Availability &amp; hiring</button>
+        <button type="button" class="ai-chip" data-prompt="What printing and document services do you offer?">Printing &amp; documents</button>
+        <button type="button" class="ai-chip" data-prompt="What graphic design and branding services does ED MEDIA PRO offer?">Graphic design</button>
+        <button type="button" class="ai-chip" data-prompt="Can you build a website, mobile app, or custom software for my business?">Web &amp; software dev</button>
+        <button type="button" class="ai-chip" data-prompt="How do I request a quote or place an order with ED MEDIA PRO?">Request a quote</button>
       </div>
 
       <form class="ai-chat-form" id="aiChatForm">
