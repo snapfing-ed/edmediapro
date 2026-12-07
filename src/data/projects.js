@@ -1,4 +1,4 @@
-﻿// src/data/projects.js
+// src/data/projects.js
 export const projects = [
   {
     id: 'agritech-smart-service',
@@ -86,13 +86,13 @@ export const projects = [
     category: 'design',
     tag: 'Creative Agency',
     icon: 'fas fa-palette',
-    image: 'src/assets/images/design/campaign_flyer.jpg',
+    image: 'src/assets/images/design/campaign_flyer.webp',
     gallery: [
-      { src: 'src/assets/images/design/campaign_flyer.jpg', title: 'Campaign Flyer' },
-      { src: 'src/assets/images/design/event_flyer.png', title: 'Event Poster' },
-      { src: 'src/assets/images/design/book_lauch.jpg', title: 'Book Launch Promo' },
-      { src: 'src/assets/images/design/ad.jpg', title: 'Commercial Social Ad' },
-      { src: 'src/assets/images/design/ads.png', title: 'Digital Ad Suite' }
+      { src: 'src/assets/images/design/campaign_flyer.webp', title: 'Campaign Flyer' },
+      { src: 'src/assets/images/design/event_flyer.webp', title: 'Event Poster' },
+      { src: 'src/assets/images/design/book_lauch.webp', title: 'Book Launch Promo' },
+      { src: 'src/assets/images/design/ad.webp', title: 'Commercial Social Ad' },
+      { src: 'src/assets/images/design/ads.webp', title: 'Digital Ad Suite' }
     ],
     description:
       'Delivered 20+ visual identity, social media campaign, book launch, and print collateral projects helping Zambian businesses and creators stand out with high-impact storytelling.',
