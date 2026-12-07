@@ -87,7 +87,7 @@ export default async function handler(req, res) {
       from: `"ED MEDIA PRO Website" <${gmailUser}>`,
       to: gmailUser,
       replyTo: isEmail ? contact : undefined,
-      subject: `[Quote Request] ${service} â€” ${name}`,
+      subject: `[Quote Request] ${service} — ${name}`,
       text: [
         `New quote request from ED MEDIA PRO website:`,
         ``,
@@ -101,7 +101,7 @@ export default async function handler(req, res) {
       html: `
         <div style="font-family:sans-serif;max-width:600px;border:1px solid #e2e8f0;border-radius:10px;overflow:hidden;">
           <div style="background:#0f2544;color:#ffffff;padding:16px 20px;">
-            <h2 style="margin:0;font-size:18px;">New Quote Request â€” ED MEDIA PRO</h2>
+            <h2 style="margin:0;font-size:18px;">New Quote Request — ED MEDIA PRO</h2>
           </div>
           <div style="padding:20px;color:#1e242b;line-height:1.6;">
             <p style="margin:0 0 8px;"><strong>Client / Organization:</strong> ${escapeHtml(name)}</p>

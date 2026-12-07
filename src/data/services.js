@@ -2,7 +2,7 @@
 export const servicePillars = [
   {
     id: 'printing-documents',
-    badge: 'Service Centre â€¢ Fast Turnaround',
+    badge: 'Service Centre • Fast Turnaround',
     title: 'Printing Shop & Document Services',
     icon: 'fas fa-print',
     summary:
@@ -27,7 +27,7 @@ export const servicePillars = [
     icon: 'fas fa-palette',
     summary:
       'Bold, print-ready and social-ready visual branding crafted to help Zambian businesses, churches, authors, and events stand out.',
-    turnaround: '24 â€“ 72 Hours',
+    turnaround: '24 – 72 Hours',
     items: [
       { name: 'Logos & Brand Identity Kits', detail: 'Custom logos, colour palettes, typography guides & brand assets' },
       { name: 'Event & Church Campaign Flyers', detail: 'High-converting posters, banners & social media promo graphics' },
@@ -44,8 +44,8 @@ export const servicePillars = [
     title: 'Web, Mobile & Custom Software',
     icon: 'fas fa-laptop-code',
     summary:
-      'Led by Founder Edward Jr. Kasongoâ€”modern business websites, mobile apps, and custom management software engineered for real operational workflows.',
-    turnaround: '1 â€“ 4 Weeks (Scoped)',
+      'Led by Founder Edward Jr. Kasongo—modern business websites, mobile apps, and custom management software engineered for real operational workflows.',
+    turnaround: '1 – 4 Weeks (Scoped)',
     items: [
       { name: 'Business Websites & Landing Pages', detail: 'Fast, mobile-responsive, SEO-ready websites & online portfolios' },
       { name: 'Full-Stack Web Applications', detail: 'Client portals, booking platforms, e-commerce & REST APIs' },
