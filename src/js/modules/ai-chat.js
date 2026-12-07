@@ -1,4 +1,4 @@
-﻿// src/js/modules/ai-chat.js
+// src/js/modules/ai-chat.js
 export function initAIChat() {
   const mount = document.getElementById('aiChatWidget');
   if (!mount) return;
@@ -11,13 +11,13 @@ export function initAIChat() {
       <span>Ask AI About Edward</span>
     </button>
 
-    <section class="ai-chat-panel" id="aiChatPanel" aria-label="AI Resume Assistant">
+    <section class="ai-chat-panel" id="aiChatPanel" aria-label="AI Resume Assistant" aria-hidden="true" hidden>
       <header class="ai-chat-header">
         <div class="ai-chat-title-wrap">
           <div class="ai-chat-avatar"><i class="fas fa-sparkles" aria-hidden="true"></i></div>
           <div>
             <h3>Edward's AI Assistant</h3>
-            <span>Grounded in Resume &amp; Projects</span>
+            <span>Grounded in Experience &amp; Projects</span>
           </div>
         </div>
         <button type="button" class="ai-chat-close" id="aiChatClose" aria-label="Close AI chat">
@@ -32,7 +32,7 @@ export function initAIChat() {
       <div class="ai-chat-chips" id="aiChatChips">
         <button type="button" class="ai-chip" data-prompt="What is Edward's core tech stack?">Core tech stack?</button>
         <button type="button" class="ai-chip" data-prompt="Tell me about AgriTech Smart Service.">AgriTech project</button>
-        <button type="button" class="ai-chip" data-prompt="Is Edward open to internships or freelance work?">Availability &amp; hiring</button>
+        <button type="button" class="ai-chip" data-prompt="Is Edward open to roles or freelance work?">Availability &amp; hiring</button>
       </div>
 
       <form class="ai-chat-form" id="aiChatForm">
@@ -40,7 +40,7 @@ export function initAIChat() {
           type="text"
           id="aiChatInput"
           class="ai-chat-input"
-          placeholder="Ask a recruiter question..."
+          placeholder="Ask a question..."
           maxlength="1000"
           required
         >
@@ -61,9 +61,19 @@ export function initAIChat() {
   const sendBtn = document.getElementById('aiChatSend');
 
   const setOpen = (open) => {
-    panel.classList.toggle('open', open);
-    toggleBtn.setAttribute('aria-expanded', String(open));
-    if (open) input.focus();
+    if (open) {
+      panel.removeAttribute('hidden');
+      panel.setAttribute('aria-hidden', 'false');
+      panel.classList.add('open');
+      toggleBtn.setAttribute('aria-expanded', 'true');
+      input.focus();
+    } else {
+      panel.classList.remove('open');
+      panel.setAttribute('aria-hidden', 'true');
+      panel.setAttribute('hidden', '');
+      toggleBtn.setAttribute('aria-expanded', 'false');
+      toggleBtn.focus();
+    }
   };
 
   toggleBtn.addEventListener('click', () => setOpen(!panel.classList.contains('open')));
@@ -86,37 +96,29 @@ export function initAIChat() {
     if (!trimmed) return;
 
     appendMessage('user', trimmed);
-    if (chipsEl) chipsEl.style.display = 'none';
-
     input.value = '';
-    input.disabled = true;
     sendBtn.disabled = true;
 
-    const thinkingBubble = appendMessage('bot', 'Thinking...');
+    const typingEl = appendMessage('bot', 'Thinking...');
 
     try {
-      const response = await fetch('/api/chat', {
+      const res = await fetch('/api/chat', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ message: trimmed, history })
       });
+      const data = await res.json();
 
-      const data = await response.json();
-
-      if (!response.ok) {
-        throw new Error(data?.error || 'Assistant unavailable.');
+      if (!res.ok) {
+        throw new Error(data.error || 'Assistant unavailable.');
       }
 
-      thinkingBubble.textContent = data.reply;
-      history.push({ role: 'user', text: trimmed });
-      history.push({ role: 'model', text: data.reply });
-    } catch (err) {
-      thinkingBubble.textContent =
-        err.message.includes('Failed to fetch') || err.message.includes('404')
-          ? 'The AI endpoint (/api/chat) requires running via "vercel dev" or deploying to Vercel with GEMINI_API_KEY set.'
-          : `Note: ${err.message}`;
+      typingEl.textContent = data.reply;
+      history.push({ role: 'user', text: trimmed }, { role: 'model', text: data.reply });
+    } catch {
+      typingEl.textContent =
+        'AI assistant is offline right now. You can contact Edward directly via Email or WhatsApp in the Contact section.';
     } finally {
-      input.disabled = false;
       sendBtn.disabled = false;
       input.focus();
     }

@@ -1,11 +1,11 @@
-﻿// src/js/modules/typing.js
+// src/js/modules/typing.js
 export function initTyping() {
   const target = document.getElementById('typingText');
   if (!target) return;
 
   const roles = [
     'Full-Stack Developer',
-    'Computer Science Student @ Mulungushi',
+    'Systems Architect & Software Builder',
     'Founder & Creative Director @ ED MEDIA PRO',
     'Java & Applied AI Builder'
   ];

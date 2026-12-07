@@ -1,4 +1,4 @@
-﻿// src/js/modules/navbar.js
+// src/js/modules/navbar.js
 export function initNavbar() {
   const navbar = document.getElementById('navbar');
   const toggle = document.getElementById('navToggle');
@@ -14,21 +14,39 @@ export function initNavbar() {
   }
 
   if (toggle && navLinks) {
-    const closeMenu = () => {
+    const mobileMq = window.matchMedia('(max-width: 900px)');
+
+    const syncMenuInert = (isOpen) => {
+      if (mobileMq.matches) {
+        navLinks.inert = !isOpen;
+      } else {
+        navLinks.inert = false;
+      }
+    };
+
+    const closeMenu = (restoreFocus = false) => {
       navLinks.classList.remove('open');
       toggle.setAttribute('aria-expanded', 'false');
+      syncMenuInert(false);
+      if (restoreFocus) toggle.focus();
     };
+
+    syncMenuInert(false);
+    mobileMq.addEventListener('change', () => {
+      syncMenuInert(navLinks.classList.contains('open'));
+    });
 
     toggle.addEventListener('click', () => {
       const isOpen = navLinks.classList.toggle('open');
       toggle.setAttribute('aria-expanded', String(isOpen));
+      syncMenuInert(isOpen);
     });
 
-    links.forEach((link) => link.addEventListener('click', closeMenu));
+    links.forEach((link) => link.addEventListener('click', () => closeMenu(false)));
 
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape' && navLinks.classList.contains('open')) {
-        closeMenu();
+        closeMenu(true);
       }
     });
   }

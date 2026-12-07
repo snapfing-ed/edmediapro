@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Edward Jr. Kasongo | Full-Stack Developer &amp; Creative Designer</title>
-  <meta name="description" content="Portfolio of Edward Jr. Kasongo — Computer Science student at Mulungushi University, Full-Stack Developer, and Founder of ED MEDIA PRO.">
+  <meta name="description" content="Portfolio of Edward Jr. Kasongo â€” Full-Stack Software Engineer, Systems Builder, and Founder of ED MEDIA PRO.">
 
   <!-- Open Graph / Social Share Preview -->
   <meta property="og:type" content="website">
@@ -13,7 +13,7 @@
   <meta property="og:image" content="public/og-banner.png">
 
   <!-- Favicon -->
-  <link rel="icon" href="public/favicon.ico" type="image/x-icon">
+  <link rel="icon" href="public/favicon.svg" type="image/svg+xml">
 
   <!-- Fonts & Icons -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -77,8 +77,8 @@
           </p>
 
           <p class="hero-bio">
-            Computer Science student at Mulungushi University, software builder, and founder of
-            <strong>ED MEDIA PRO</strong> — bridging clean system architecture with bold visual storytelling.
+            Full-stack software engineer, systems architect, and founder of
+            <strong>ED MEDIA PRO</strong> &mdash; building scalable web platforms, enterprise software, and bold visual identities.
           </p>
 
           <div class="hero-actions">
@@ -249,12 +249,20 @@
 
             <div class="contact-item">
               <div class="contact-item-meta">
-                <i class="fas fa-phone" aria-hidden="true"></i>
+                <i class="fab fa-whatsapp" aria-hidden="true"></i>
                 <div>
                   <span class="contact-label">Phone / WhatsApp</span>
                   <a href="tel:+260775948814" class="contact-value">+260 775 948 814</a>
                 </div>
               </div>
+              <a
+                href="https://wa.me/260775948814?text=Hi%20Edward%2C%20I%20visited%20your%20portfolio%20and%20would%20like%20to%20connect."
+                target="_blank"
+                rel="noopener noreferrer"
+                class="copy-btn"
+              >
+                <i class="fab fa-whatsapp" aria-hidden="true"></i> Chat
+              </a>
             </div>
 
             <div class="contact-item">
@@ -319,9 +327,15 @@
               <textarea id="senderMessage" name="message" class="form-control" placeholder="Tell me about your project or opportunity..." required></textarea>
             </div>
 
-            <button type="submit" class="btn btn-primary" id="contactSubmitBtn">
-              <i class="fas fa-paper-plane" aria-hidden="true"></i> Send Message
-            </button>
+            <div style="display:flex;flex-wrap:wrap;gap:0.75rem;">
+              <button type="submit" class="btn btn-primary" id="contactSubmitBtn">
+                <i class="fas fa-envelope" aria-hidden="true"></i> Prepare Email
+              </button>
+              <button type="button" class="btn btn-secondary" id="sendWhatsAppBtn">
+                <i class="fab fa-whatsapp" aria-hidden="true"></i> Send via WhatsApp
+              </button>
+            </div>
+            <p style="font-size:0.78rem;color:var(--color-text-muted);margin-top:0.5rem;">Opens your email app or WhatsApp with your message pre-filled so you can review and send.</p>
             <p class="form-feedback" id="formFeedback" role="status" aria-live="polite"></p>
           </form>
         </div>
@@ -331,18 +345,26 @@
 
   <footer class="footer">
     <div class="footer-inner">
-      <p>&copy; <span id="currentYear">2026</span> Edward Jr. Kasongo &bull; ED MEDIA PRO. All rights reserved.</p>
-      <p>Built with modular HTML5, CSS3 &amp; ES Modules.</p>
+      <div>
+        <p>&copy; <span id="currentYear">2026</span> Edward Jr. Kasongo &bull; <strong>ED MEDIA PRO</strong>. All rights reserved.</p>
+        <p style="font-size:0.82rem;opacity:0.75;margin-top:0.25rem;">Software Engineering &amp; Creative Media &bull; Kabwe, Zambia</p>
+      </div>
+      <div class="footer-links" style="display:flex;flex-wrap:wrap;gap:1.1rem;align-items:center;font-size:0.88rem;">
+        <a href="#projects">Projects</a>
+        <a href="#credentials">Credentials</a>
+        <a href="#contact">Contact</a>
+        <a href="#hero" aria-label="Back to top"><i class="fas fa-arrow-up" aria-hidden="true"></i> Top</a>
+      </div>
     </div>
   </footer>
 
   <!-- Lightbox Modal for ED MEDIA PRO Design Gallery -->
-  <div class="modal-backdrop" id="galleryModal" role="dialog" aria-modal="true" aria-labelledby="galleryModalTitle">
+  <div class="modal-backdrop" id="galleryModal" role="dialog" aria-modal="true" aria-labelledby="galleryModalTitle" hidden>
     <div class="modal-dialog">
       <button type="button" class="modal-close" id="closeGalleryModal" aria-label="Close gallery">
         <i class="fas fa-times" aria-hidden="true"></i>
       </button>
-      <h3 id="galleryModalTitle">ED MEDIA PRO — Campaign Gallery</h3>
+      <h3 id="galleryModalTitle">ED MEDIA PRO ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€šÃ‚Â Campaign Gallery</h3>
       <div id="galleryModalBody"></div>
     </div>
   </div>

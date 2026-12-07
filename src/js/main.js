@@ -1,4 +1,4 @@
-﻿// src/js/main.js
+// src/js/main.js
 import {
   renderSkills,
   renderProjects,

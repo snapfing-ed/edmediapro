@@ -1,85 +1,106 @@
-﻿// src/js/modules/contact.js
-const WEB3FORMS_KEY = 'YOUR_WEB3FORMS_ACCESS_KEY'; // Replace with your free key from web3forms.com
+// src/js/modules/contact.js
+const DIRECT_EMAIL = 'edmediapro07@gmail.com';
+const WHATSAPP_NUMBER = '260775948814';
 
 export function initContact() {
   const copyBtn = document.getElementById('copyEmailBtn');
-  const emailEl = document.getElementById('emailAddress');
-
-  if (copyBtn && emailEl) {
-    copyBtn.addEventListener('click', async () => {
-      const email = emailEl.textContent.trim();
-      try {
-        await navigator.clipboard.writeText(email);
-        const originalHTML = copyBtn.innerHTML;
-        copyBtn.innerHTML = '<i class="fas fa-check" aria-hidden="true"></i> Copied!';
-        setTimeout(() => {
-          copyBtn.innerHTML = originalHTML;
-        }, 2000);
-      } catch {
-        window.location.href = `mailto:${email}`;
-      }
-    });
-  }
-
   const form = document.getElementById('contactForm');
-  const submitBtn = document.getElementById('contactSubmitBtn');
+  const whatsappBtn = document.getElementById('sendWhatsAppBtn');
   const feedback = document.getElementById('formFeedback');
 
-  if (!form || !submitBtn || !feedback) return;
+  const setFeedback = (html, type = 'info') => {
+    if (!feedback) return;
+    const colors = {
+      success: '#4ade80',
+      error: '#f87171',
+      info: '#38bdf8'
+    };
+    feedback.style.color = colors[type] || colors.info;
+    feedback.innerHTML = html;
+  };
 
-  form.addEventListener('submit', async (e) => {
-    e.preventDefault();
+  // 1. One-click Copy Email
+  copyBtn?.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(DIRECT_EMAIL);
+      const original = copyBtn.innerHTML;
+      copyBtn.innerHTML = '<i class="fas fa-check" aria-hidden="true"></i> Copied!';
+      setTimeout(() => {
+        copyBtn.innerHTML = original;
+      }, 2000);
+    } catch {
+      setFeedback(`Email: ${DIRECT_EMAIL}`, 'info');
+    }
+  });
 
-    const formData = new FormData(form);
-    const name = String(formData.get('name') || '').trim();
-    const email = String(formData.get('email') || '').trim();
-    const subject = String(formData.get('subject') || '').trim();
-    const message = String(formData.get('message') || '').trim();
+  if (!form) return;
 
-    if (WEB3FORMS_KEY === 'YOUR_WEB3FORMS_ACCESS_KEY') {
-      feedback.style.color = '#fbbf24';
-      feedback.textContent =
-        'Add your free Web3Forms access key in src/js/modules/contact.js to enable direct inbox delivery, or click Copy above to email edmediapro07@gmail.com.';
+  const getFormValues = () => ({
+    name: document.getElementById('senderName')?.value.trim() || '',
+    email: document.getElementById('senderEmail')?.value.trim() || '',
+    subject: document.getElementById('senderSubject')?.value.trim() || '',
+    message: document.getElementById('senderMessage')?.value.trim() || ''
+  });
+
+  // 2. Send via WhatsApp (Pre-filled)
+  whatsappBtn?.addEventListener('click', () => {
+    const { name, email, subject, message } = getFormValues();
+
+    if (!name || !message) {
+      setFeedback('Please enter your name and message before sending via WhatsApp.', 'error');
       return;
     }
 
-    const originalBtnHTML = submitBtn.innerHTML;
-    submitBtn.disabled = true;
-    submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin" aria-hidden="true"></i> Sending...';
-    feedback.textContent = '';
+    const formattedText = [
+      `Hello Edward, I'm reaching out from your portfolio website.`,
+      ``,
+      `*Name:* ${name}`,
+      email ? `*Email:* ${email}` : null,
+      subject ? `*Inquiry:* ${subject}` : null,
+      `*Message:* ${message}`
+    ]
+      .filter(Boolean)
+      .join('\n');
 
-    try {
-      const response = await fetch('https://api.web3forms.com/submit', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Accept: 'application/json'
-        },
-        body: JSON.stringify({
-          access_key: WEB3FORMS_KEY,
-          name,
-          email,
-          subject: `[Portfolio] ${subject}`,
-          message
-        })
-      });
+    const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(formattedText)}`;
+    window.open(waUrl, '_blank', 'noopener,noreferrer');
+    setFeedback('Opening WhatsApp with your pre-filled message...', 'success');
+  });
 
-      const result = await response.json();
+  // 3. Send via Direct Mail Service (mailto + Gmail Web fallback)
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const { name, email, subject, message } = getFormValues();
 
-      if (result.success) {
-        feedback.style.color = '#4ade80';
-        feedback.textContent = 'Message sent! Edward will get back to you shortly.';
-        form.reset();
-      } else {
-        throw new Error(result.message || 'Submission failed');
-      }
-    } catch {
-      feedback.style.color = '#f87171';
-      feedback.textContent =
-        'Could not send right now. Please copy edmediapro07@gmail.com or reach out via WhatsApp.';
-    } finally {
-      submitBtn.disabled = false;
-      submitBtn.innerHTML = originalBtnHTML;
+    if (!name || !message) {
+      setFeedback('Please enter your name and message first.', 'error');
+      return;
     }
+
+    const mailSubject = subject ? `[Portfolio] ${subject}` : `[Portfolio Inquiry] from ${name}`;
+    const mailBody = [
+      `Hi Edward,`,
+      ``,
+      message,
+      ``,
+      `---`,
+      `From: ${name}`,
+      email ? `Reply-To: ${email}` : null
+    ]
+      .filter(Boolean)
+      .join('\n');
+
+    const encodedSubject = encodeURIComponent(mailSubject);
+    const encodedBody = encodeURIComponent(mailBody);
+
+    const mailtoUrl = `mailto:${DIRECT_EMAIL}?subject=${encodedSubject}&body=${encodedBody}`;
+    const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${DIRECT_EMAIL}&su=${encodedSubject}&body=${encodedBody}`;
+
+    window.location.href = mailtoUrl;
+
+    setFeedback(
+      `Opening your email app... No default mail app? <a href="${gmailUrl}" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;font-weight:600;color:#818cf8;">Open in Gmail Web</a>`,
+      'success'
+    );
   });
 }

@@ -1,4 +1,4 @@
-﻿/* src/styles/main.css */
+/* src/styles/main.css */
 @import './tokens.css';
 @import './base.css';
 @import './layout.css';
@@ -8,3 +8,4 @@
 @import './sections/projects.css';
 @import './sections/contact.css';
 @import './sections/chat.css';
+@import './responsive.css';
