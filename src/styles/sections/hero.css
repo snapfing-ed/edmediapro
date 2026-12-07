@@ -2,9 +2,9 @@
 .hero-fullbleed {
   width: 100%;
   margin: 0;
-  padding-top: calc(var(--nav-height, 74px) + 4.5rem);
+  padding-top: calc(var(--nav-height, 76px) + 4rem);
   padding-bottom: 0;
-  background: linear-gradient(135deg, #0b1b33 0%, #0f2544 55%, #16345e 100%);
+  background: linear-gradient(135deg, #0b1b33 0%, #0f2544 58%, #16345e 100%);
   color: #ffffff;
   border-bottom: 1px solid rgba(255, 255, 255, 0.12);
   position: relative;
@@ -15,16 +15,16 @@
   content: '';
   position: absolute;
   inset: 0;
-  background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+  background-image: radial-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px);
   background-size: 28px 28px;
   pointer-events: none;
 }
 
 .hero-inner {
   width: 100%;
-  max-width: var(--container-max, 1220px);
+  max-width: var(--container-max, 1180px);
   margin: 0 auto;
-  padding: 0 clamp(1.25rem, 4vw, 3rem) 4.25rem;
+  padding: 0 1.5rem 4rem;
   position: relative;
   z-index: 1;
 }
@@ -39,7 +39,7 @@
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: #93c5fd;
-  margin-bottom: 1.15rem;
+  margin-bottom: 1.1rem;
 }
 
 .hero-kicker .status-dot {
@@ -65,7 +65,7 @@
 }
 
 .hero-subline {
-  font-size: clamp(1.02rem, 1.6vw, 1.18rem);
+  font-size: clamp(1.02rem, 1.5vw, 1.16rem);
   line-height: 1.65;
   color: #cbd5e1;
   max-width: 62ch;
@@ -118,19 +118,19 @@
   background: rgba(255, 255, 255, 0.08);
 }
 
-/* End-to-End Bottom Strip (No Cards — Hairline Dividers Only) */
+/* End-to-End Bottom Metric Bar (No Cards — Hairline Dividers Only) */
 .hero-strip {
   width: 100%;
-  background: rgba(7, 18, 36, 0.55);
+  background: rgba(7, 18, 36, 0.58);
   border-top: 1px solid rgba(255, 255, 255, 0.12);
   position: relative;
   z-index: 1;
 }
 
 .hero-strip-inner {
-  max-width: var(--container-max, 1220px);
+  max-width: var(--container-max, 1180px);
   margin: 0 auto;
-  padding: 1.35rem clamp(1.25rem, 4vw, 3rem);
+  padding: 1.35rem 1.5rem;
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 1.5rem;
@@ -143,7 +143,7 @@
 
 .hero-strip-item strong {
   display: block;
-  font-size: 1.15rem;
+  font-size: 1.12rem;
   font-weight: 800;
   color: #ffffff;
 }
