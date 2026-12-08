@@ -5,9 +5,9 @@ import AppLayout from '../components/AppLayout.jsx';
 export default function Home() {
   const { pages, services } = useSiteData();
   const cards = [
-    ['fa-print', 'Print & Docs', 'Printing & Document Shop', 'Fast, crisp colour and monochrome printing, scanning, photocopying, and confidential document handling.', '/services#printing', 'View Print Services'],
-    ['fa-pen-nib', 'Creative Studio', 'Graphic Design & Branding', 'Commercial visual identities and promotional graphics built for print and social media.', '/services#design', 'View Design Packages'],
-    ['fa-code', 'Engineering', 'Web, Mobile & Software Development', 'Reliable websites, mobile platforms, and internal management systems tailored to your workflow.', '/services#software', 'View Software Solutions'],
+    ['fa-print', 'Print & Docs', 'Printing & Document Shop', 'Fast, crisp colour and monochrome printing, scanning, photocopying, and confidential document handling.', '/services#printing-documents', 'View Print Services'],
+    ['fa-pen-nib', 'Creative Studio', 'Graphic Design & Branding', 'Commercial visual identities and promotional graphics built for print and social media.', '/services#graphic-design', 'View Design Packages'],
+    ['fa-code', 'Engineering', 'Web, Mobile & Software Development', 'Reliable websites, mobile platforms, and internal management systems tailored to your workflow.', '/services#web-software', 'View Software Solutions'],
     ['fa-briefcase', 'All-In-One', 'Business Launch & Bulk Packs', 'Brand identity, printed marketing materials, and a live website in one coordinated package.', '/contact', 'Request Bundle Quote']
   ];
 
@@ -16,7 +16,7 @@ export default function Home() {
       <section className="hero-fullbleed" id="hero">
         <div className="hero-inner">
           <h1 className="hero-headline">Print, design & software for the <span>businesses Zambia is building.</span></h1>
-          <p className="hero-subline">From a same-day print job to a custom business system, ED MEDIA PRO handles printing, branding and software under one roof â€” serving organizations in Mansa, Kabwe, Lusaka and clients worldwide.</p>
+          <p className="hero-subline">From a same-day print job to a custom business system, ED MEDIA PRO handles printing, branding and software under one roof — serving organizations in Mansa, Kabwe, Lusaka and clients worldwide.</p>
           <div className="hero-cta-row"><Link to="/services" className="hero-btn-primary">{pages.heroPrimaryCta || "Explore Services"}</Link><Link to="/contact" className="hero-btn-outline">{pages.heroSecondaryCta || "Request a Quote"}</Link></div>
         </div>
       </section>
@@ -25,7 +25,7 @@ export default function Home() {
           <div className="stat-item"><span className="stat-value">20+</span><span className="stat-label">Businesses, schools & ministries served</span></div>
           <div className="stat-item"><span className="stat-value">24h</span><span className="stat-label">Print & document turnaround</span></div>
           <div className="stat-item"><span className="stat-value">3</span><span className="stat-label">Cities served: Mansa, Kabwe & Lusaka</span></div>
-          <div className="stat-item"><span className="stat-value">24â€“72h</span><span className="stat-label">Design turnaround</span></div>
+          <div className="stat-item"><span className="stat-value">24-72h</span><span className="stat-label">Design turnaround</span></div>
         </div>
       </section>
       <section className="section" id="featured-services">

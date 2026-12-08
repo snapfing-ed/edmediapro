@@ -1,32 +1,10 @@
 import { useSiteData } from '../hooks/useSiteData.js';
-import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import logoWhite from '../../assets/logo-white.png';
 
 export default function Footer() {
-  const { settings } = useSiteData();
+  const { settings: cfg } = useSiteData();
   const year = new Date().getFullYear();
-  const [cfg, setCfg] = useState({
-    businessName: 'ED MEDIA PRO',
-    tagline: '{settings.tagline}',
-    phoneDisplay: '{settings.phoneDisplay}',
-    whatsappNumber: '260775948814',
-    email: '{settings.email}',
-    locations: 'Mansa, Kabwe & Lusaka, Zambia',
-    hours: 'Mon â€“ Sat: 08:00 â€“ 18:00 CAT',
-    linkedinUrl: 'https://www.linkedin.com/in/edward-jr-kasongo-b0a852259',
-    instagramUrl: 'https://www.instagram.com/edwardjrkasongo',
-    githubUrl: 'https://github.com/AstroTechZM'
-  });
-
-  useEffect(() => {
-    fetch('/api/site')
-      .then((r) => (r.ok ? r.json() : null))
-      .then((data) => {
-        if (data?.settings) setCfg((prev) => ({ ...prev, ...data.settings }));
-      })
-      .catch(() => {});
-  }, []);
 
   return (
     <footer className="site-footer">
@@ -102,8 +80,16 @@ export default function Footer() {
           </div>
         </div>
         <div className="footer-bottom">
-          <p>&copy; {year} {cfg.businessName} â€” Edward Jr. Kasongo. All rights reserved.</p>
-          <a href="#hero" className="footer-top-link" aria-label="Back to top">
+          <p>&copy; {year} {cfg.businessName} — Edward Jr. Kasongo. All rights reserved.</p>
+          <a
+            href="#main"
+            className="footer-top-link"
+            aria-label="Back to top"
+            onClick={(e) => {
+              e.preventDefault();
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }}
+          >
             <i className="fas fa-arrow-up" /> Back to Top
           </a>
         </div>

@@ -88,7 +88,7 @@ export default function Admin() {
     whatsappNumber: '260775948814',
     email: 'edmediapro7@gmail.com',
     locations: 'Mansa, Kabwe & Lusaka, Zambia',
-    hours: 'Mon â€“ Sat: 08:00 â€“ 18:00 CAT',
+    hours: 'Mon – Sat: 08:00 – 18:00 CAT',
     linkedinUrl: '',
     instagramUrl: '',
     githubUrl: '',
@@ -237,7 +237,7 @@ export default function Admin() {
         title: 'New Service Category',
         icon: 'fas fa-briefcase',
         summary: 'Describe what ED MEDIA PRO delivers under this service pillar.',
-        turnaround: '24 â€“ 48 Hours',
+        turnaround: '24 – 48 Hours',
         pricingNote: 'Starting from ZMW 250 / Custom Quote',
         ctaText: 'Request a Quote',
         quoteCategory: 'General / Combined Package',
@@ -423,7 +423,7 @@ export default function Admin() {
   const copyMediaUrl = async (url) => {
     try {
       await navigator.clipboard.writeText(url);
-      setFeedback({ type: 'success', text: 'Asset URL copied to clipboard â€” ready to paste into Portfolio or Settings.' });
+      setFeedback({ type: 'success', text: 'Asset URL copied to clipboard — ready to paste into Portfolio or Settings.' });
     } catch {
       setFeedback({ type: 'error', text: 'Could not copy automatically.' });
     }
@@ -569,7 +569,7 @@ export default function Admin() {
   const getReplyHref = (inq) => {
     const contact = String(inq.contact || '').trim();
     if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact)) {
-      const sub = encodeURIComponent(`Re: ${inq.service} â€” ED MEDIA PRO Quote`);
+      const sub = encodeURIComponent(`Re: ${inq.service} — ED MEDIA PRO Quote`);
       const body = encodeURIComponent(`Hello ${inq.name},\n\nThank you for reaching out to ED MEDIA PRO regarding ${inq.service}.\n\n`);
       return { href: `mailto:${contact}?subject=${sub}&body=${body}`, label: 'Reply via Email', icon: 'fas fa-envelope' };
     }
@@ -1070,7 +1070,7 @@ export default function Admin() {
                     <label>Announcement Message</label>
                     <input
                       type="text"
-                      placeholder="e.g. Same-day printing & WhatsApp ordering open Monâ€“Sat (08:00â€“18:00 CAT)."
+                      placeholder="e.g. Same-day printing & WhatsApp ordering open Mon–Sat (08:00–18:00 CAT)."
                       value={pages.announcementText || ''}
                       onChange={(e) => updatePageField('announcementText', e.target.value)}
                     />
@@ -1190,7 +1190,7 @@ export default function Admin() {
                   </div>
 
                   <div className="field">
-                    <label>Company Overview â€” Paragraph 1</label>
+                    <label>Company Overview — Paragraph 1</label>
                     <textarea
                       rows="2"
                       value={pages.aboutBody1 || ''}
@@ -1199,7 +1199,7 @@ export default function Admin() {
                   </div>
 
                   <div className="field">
-                    <label>Company Overview â€” Paragraph 2</label>
+                    <label>Company Overview — Paragraph 2</label>
                     <textarea
                       rows="2"
                       value={pages.aboutBody2 || ''}
@@ -2055,7 +2055,7 @@ export default function Admin() {
                   </div>
 
                   <div className="field">
-                    <label>Meta Description (150â€“160 characters recommended)</label>
+                    <label>Meta Description (150–160 characters recommended)</label>
                     <textarea
                       rows="2"
                       value={settings.seoDescription || ''}

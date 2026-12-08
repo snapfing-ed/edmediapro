@@ -8,9 +8,14 @@ import Contact from './pages/Contact.jsx';
 import Admin from './pages/Admin.jsx';
 
 function RouteEffects() {
-  const { pathname } = useLocation();
+  const { pathname, hash } = useLocation();
   useEffect(() => {
-    window.scrollTo(0, 0);
+    const target = hash ? document.getElementById(decodeURIComponent(hash.slice(1))) : null;
+    if (target) {
+      target.scrollIntoView();
+    } else {
+      window.scrollTo(0, 0);
+    }
     const toggle = document.getElementById('navToggle');
     const links = document.getElementById('navLinks');
     if (toggle && links) {
@@ -20,7 +25,7 @@ function RouteEffects() {
       };
       links.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => links.classList.remove('open')));
     }
-  }, [pathname]);
+  }, [pathname, hash]);
   return null;
 }
 

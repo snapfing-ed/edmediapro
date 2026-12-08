@@ -29,12 +29,9 @@ export default function Services() {
                   <div className="service-icon-box">
                     <i className={pillar.icon || 'fas fa-briefcase'} aria-hidden="true" />
                   </div>
-                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.4rem', justifyContent: 'flex-end' }}>
+                  <div className="service-badges">
                     {pillar.pricingNote && (
-                      <span
-                        className="service-turnaround"
-                        style={{ background: '#0f2544', color: '#ffffff', borderColor: '#0f2544', fontWeight: 700 }}
-                      >
+                      <span className="service-turnaround service-turnaround-solid">
                         {pillar.pricingNote}
                       </span>
                     )}
@@ -43,7 +40,7 @@ export default function Services() {
                 </div>
 
                 <div>
-                  <span className="section-eyebrow" style={{ fontSize: '0.74rem' }}>
+                  <span className="section-eyebrow eyebrow-sm">
                     {pillar.badge}
                   </span>
                   <h3>{pillar.title}</h3>
@@ -55,21 +52,11 @@ export default function Services() {
                   {(pillar.items || []).map((item, idx) => (
                     <li key={idx}>
                       <i className="fas fa-check-circle" aria-hidden="true" />
-                      <div style={{ flex: 1 }}>
-                        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: '0.5rem', flexWrap: 'wrap' }}>
+                      <div className="service-item-body">
+                        <div className="service-item-head">
                           <strong>{item.name}</strong>
                           {item.price && (
-                            <span
-                              style={{
-                                fontSize: '0.8rem',
-                                fontWeight: 700,
-                                color: '#0f2544',
-                                background: '#eef2ff',
-                                padding: '0.15rem 0.55rem',
-                                borderRadius: '999px',
-                                whiteSpace: 'nowrap'
-                              }}
-                            >
+                            <span className="service-price">
                               {item.price}
                             </span>
                           )}
@@ -82,8 +69,7 @@ export default function Services() {
 
                 <Link
                   to={`/contact?service=${encodeURIComponent(pillar.quoteCategory || pillar.title)}`}
-                  className="btn btn-primary"
-                  style={{ width: '100%', justifyContent: 'center', marginTop: '0.5rem' }}
+                  className="btn btn-primary btn-block service-cta"
                 >
                   <i className="fas fa-paper-plane" aria-hidden="true" /> {pillar.ctaText || 'Request a Quote'}
                 </Link>

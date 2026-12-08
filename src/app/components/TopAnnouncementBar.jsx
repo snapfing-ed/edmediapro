@@ -65,41 +65,18 @@ export default function TopAnnouncementBar() {
   const isExternal = /^https?:\/\//i.test(banner.linkUrl);
 
   return (
-    <div
-      role="region"
-      aria-label="Site Announcement"
-      style={{
-        width: '100%',
-        background: '#0b1c36',
-        color: '#ffffff',
-        borderBottom: '1px solid rgba(255, 255, 255, 0.14)',
-        padding: '0.5rem 1rem',
-        textAlign: 'center',
-        fontSize: '0.84rem',
-        fontWeight: 600,
-        lineHeight: 1.35
-      }}
-    >
+    <div className="announcement-bar" role="region" aria-label="Site Announcement">
       <span>{banner.text}</span>
-      {banner.linkText && (
-        isExternal ? (
-          <a
-            href={banner.linkUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            style={{ color: '#93c5fd', textDecoration: 'underline', marginLeft: '0.45rem', fontWeight: 700 }}
-          >
+      {banner.linkText &&
+        (isExternal ? (
+          <a href={banner.linkUrl} target="_blank" rel="noopener noreferrer" className="announcement-link">
             {banner.linkText} &rarr;
           </a>
         ) : (
-          <Link
-            to={banner.linkUrl}
-            style={{ color: '#93c5fd', textDecoration: 'underline', marginLeft: '0.45rem', fontWeight: 700 }}
-          >
+          <Link to={banner.linkUrl} className="announcement-link">
             {banner.linkText} &rarr;
           </Link>
-        )
-      )}
+        ))}
     </div>
   );
 }

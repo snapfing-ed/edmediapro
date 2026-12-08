@@ -11,7 +11,7 @@ export const DEFAULT_SETTINGS = {
   whatsappNumber: '260775948814',
   email: 'edmediapro7@gmail.com',
   locations: 'Mansa, Kabwe & Lusaka, Zambia',
-  hours: 'Mon â€“ Sat: 08:00 â€“ 18:00 CAT',
+  hours: 'Mon – Sat: 08:00 – 18:00 CAT',
   linkedinUrl: 'https://www.linkedin.com/in/edward-jr-kasongo-b0a852259',
   instagramUrl: 'https://www.instagram.com/edwardjrkasongo',
   githubUrl: 'https://github.com/AstroTechZM',
@@ -57,13 +57,13 @@ export const DEFAULT_SETTINGS = {
 
 export const DEFAULT_PAGES = {
   announcementEnabled: false,
-  announcementText: 'Same-day document printing & WhatsApp ordering available Monâ€“Sat (08:00â€“18:00 CAT).',
+  announcementText: 'Same-day document printing & WhatsApp ordering available Mon–Sat (08:00–18:00 CAT).',
   announcementLinkText: 'Order on WhatsApp',
   announcementLinkUrl: '/contact',
   heroEyebrow: 'Print Â· Design Â· Software',
   heroHeadline: 'Print, design & software for the businesses Zambia is building.',
   heroSubline:
-    'From a same-day print job to a custom business system, ED MEDIA PRO handles printing, branding and software under one roof â€” serving organizations in Mansa, Kabwe, Lusaka and clients worldwide.',
+    'From a same-day print job to a custom business system, ED MEDIA PRO handles printing, branding and software under one roof — serving organizations in Mansa, Kabwe, Lusaka and clients worldwide.',
   heroPrimaryCta: 'Explore Services',
   heroSecondaryCta: 'Request a Quote',
   aboutEyebrow: 'About Us',
@@ -308,7 +308,7 @@ export default async function handler(req, res) {
           title: String(srv.title || '').trim().slice(0, 120),
           icon: String(srv.icon || 'fas fa-briefcase').trim().slice(0, 50),
           summary: String(srv.summary || '').trim().slice(0, 600),
-          turnaround: String(srv.turnaround || '24 â€“ 48 Hrs').trim().slice(0, 50),
+          turnaround: String(srv.turnaround || '24 – 48 Hrs').trim().slice(0, 50),
           pricingNote: String(srv.pricingNote || '').trim().slice(0, 120),
           ctaText: String(srv.ctaText || 'Request a Quote').trim().slice(0, 60),
           quoteCategory: String(srv.quoteCategory || srv.title || 'General Inquiry').trim().slice(0, 80),

@@ -32,7 +32,7 @@
 
 /* Sections */
 .section {
-  padding: var(--section-pad-y) 1.5rem;
+  padding: var(--section-pad-y) 0;
 }
 
 .section-alt {
@@ -42,8 +42,9 @@
 }
 
 .section-container {
-  max-width: var(--container-max);
+  max-width: calc(var(--container-max) + 3rem);
   margin: 0 auto;
+  padding-inline: 1.5rem;
 }
 
 .section-header {
@@ -149,10 +150,8 @@
 
 /* Navbar */
 .navbar {
-  position: fixed;
+  position: sticky;
   top: 0;
-  left: 0;
-  right: 0;
   height: var(--nav-height);
   z-index: 1000;
   background-color: var(--color-white);
@@ -165,7 +164,7 @@
 }
 
 .nav-container {
-  max-width: var(--container-max);
+  max-width: calc(var(--container-max) + 3rem);
   height: 100%;
   margin: 0 auto;
   padding: 0 1.5rem;
@@ -654,4 +653,43 @@
 
 .brand-name {
   font-family: 'Montserrat', var(--font-sans);
+}
+
+/* ui-fix: announcement bar */
+.announcement-bar {
+  width: 100%;
+  padding: 0.55rem 1.5rem;
+  background: var(--color-navy);
+  color: var(--color-white);
+  border-bottom: 1px solid var(--on-navy-line);
+  text-align: center;
+  font-size: 0.86rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.announcement-link {
+  margin-left: 0.5rem;
+  color: var(--color-white);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.announcement-link:hover {
+  color: var(--color-navy-border);
+}
+
+/* ui-fix: brand logo */
+.brand-logo-img {
+  border-radius: 0;
+  object-fit: contain;
+}
+
+.site-footer .brand-logo-img {
+  box-shadow: none;
+}
+
+.site-footer .brand-sub {
+  color: var(--on-navy-muted);
 }
