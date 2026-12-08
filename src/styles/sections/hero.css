@@ -19,7 +19,7 @@
     linear-gradient(90deg, rgba(15, 37, 68, 1) 0%, rgba(15, 37, 68, 0.96) 44%, rgba(15, 37, 68, 0.35) 62%, rgba(15, 37, 68, 0) 78%),
     url('../../assets/hero.jpg');
   background-size: cover, auto 92%;
-  background-position: left center, calc(100% + var(--hero-art-x)) center;
+  background-position: right center, calc(100% + var(--hero-art-x)) center;
   background-repeat: no-repeat;
   pointer-events: none;
   z-index: 0;
@@ -27,7 +27,7 @@
 
 @media (max-width: 1100px) {
   .hero-fullbleed {
-    --hero-art-x: 5rem;
+    --hero-art-x: 4rem;
   }
   .hero-fullbleed::after {
     background-size: cover, auto 78%;
@@ -54,12 +54,12 @@
 }
 
 .hero-headline {
-  font-size: clamp(2.1rem, 3.8vw, 3.35rem);
+  font-size: clamp(2.35rem, 4.4vw, 3.95rem);
   font-weight: 800;
-  line-height: 1.08;
+  line-height: 1.07;
   letter-spacing: -0.03em;
   color: var(--color-white);
-  max-width: 16ch;
+  max-width: 17ch;
   margin-bottom: 1.25rem;
 }
 
