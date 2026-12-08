@@ -79,6 +79,8 @@ export default function Admin() {
 
   const [inquiries, setInquiries] = useState([]);
   const [inquiryFilter, setInquiryFilter] = useState('all');
+  const [inquirySearch, setInquirySearch] = useState('');
+  const [portfolioSearch, setPortfolioSearch] = useState('');
   const [testimonials, setTestimonials] = useState([]);
   const [testimonialForm, setTestimonialForm] = useState(EMPTY_TESTIMONIAL_FORM);
 
@@ -667,8 +669,16 @@ export default function Admin() {
   const newInquiriesCount = inquiries.filter((i) => i.status === 'new').length;
   const approvedReviewsCount = testimonials.filter((t) => t.approved !== false).length;
 
-  const visibleInquiries =
-    inquiryFilter === 'all' ? inquiries : inquiries.filter((i) => i.status === inquiryFilter);
+    const visibleInquiries = inquiries.filter((i) => {
+    const matchesStatus = inquiryFilter === 'all' || i.status === inquiryFilter;
+    const q = inquirySearch.trim().toLowerCase();
+    const matchesQuery = !q || [i.name, i.service, i.contact, i.message].some((v) => String(v || '').toLowerCase().includes(q));
+    return matchesStatus && matchesQuery;
+  });
+  const visibleProjects = projects.filter((p) => {
+    const q = portfolioSearch.trim().toLowerCase();
+    return !q || [p.title, p.category, p.client, p.tag].some((v) => String(v || '').toLowerCase().includes(q));
+  });
   const visibleMedia =
     mediaFilter === 'All' ? mediaList : mediaList.filter((m) => m.folder === mediaFilter);
 
@@ -845,9 +855,9 @@ export default function Admin() {
           </aside>
 
           <main className="admin-main">
-            <div className="admin-page-header">
+                        <div className="admin-page-header">
               <div>
-                <p className="eyebrow">ED MEDIA PRO &bull; CONTENT &amp; OPERATIONS SYSTEM</p>
+                <p className="eyebrow">ED MEDIA PRO &bull; OPERATIONS &amp; CONTENT SYSTEM</p>
                 <h1>
                   {activeTab === 'overview' && 'Operations Command Center'}
                   {activeTab === 'services' && 'Services & Pricing Catalog'}
@@ -860,12 +870,35 @@ export default function Admin() {
                 </h1>
               </div>
               <div className="admin-header-actions">
-                <button type="button" className="button button-primary" onClick={() => setActiveTab('services')}>
-                  <i className="fas fa-plus" aria-hidden="true" /> Update Pricing
-                </button>
-                <button type="button" className="button button-quiet" onClick={() => setActiveTab('portfolio')}>
-                  <i className="fas fa-briefcase" aria-hidden="true" /> Add Work
-                </button>
+                {activeTab === 'overview' && (
+                  <>
+                    <button type="button" className="button button-primary" onClick={() => setActiveTab('inquiries')}>
+                      <i className="fas fa-inbox" aria-hidden="true" /> Quote Desk ({newInquiriesCount})
+                    </button>
+                    <button type="button" className="button button-quiet" onClick={() => setActiveTab('services')}>
+                      <i className="fas fa-tags" aria-hidden="true" /> Edit Pricing
+                    </button>
+                  </>
+                )}
+                {activeTab === 'services' && (
+                  <>
+                    <button type="button" className="button button-quiet" onClick={addNewServicePillar}>
+                      <i className="fas fa-plus" aria-hidden="true" /> Add Service Pillar
+                    </button>
+                    <button type="button" className="button button-primary" onClick={handleSaveServices} disabled={saving}>
+                      <i className="fas fa-check" aria-hidden="true" /> {saving ? 'Publishing...' : 'Publish Services'}
+                    </button>
+                  </>
+                )}
+                {activeTab === 'portfolio' && (
+                  <button
+                    type="button"
+                    className="button button-quiet"
+                    onClick={() => setWorkForm(EMPTY_WORK_FORM)}
+                  >
+                    <i className="fas fa-plus" aria-hidden="true" /> New Blank Entry
+                  </button>
+                )}
               </div>
             </div>
 
@@ -989,9 +1022,7 @@ export default function Admin() {
                 </div>
               </div>
             )}
-                </section>
-              </>
-            )}
+                
 
             {/* ==============================================================
                 TAB 2: SERVICES MANAGEMENT (Add, Edit, Pricing, Organize, Publish)
@@ -1109,11 +1140,7 @@ export default function Admin() {
 
                       <div className="field u-mb-0">
                         <label>Deliverables, Descriptions &amp; Item Pricing</label>
-                        <div className="service-items-list">
-                          {(srv.items || []).map((item, itemIdx) => (
-                            <div
-                              key={itemIdx}
-                            >
+                        <div className="service-items-list">{(srv.items || []).map((item, itemIdx) => (<div className="service-deliverable-row" key={itemIdx}>
                               <input
                                 type="text"
                                 placeholder="Item name"
@@ -1470,17 +1497,18 @@ export default function Admin() {
                   </form>
                 </section>
 
-                <section className="project-list-section">
-                  <div className="list-heading u-wrap">
-                    <h2>
-                      Central Media Library <span>({visibleMedia.length})</span>
-                    </h2>
+                <section className="panel">
+                  <div className="panel-heading u-wrap">
+                    <div>
+                      <p className="eyebrow">ASSET REPOSITORY</p>
+                      <h2>Central Media Library ({visibleMedia.length})</h2>
+                    </div>
                     <div className="u-cluster-xs">
                       {['All', 'Portfolio', 'Branding', 'Documents', 'General'].map((f) => (
                         <button
                           key={f}
                           type="button"
-                          className={`button ${mediaFilter === f ? 'button-primary' : 'button-quiet'}`}
+                          className={`button button-sm ${mediaFilter === f ? 'button-primary' : 'button-quiet'}`}
                           onClick={() => setMediaFilter(f)}
                         >
                           {f}
@@ -1494,8 +1522,7 @@ export default function Admin() {
                       No assets in this folder yet. Upload an image or PDF on the left to generate a reusable link.
                     </div>
                   ) : (
-                    <div
-                    >
+                    <div className="media-library-grid">
                       {visibleMedia.map((asset) => (
                         <article className="project-item admin-media-card" key={asset.id}>
                           {asset.fileType === 'image' ? (
@@ -1504,10 +1531,7 @@ export default function Admin() {
                               alt={asset.title}
                             />
                           ) : (
-                            <div
-                            >
-                              <i className="fas fa-file-pdf" />
-                            </div>
+                            <div className="media-doc-thumb"><i className="fas fa-file-pdf" /><span>PDF / Document</span></div>
                           )}
                           <h3 className="admin-media-title">{asset.title}</h3>
                           <div className="badge-row u-mb-xs">
@@ -1637,10 +1661,7 @@ export default function Admin() {
 
                     <div className="field">
                       <label>Project Gallery Images (Optional — Multi-Image Lightbox)</label>
-                      {(workForm.gallery || []).map((slide, gIdx) => (
-                        <div
-                          key={gIdx}
-                        >
+                      {(workForm.gallery || []).map((slide, gIdx) => (<div className="gallery-slide-row" key={gIdx}>
                           <input
                             type="text"
                             placeholder="Image URL (paste from Media Library)"
@@ -1739,40 +1760,56 @@ export default function Admin() {
                   </form>
                 </section>
 
-                <section className="project-list-section">
-                  <div className="list-heading">
-                    <h2>
-                      All Portfolio Entries <span>({projects.length})</span>
-                    </h2>
+                <section className="panel">
+                  <div className="panel-heading u-wrap">
+                    <div>
+                      <p className="eyebrow">LIVE &amp; DRAFT CATALOG</p>
+                      <h2>Portfolio Entries ({visibleProjects.length})</h2>
+                    </div>
+                    <input
+                      type="text"
+                      className="admin-search-input"
+                      placeholder="Filter by title, client, category..."
+                      value={portfolioSearch}
+                      onChange={(e) => setPortfolioSearch(e.target.value)}
+                    />
                   </div>
 
                   <div className="project-list">
-                    {projects.map((item) => (
+                    {visibleProjects.map((item) => (
                       <article
                         className={`project-item ${item.status === 'draft' ? 'is-draft' : ''}`}
                         key={item.id}
                       >
-                        <div className="project-item-head">
-                          <div>
-                            <h3>{item.title}</h3>
-                            <div className="badge-row">
-                              <span className={`pill ${item.status === 'draft' ? 'draft' : 'published'}`}>
-                                {item.status === 'draft' ? 'Draft' : 'Published'}
-                              </span>
-                              {item.featured && <span className="pill featured">Featured</span>}
-                              <span className="pill">{item.category}</span>
+                        <div className="project-item-main">
+                          {item.image && (
+                            <img src={item.image} alt={item.title} className="project-item-thumb" />
+                          )}
+                          <div className="project-item-body">
+                            <div className="project-item-head">
+                              <div>
+                                <h3>{item.title}</h3>
+                                <div className="badge-row">
+                                  <span className={`pill ${item.status === 'draft' ? 'draft' : 'published'}`}>
+                                    {item.status === 'draft' ? 'Draft' : 'Published'}
+                                  </span>
+                                  {item.featured && <span className="pill featured">Featured</span>}
+                                  <span className="pill">{item.category}</span>
+                                  {item.client && <span className="pill">{item.client}</span>}
+                                </div>
+                              </div>
+                              <div className="project-actions">
+                                <button type="button" className="button button-quiet button-sm" onClick={() => startEditWork(item)}>
+                                  Edit
+                                </button>
+                                <button type="button" className="button button-danger button-sm" onClick={() => handleDeleteWork(item)}>
+                                  Delete
+                                </button>
+                              </div>
                             </div>
-                          </div>
-                          <div className="project-actions">
-                            <button type="button" className="button button-quiet" onClick={() => startEditWork(item)}>
-                              Edit
-                            </button>
-                            <button type="button" className="button button-danger" onClick={() => handleDeleteWork(item)}>
-                              Delete
-                            </button>
+                            <p className="u-mt-xs">{item.summary || item.description}</p>
                           </div>
                         </div>
-                        <p>{item.summary || item.description}</p>
                       </article>
                     ))}
                   </div>
@@ -1947,39 +1984,56 @@ export default function Admin() {
                   </form>
                 </section>
 
-                <section className="project-list-section">
-                  <div className="list-heading">
-                    <h2>
-                      Client Testimonials <span>({testimonials.length})</span>
-                    </h2>
+                <section className="panel">
+                  <div className="panel-heading u-wrap">
+                    <div>
+                      <p className="eyebrow">LIVE &amp; DRAFT CATALOG</p>
+                      <h2>Portfolio Entries ({visibleProjects.length})</h2>
+                    </div>
+                    <input
+                      type="text"
+                      className="admin-search-input"
+                      placeholder="Filter by title, client, category..."
+                      value={portfolioSearch}
+                      onChange={(e) => setPortfolioSearch(e.target.value)}
+                    />
                   </div>
 
                   <div className="project-list">
-                    {testimonials.map((t) => (
-                      <article className={`project-item ${t.approved === false ? 'is-draft' : ''}`} key={t.id}>
-                        <div className="project-item-head">
-                          <div>
-                            <h3>{t.clientName}</h3>
-                            <div className="badge-row">
-                              <span className={`pill ${t.approved === false ? 'draft' : 'published'}`}>
-                                {t.approved === false ? 'Hidden' : 'Approved'}
-                              </span>
-                              {t.organization && <span className="pill">{t.organization}</span>}
+                    {visibleProjects.map((item) => (
+                      <article
+                        className={`project-item ${item.status === 'draft' ? 'is-draft' : ''}`}
+                        key={item.id}
+                      >
+                        <div className="project-item-main">
+                          {item.image && (
+                            <img src={item.image} alt={item.title} className="project-item-thumb" />
+                          )}
+                          <div className="project-item-body">
+                            <div className="project-item-head">
+                              <div>
+                                <h3>{item.title}</h3>
+                                <div className="badge-row">
+                                  <span className={`pill ${item.status === 'draft' ? 'draft' : 'published'}`}>
+                                    {item.status === 'draft' ? 'Draft' : 'Published'}
+                                  </span>
+                                  {item.featured && <span className="pill featured">Featured</span>}
+                                  <span className="pill">{item.category}</span>
+                                  {item.client && <span className="pill">{item.client}</span>}
+                                </div>
+                              </div>
+                              <div className="project-actions">
+                                <button type="button" className="button button-quiet button-sm" onClick={() => startEditWork(item)}>
+                                  Edit
+                                </button>
+                                <button type="button" className="button button-danger button-sm" onClick={() => handleDeleteWork(item)}>
+                                  Delete
+                                </button>
+                              </div>
                             </div>
-                          </div>
-                          <div className="project-actions">
-                            <button type="button" className="button button-quiet" onClick={() => toggleTestimonialApproved(t)}>
-                              {t.approved === false ? 'Approve' : 'Hide'}
-                            </button>
-                            <button type="button" className="button button-quiet" onClick={() => setTestimonialForm(t)}>
-                              Edit
-                            </button>
-                            <button type="button" className="button button-danger" onClick={() => handleDeleteTestimonial(t)}>
-                              Delete
-                            </button>
+                            <p className="u-mt-xs">{item.summary || item.description}</p>
                           </div>
                         </div>
-                        <p>&ldquo;{t.quote}&rdquo;</p>
                       </article>
                     ))}
                   </div>
@@ -2223,9 +2277,10 @@ export default function Admin() {
                 </section>
               </form>
             )}
-          </>
-        )}
-      </main>
+          
+          </main>
+        </div>
+      )}
 
       {previewOpen && (
         <div className="preview-backdrop" onClick={() => setPreviewOpen(false)}>
