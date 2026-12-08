@@ -7,7 +7,7 @@ export default function Services() {
   const [pillars, setPillars] = useState(defaultPillars);
   const [info, setInfo] = useState({
     locations: 'Mansa, Kabwe & Lusaka, Zambia',
-    hours: 'Monday – Saturday: 08:00 – 18:00 CAT',
+    hours: 'Monday â€“ Saturday: 08:00 â€“ 18:00 CAT',
     phoneDisplay: '+260 775 948 814',
     email: 'edmediapro7@gmail.com'
   });
@@ -29,7 +29,7 @@ export default function Services() {
           <span className="section-eyebrow">Service Centre &amp; Digital Studio</span>
           <h1>Commercial Printing, Graphic Design &amp; Software Engineering</h1>
           <p>
-            Everything your business, school, church, or organization needs to communicate professionally and operate digitally—handled with speed and confidentiality.
+            Everything your business, school, church, or organization needs to communicate professionally and operate digitallyâ€”handled with speed and confidentiality.
           </p>
         </div>
       </section>
@@ -63,7 +63,7 @@ export default function Services() {
           <div className="centre-info-strip">
             <div className="centre-info-item">
               <h4><i className="fas fa-map-marker-alt" /> Service Locations</h4>
-              <p>{info.locations} — with courier and remote delivery.</p>
+              <p>{info.locations} â€” with courier and remote delivery.</p>
             </div>
             <div className="centre-info-item">
               <h4><i className="fas fa-clock" /> Operating Hours</h4>

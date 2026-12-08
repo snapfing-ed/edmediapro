@@ -5,24 +5,29 @@ import { skillCategories } from '../../data/skills.js';
 
 export default function About() {
   const [testimonials, setTestimonials] = useState([]);
+  const [pages, setPages] = useState(null);
 
   useEffect(() => {
     fetch('/api/site')
       .then((r) => (r.ok ? r.json() : null))
       .then((data) => {
         if (Array.isArray(data?.testimonials)) setTestimonials(data.testimonials);
+        if (data?.pages) setPages(data.pages);
       })
       .catch(() => {});
   }, []);
+
+  const faqs = Array.isArray(pages?.faqs) ? pages.faqs : [];
 
   return (
     <AppLayout>
       <section className="page-banner">
         <div className="page-banner-inner">
-          <span className="section-eyebrow">About Us</span>
-          <h1>Engineering Logic Meets Creative Design</h1>
+          <span className="section-eyebrow">{pages?.aboutEyebrow || 'About Us'}</span>
+          <h1>{pages?.aboutBannerTitle || 'Engineering Logic Meets Creative Design'}</h1>
           <p>
-            How ED MEDIA PRO combines reliable software engineering, brand storytelling, and everyday document services for Zambian businesses and institutions.
+            {pages?.aboutBannerSubtitle ||
+              'How ED MEDIA PRO combines reliable software engineering, brand storytelling, and everyday document services for Zambian businesses and institutions.'}
           </p>
         </div>
       </section>
@@ -31,12 +36,14 @@ export default function About() {
         <div className="section-container about-grid">
           <div className="about-narrative">
             <span className="section-eyebrow">Our Story</span>
-            <h2 className="section-title">Built for Practical, Real-World Impact</h2>
+            <h2 className="section-title">{pages?.aboutHeading || 'Built for Practical, Real-World Impact'}</h2>
             <p className="body-copy">
-              <strong>ED MEDIA PRO</strong> is a multidisciplinary digital studio, software engineering practice, and document service centre serving businesses, schools, churches, authors, and individuals across Zambia.
+              {pages?.aboutBody1 ||
+                'ED MEDIA PRO is a multidisciplinary digital studio, software engineering practice, and document service centre serving businesses, schools, churches, authors, and individuals across Zambia.'}
             </p>
             <p className="body-copy body-copy-last">
-              Instead of splitting your brand across separate printers, designers, and developers, ED MEDIA PRO delivers cohesive print, visual, and digital systems under one roof.
+              {pages?.aboutBody2 ||
+                'Instead of splitting your brand across separate printers, designers, and developers, ED MEDIA PRO delivers cohesive print, visual, and digital systems under one roof.'}
             </p>
             <div className="actions-row">
               <Link to="/services" className="btn btn-primary">Explore Our Services</Link>
@@ -47,12 +54,18 @@ export default function About() {
             <article className="pillar-card">
               <div className="pillar-icon"><i className="fas fa-bullseye" /></div>
               <h3>Our Mission</h3>
-              <p>To equip organizations and everyday clients with fast document services, standout visuals, and dependable digital tools.</p>
+              <p>
+                {pages?.missionText ||
+                  'To equip organizations and everyday clients with fast document services, standout visuals, and dependable digital tools.'}
+              </p>
             </article>
             <article className="pillar-card">
               <div className="pillar-icon"><i className="fas fa-shield-alt" /></div>
               <h3>Our Standards</h3>
-              <p>Strict confidentiality, clear timelines, and clean engineering built for long-term reliability.</p>
+              <p>
+                {pages?.standardsText ||
+                  'Strict confidentiality, clear timelines, and clean engineering built for long-term reliability.'}
+              </p>
             </article>
           </div>
         </div>
@@ -86,7 +99,26 @@ export default function About() {
         </section>
       )}
 
-      <section className="section">
+      {faqs.length > 0 && (
+        <section className="section">
+          <div className="section-container">
+            <div className="section-header">
+              <span className="section-eyebrow">Common Questions</span>
+              <h2 className="section-title">Frequently Asked Questions</h2>
+            </div>
+            <div className="featured-grid">
+              {faqs.map((faq) => (
+                <article className="featured-card" key={faq.id}>
+                  <h3 style={{ fontSize: '1.08rem', marginBottom: '0.5rem' }}>{faq.question}</h3>
+                  <p>{faq.answer}</p>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      <section className="section section-alt">
         <div className="section-container">
           <div className="section-header">
             <span className="section-eyebrow">Technical &amp; Creative Capabilities</span>

@@ -12,12 +12,64 @@ export const DEFAULT_SETTINGS = {
   email: 'edmediapro7@gmail.com',
   locations: 'Mansa, Kabwe & Lusaka, Zambia',
   hours: 'Mon – Sat: 08:00 – 18:00 CAT',
+  linkedinUrl: 'https://www.linkedin.com/in/edward-jr-kasongo-b0a852259',
+  instagramUrl: 'https://www.instagram.com/edwardjrkasongo',
+  githubUrl: 'https://github.com/AstroTechZM',
+  seoTitle: 'ED MEDIA PRO | Printing, Graphic Design & Custom Software in Zambia',
+  seoDescription:
+    'Commercial printing, document services, graphic design, and custom web & mobile software under one roof in Mansa, Kabwe & Lusaka, Zambia.',
+  seoKeywords: 'ED MEDIA PRO, printing Zambia, graphic design Mansa, software development Kabwe, Lusaka web design',
+  ogImageUrl: 'https://edmediapro.vercel.app/og-banner.png',
+  accentColor: '#0f2544'
+};
+
+export const DEFAULT_PAGES = {
+  announcementEnabled: false,
+  announcementText: 'Same-day document printing & WhatsApp ordering available Mon–Sat (08:00–18:00 CAT).',
+  announcementLinkText: 'Order on WhatsApp',
+  announcementLinkUrl: '/contact',
+  heroEyebrow: 'Print · Design · Software',
   heroHeadline: 'Print, design & software for the businesses Zambia is building.',
   heroSubline:
     'From a same-day print job to a custom business system, ED MEDIA PRO handles printing, branding and software under one roof — serving organizations in Mansa, Kabwe, Lusaka and clients worldwide.',
-  linkedinUrl: 'https://www.linkedin.com/in/edward-jr-kasongo-b0a852259',
-  instagramUrl: 'https://www.instagram.com/edwardjrkasongo',
-  githubUrl: 'https://github.com/AstroTechZM'
+  heroPrimaryCta: 'Explore Services',
+  heroSecondaryCta: 'Request a Quote',
+  aboutEyebrow: 'About Us',
+  aboutBannerTitle: 'Engineering Logic Meets Creative Design',
+  aboutBannerSubtitle:
+    'How ED MEDIA PRO combines reliable software engineering, brand storytelling, and everyday document services for Zambian businesses and institutions.',
+  aboutHeading: 'Built for Practical, Real-World Impact',
+  aboutBody1:
+    'ED MEDIA PRO is a multidisciplinary digital studio, software engineering practice, and document service centre serving businesses, schools, churches, authors, and individuals across Zambia.',
+  aboutBody2:
+    'Instead of splitting your brand across separate printers, designers, and developers, ED MEDIA PRO delivers cohesive print, visual, and digital systems under one roof.',
+  missionText:
+    'To equip organizations and everyday clients with fast document services, standout visuals, and dependable digital tools.',
+  standardsText:
+    'Strict confidentiality, clear timelines, and clean engineering built for long-term reliability.',
+  faqs: [
+    {
+      id: 'faq-1',
+      question: 'How do I send documents for printing or design?',
+      answer:
+        'Send your PDF, Word, or design brief directly via WhatsApp (+260 775 948 814), email edmediapro7@gmail.com, or submit a request on our Contact page.',
+      active: true
+    },
+    {
+      id: 'faq-2',
+      question: 'Are confidential documents like bank statements and legal contracts kept private?',
+      answer:
+        'Yes. All bank statements, academic records, legal contracts, and corporate rosters are processed discreetly with strict confidentiality.',
+      active: true
+    },
+    {
+      id: 'faq-3',
+      question: 'Do you work with clients outside Mansa and Kabwe?',
+      answer:
+        'Yes. Print orders can be dispatched via courier nationwide across Zambia, while graphic design, websites, and custom software are delivered remotely worldwide.',
+      active: true
+    }
+  ]
 };
 
 function hasPersistentStorage() {
@@ -69,17 +121,32 @@ async function writeSiteConfig(config) {
 
 function mergeServices(storedServices) {
   if (!Array.isArray(storedServices) || storedServices.length === 0) {
-    return defaultPillars.map((p) => ({ ...p, active: true }));
+    return defaultPillars.map((p, idx) => ({
+      active: true,
+      pricingNote: 'Custom Quote',
+      sortOrder: idx + 1,
+      ...p
+    }));
   }
-  return storedServices.map((s) => ({
-    active: s.active !== false,
-    ...s
-  }));
+  return storedServices
+    .map((s, idx) => ({
+      active: s.active !== false,
+      pricingNote: s.pricingNote || 'Custom Quote',
+      sortOrder: Number(s.sortOrder) || idx + 1,
+      ...s
+    }))
+    .sort((a, b) => (a.sortOrder || 99) - (b.sortOrder || 99));
+}
+
+function mergePages(storedPages) {
+  const merged = { ...DEFAULT_PAGES, ...(storedPages || {}) };
+  merged.faqs = Array.isArray(storedPages?.faqs) ? storedPages.faqs : DEFAULT_PAGES.faqs;
+  return merged;
 }
 
 export default async function handler(req, res) {
   res.setHeader('Access-Control-Allow-Origin', '*');
-  res.setHeader('Access-Control-Allow-Methods', 'GET, PUT, OPTIONS');
+  res.setHeader('Access-Control-Allow-Methods', 'GET, PUT, POST, DELETE, OPTIONS');
   res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization, X-Admin-Token');
 
   if (req.method === 'OPTIONS') return res.status(200).end();
@@ -90,13 +157,20 @@ export default async function handler(req, res) {
       const authed = isAuthorized(req);
       const allServices = mergeServices(stored.services);
       const allTestimonials = Array.isArray(stored.testimonials) ? stored.testimonials : [];
+      const pages = mergePages(stored.pages);
+      const media = Array.isArray(stored.media) ? stored.media : [];
 
       return res.status(200).json({
         services: authed ? allServices : allServices.filter((s) => s.active !== false),
         testimonials: authed ? allTestimonials : allTestimonials.filter((t) => t.approved !== false),
+        pages: authed
+          ? pages
+          : { ...pages, faqs: (pages.faqs || []).filter((f) => f.active !== false) },
+        media: authed ? media : [],
         settings: { ...DEFAULT_SETTINGS, ...(stored.settings || {}) },
         auditLogs: authed ? (Array.isArray(stored.auditLogs) ? stored.auditLogs : []) : [],
-        persistentStorage: hasPersistentStorage()
+        persistentStorage: hasPersistentStorage(),
+        cloudinaryConfigured: Boolean(process.env.CLOUDINARY_CLOUD_NAME && process.env.CLOUDINARY_UPLOAD_PRESET)
       });
     } catch (error) {
       console.error('Site GET error:', error);
@@ -111,6 +185,77 @@ export default async function handler(req, res) {
     return res.status(503).json({ error: 'Persistent Redis storage is not configured.' });
   }
 
+  // POST: Add media item (Cloudinary URL or direct file data URL / external asset)
+  if (req.method === 'POST') {
+    try {
+      const body = req.body || {};
+      const title = String(body.title || 'Untitled Asset').trim().slice(0, 120);
+      const url = String(body.url || '').trim();
+      const fileType = String(body.fileType || 'image').trim().slice(0, 40);
+      const folder = String(body.folder || 'General').trim().slice(0, 50);
+      const sizeLabel = String(body.sizeLabel || '').trim().slice(0, 30);
+
+      if (!url) {
+        return res.status(400).json({ error: 'Media URL or uploaded file data is required.' });
+      }
+      if (url.length > 900000) {
+        return res.status(413).json({
+          error: 'File exceeds 650 KB direct storage limit. Compress image or configure Cloudinary.'
+        });
+      }
+
+      const current = await readSiteConfig();
+      const existingMedia = Array.isArray(current.media) ? current.media : [];
+      const logs = Array.isArray(current.auditLogs) ? current.auditLogs : [];
+
+      const newAsset = {
+        id: `media-${randomUUID()}`,
+        title,
+        url,
+        fileType,
+        folder,
+        sizeLabel,
+        createdAt: new Date().toISOString()
+      };
+
+      const nextMedia = [newAsset, ...existingMedia].slice(0, 80);
+      const updatedLogs = [
+        {
+          id: randomUUID(),
+          action: 'Uploaded Media',
+          detail: `${title} (${folder})`,
+          timestamp: new Date().toISOString()
+        },
+        ...logs
+      ].slice(0, 30);
+
+      await writeSiteConfig({ ...current, media: nextMedia, auditLogs: updatedLogs });
+      return res.status(201).json({ asset: newAsset, media: nextMedia, auditLogs: updatedLogs });
+    } catch (error) {
+      console.error('Media POST error:', error);
+      return res.status(500).json({ error: 'Failed to save media asset.' });
+    }
+  }
+
+  // DELETE: Remove media item
+  if (req.method === 'DELETE') {
+    try {
+      const id = String(req.query?.id || req.body?.id || '').trim();
+      if (!id) return res.status(400).json({ error: 'Media id is required.' });
+
+      const current = await readSiteConfig();
+      const existingMedia = Array.isArray(current.media) ? current.media : [];
+      const nextMedia = existingMedia.filter((m) => m.id !== id);
+      await writeSiteConfig({ ...current, media: nextMedia });
+
+      return res.status(200).json({ media: nextMedia });
+    } catch (error) {
+      console.error('Media DELETE error:', error);
+      return res.status(500).json({ error: 'Failed to delete media asset.' });
+    }
+  }
+
+  // PUT: Update Services, Pages/FAQs/Announcements, Testimonials, or Website Settings
   if (req.method === 'PUT') {
     try {
       const body = req.body || {};
@@ -119,12 +264,13 @@ export default async function handler(req, res) {
 
       let nextServices = mergeServices(current.services);
       let nextTestimonials = Array.isArray(current.testimonials) ? current.testimonials : [];
+      let nextPages = mergePages(current.pages);
       let nextSettings = { ...DEFAULT_SETTINGS, ...(current.settings || {}) };
       let logAction = 'Updated Site Config';
       let logDetail = 'Saved configuration';
 
       if (Array.isArray(body.services)) {
-        nextServices = body.services.slice(0, 12).map((srv, idx) => ({
+        nextServices = body.services.slice(0, 15).map((srv, idx) => ({
           id: String(srv.id || `service-${idx + 1}`).trim(),
           badge: String(srv.badge || 'ED MEDIA PRO').trim().slice(0, 60),
           title: String(srv.title || '').trim().slice(0, 120),
@@ -135,18 +281,55 @@ export default async function handler(req, res) {
           ctaText: String(srv.ctaText || 'Request a Quote').trim().slice(0, 60),
           quoteCategory: String(srv.quoteCategory || srv.title || 'General Inquiry').trim().slice(0, 80),
           active: srv.active !== false,
+          sortOrder: idx + 1,
           items: Array.isArray(srv.items)
             ? srv.items
                 .filter((i) => String(i?.name || '').trim())
-                .slice(0, 15)
+                .slice(0, 20)
                 .map((i) => ({
                   name: String(i.name).trim().slice(0, 100),
-                  detail: String(i.detail || '').trim().slice(0, 200)
+                  detail: String(i.detail || '').trim().slice(0, 200),
+                  price: String(i.price || '').trim().slice(0, 60)
                 }))
             : []
         }));
         logAction = 'Updated Services';
         logDetail = `${nextServices.length} service pillars saved`;
+      }
+
+      if (body.pages && typeof body.pages === 'object') {
+        const incomingFaqs = Array.isArray(body.pages.faqs) ? body.pages.faqs : nextPages.faqs;
+        nextPages = {
+          ...nextPages,
+          announcementEnabled: Boolean(body.pages.announcementEnabled),
+          announcementText: String(body.pages.announcementText || '').trim().slice(0, 240),
+          announcementLinkText: String(body.pages.announcementLinkText || '').trim().slice(0, 50),
+          announcementLinkUrl: String(body.pages.announcementLinkUrl || '/contact').trim().slice(0, 160),
+          heroEyebrow: String(body.pages.heroEyebrow || nextPages.heroEyebrow).trim().slice(0, 80),
+          heroHeadline: String(body.pages.heroHeadline || nextPages.heroHeadline).trim().slice(0, 180),
+          heroSubline: String(body.pages.heroSubline || nextPages.heroSubline).trim().slice(0, 500),
+          heroPrimaryCta: String(body.pages.heroPrimaryCta || nextPages.heroPrimaryCta).trim().slice(0, 40),
+          heroSecondaryCta: String(body.pages.heroSecondaryCta || nextPages.heroSecondaryCta).trim().slice(0, 40),
+          aboutEyebrow: String(body.pages.aboutEyebrow || nextPages.aboutEyebrow).trim().slice(0, 80),
+          aboutBannerTitle: String(body.pages.aboutBannerTitle || nextPages.aboutBannerTitle).trim().slice(0, 140),
+          aboutBannerSubtitle: String(body.pages.aboutBannerSubtitle || nextPages.aboutBannerSubtitle).trim().slice(0, 320),
+          aboutHeading: String(body.pages.aboutHeading || nextPages.aboutHeading).trim().slice(0, 140),
+          aboutBody1: String(body.pages.aboutBody1 || nextPages.aboutBody1).trim().slice(0, 600),
+          aboutBody2: String(body.pages.aboutBody2 || nextPages.aboutBody2).trim().slice(0, 600),
+          missionText: String(body.pages.missionText || nextPages.missionText).trim().slice(0, 350),
+          standardsText: String(body.pages.standardsText || nextPages.standardsText).trim().slice(0, 350),
+          faqs: incomingFaqs
+            .filter((f) => String(f?.question || '').trim() && String(f?.answer || '').trim())
+            .slice(0, 25)
+            .map((f, idx) => ({
+              id: String(f.id || `faq-${idx + 1}`).trim(),
+              question: String(f.question).trim().slice(0, 200),
+              answer: String(f.answer).trim().slice(0, 800),
+              active: f.active !== false
+            }))
+        };
+        logAction = 'Updated Pages & Content';
+        logDetail = `Homepage, About, ${nextPages.faqs.length} FAQs & Announcement`;
       }
 
       if (Array.isArray(body.testimonials)) {
@@ -180,13 +363,16 @@ export default async function handler(req, res) {
           email: String(body.settings.email || nextSettings.email).trim().slice(0, 100),
           locations: String(body.settings.locations || nextSettings.locations).trim().slice(0, 120),
           hours: String(body.settings.hours || nextSettings.hours).trim().slice(0, 100),
-          heroHeadline: String(body.settings.heroHeadline || nextSettings.heroHeadline).trim().slice(0, 180),
-          heroSubline: String(body.settings.heroSubline || nextSettings.heroSubline).trim().slice(0, 500),
           linkedinUrl: String(body.settings.linkedinUrl || nextSettings.linkedinUrl).trim().slice(0, 200),
           instagramUrl: String(body.settings.instagramUrl || nextSettings.instagramUrl).trim().slice(0, 200),
-          githubUrl: String(body.settings.githubUrl || nextSettings.githubUrl).trim().slice(0, 200)
+          githubUrl: String(body.settings.githubUrl || nextSettings.githubUrl).trim().slice(0, 200),
+          seoTitle: String(body.settings.seoTitle || nextSettings.seoTitle).trim().slice(0, 140),
+          seoDescription: String(body.settings.seoDescription || nextSettings.seoDescription).trim().slice(0, 320),
+          seoKeywords: String(body.settings.seoKeywords || nextSettings.seoKeywords).trim().slice(0, 260),
+          ogImageUrl: String(body.settings.ogImageUrl || nextSettings.ogImageUrl).trim().slice(0, 260),
+          accentColor: String(body.settings.accentColor || nextSettings.accentColor).trim().slice(0, 20)
         };
-        logAction = 'Updated Settings';
+        logAction = 'Updated Settings & SEO';
         logDetail = `${nextSettings.businessName} · ${nextSettings.locations}`;
       }
 
@@ -198,6 +384,7 @@ export default async function handler(req, res) {
       await writeSiteConfig({
         ...current,
         services: nextServices,
+        pages: nextPages,
         testimonials: nextTestimonials,
         settings: nextSettings,
         auditLogs: updatedLogs
@@ -205,6 +392,7 @@ export default async function handler(req, res) {
 
       return res.status(200).json({
         services: nextServices,
+        pages: nextPages,
         testimonials: nextTestimonials,
         settings: nextSettings,
         auditLogs: updatedLogs
