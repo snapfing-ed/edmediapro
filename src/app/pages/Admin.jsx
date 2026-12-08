@@ -53,7 +53,7 @@ export default function Admin() {
     announcementText: '',
     announcementLinkText: 'Request Quote',
     announcementLinkUrl: '/contact',
-    heroEyebrow: 'Print Â· Design Â· Software',
+    heroEyebrow: 'Print  —  Design  —  Software',
     heroHeadline: '',
     heroSubline: '',
     heroPrimaryCta: 'Explore Services',
@@ -671,12 +671,10 @@ export default function Admin() {
   const visibleMedia =
     mediaFilter === 'All' ? mediaList : mediaList.filter((m) => m.folder === mediaFilter);
 
-  return (
-    <>
-      <header className="admin-topbar">
+  return (<div className="admin-shell"><header className="admin-topbar">
         <a className="admin-brand" href="/">
           <img src={logo} alt="ED MEDIA PRO" className="brand-logo-img" width="34" height="34" />
-          <span>ED MEDIA PRO Â· Website CMS</span>
+          <span>ED MEDIA PRO  —  Website CMS</span>
         </a>
         <div className="topbar-actions">
           <a className="site-link" href="/">Home &rarr;</a>
@@ -688,7 +686,7 @@ export default function Admin() {
 
       <main className="admin-main">
         <section className="intro">
-          <p className="eyebrow">ED MEDIA PRO Â· CONTENT &amp; OPERATIONS SYSTEM</p>
+          <p className="eyebrow">ED MEDIA PRO  —  CONTENT &amp; OPERATIONS SYSTEM</p>
           <h1>Website &amp; Business Operations</h1>
           <p className="intro-copy">
             Manage business services &amp; pricing, pages &amp; FAQs, media assets, quote inquiries, testimonials, and SEO settings.
@@ -788,7 +786,7 @@ export default function Admin() {
                 className={`cms-tab ${activeTab === 'testimonials' ? 'active' : ''}`}
                 onClick={() => { setActiveTab('testimonials'); setFeedback({ type: '', text: '' }); }}
               >
-                <i className="fas fa-star" /> Reviews <span className="cms-tab-badge">{approvedReviewsCount}</span>
+                <i className="fas fa-star" /> Testimonials <span className="cms-tab-badge">{approvedReviewsCount}</span>
               </button>
               <button
                 type="button"
@@ -800,7 +798,7 @@ export default function Admin() {
             </nav>
 
             {feedback.text && (
-              <p className={`global-feedback ${feedback.type}`} role="status" style={{ marginBottom: '1rem' }}>
+              <p className={`global-feedback ${feedback.type} u-mb-md`} role="status">
                 {feedback.text}
               </p>
             )}
@@ -829,7 +827,7 @@ export default function Admin() {
                   <div className="kpi-card">
                     <span className="kpi-label">Published Work</span>
                     <div className="kpi-value">{publishedCount}</div>
-                    <p className="kpi-sub">{draftCount} draft(s) Â· {approvedReviewsCount} review(s)</p>
+                    <p className="kpi-sub">{draftCount} draft(s)  —  {approvedReviewsCount} review(s)</p>
                   </div>
                 </div>
 
@@ -839,7 +837,7 @@ export default function Admin() {
                       <p className="eyebrow">AUDIT TRAIL</p>
                       <h2>Recent CMS &amp; Operations Activity</h2>
                     </div>
-                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem' }}>
+                    <div className="u-cluster-sm">
                       <button type="button" className="button button-primary" onClick={() => setActiveTab('services')}>
                         Manage Services &amp; Pricing
                       </button>
@@ -875,12 +873,12 @@ export default function Admin() {
                ============================================================== */}
             {activeTab === 'services' && (
               <section className="panel">
-                <div className="panel-heading" style={{ flexWrap: 'wrap' }}>
+                <div className="panel-heading u-wrap">
                   <div>
                     <p className="eyebrow">BUSINESS OFFERINGS &amp; PRICING</p>
                     <h2>Services Management ({services.length})</h2>
                   </div>
-                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem' }}>
+                  <div className="u-cluster-sm">
                     <button type="button" className="button button-quiet" onClick={addNewServicePillar}>
                       + Add Service Pillar
                     </button>
@@ -893,15 +891,14 @@ export default function Admin() {
                 <div className="services-editor-grid">
                   {services.map((srv, idx) => (
                     <div className="service-editor-card" key={srv.id}>
-                      <div className="panel-heading" style={{ marginBottom: '0.85rem', flexWrap: 'wrap' }}>
-                        <h3 style={{ margin: 0, color: 'var(--color-navy)' }}>
-                          #{idx + 1} Â· {srv.title || 'Untitled Service'}
+                      <div className="panel-heading u-wrap u-mb-sm">
+                        <h3 className="admin-card-title">
+                          #{idx + 1}  —  {srv.title || 'Untitled Service'}
                         </h3>
-                        <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap' }}>
+                        <div className="u-cluster-sm">
                           <button
                             type="button"
                             className="button button-quiet"
-                            style={{ minHeight: '30px', padding: '0.2rem 0.5rem' }}
                             disabled={idx === 0}
                             onClick={() => moveServicePillar(idx, -1)}
                             title="Move Up"
@@ -911,7 +908,6 @@ export default function Admin() {
                           <button
                             type="button"
                             className="button button-quiet"
-                            style={{ minHeight: '30px', padding: '0.2rem 0.5rem' }}
                             disabled={idx === services.length - 1}
                             onClick={() => moveServicePillar(idx, 1)}
                             title="Move Down"
@@ -929,7 +925,6 @@ export default function Admin() {
                           <button
                             type="button"
                             className="button button-danger"
-                            style={{ minHeight: '30px', padding: '0.2rem 0.55rem' }}
                             onClick={() => removeServicePillar(idx)}
                           >
                             Remove
@@ -950,7 +945,7 @@ export default function Admin() {
                           <label>Category Badge</label>
                           <input
                             type="text"
-                            placeholder="e.g. Service Centre Â· Fast Turnaround"
+                            placeholder="e.g. Service Centre  —  Fast Turnaround"
                             value={srv.badge || ''}
                             onChange={(e) => updateServiceField(idx, 'badge', e.target.value)}
                           />
@@ -987,18 +982,12 @@ export default function Admin() {
                         />
                       </div>
 
-                      <div className="field" style={{ marginBottom: 0 }}>
+                      <div className="field u-mb-0">
                         <label>Deliverables, Descriptions &amp; Item Pricing</label>
                         <div className="service-items-list">
                           {(srv.items || []).map((item, itemIdx) => (
                             <div
                               key={itemIdx}
-                              style={{
-                                display: 'grid',
-                                gridTemplateColumns: '1.1fr 1.4fr 0.85fr auto',
-                                gap: '0.5rem',
-                                alignItems: 'center'
-                              }}
                             >
                               <input
                                 type="text"
@@ -1032,7 +1021,6 @@ export default function Admin() {
                         <button
                           type="button"
                           className="button button-quiet"
-                          style={{ marginTop: '0.6rem' }}
                           onClick={() => addServiceItem(idx)}
                         >
                           + Add Deliverable &amp; Price Line
@@ -1050,7 +1038,7 @@ export default function Admin() {
             {activeTab === 'pages' && (
               <form onSubmit={handleSavePages}>
                 {/* Announcements Banner */}
-                <section className="panel" style={{ marginBottom: '1.5rem' }}>
+                <section className="panel u-mb-lg">
                   <div className="panel-heading">
                     <div>
                       <p className="eyebrow">SITE-WIDE NOTICE</p>
@@ -1097,7 +1085,7 @@ export default function Admin() {
                 </section>
 
                 {/* Homepage Hero Section */}
-                <section className="panel" style={{ marginBottom: '1.5rem' }}>
+                <section className="panel u-mb-lg">
                   <div className="panel-heading">
                     <div>
                       <p className="eyebrow">HOME PAGE (/)</p>
@@ -1153,7 +1141,7 @@ export default function Admin() {
                 </section>
 
                 {/* About Page & Company Story */}
-                <section className="panel" style={{ marginBottom: '1.5rem' }}>
+                <section className="panel u-mb-lg">
                   <div className="panel-heading">
                     <div>
                       <p className="eyebrow">ABOUT PAGE (/about)</p>
@@ -1234,7 +1222,7 @@ export default function Admin() {
                       <p className="eyebrow">CLIENT HELP &amp; FAQS</p>
                       <h2>Frequently Asked Questions ({(pages.faqs || []).length})</h2>
                     </div>
-                    <div style={{ display: 'flex', gap: '0.5rem' }}>
+                    <div className="u-cluster-sm">
                       <button type="button" className="button button-quiet" onClick={addFaqItem}>
                         + Add FAQ
                       </button>
@@ -1247,9 +1235,9 @@ export default function Admin() {
                   <div className="services-editor-grid">
                     {(pages.faqs || []).map((faq, idx) => (
                       <div className="service-editor-card" key={faq.id || idx}>
-                        <div className="panel-heading" style={{ marginBottom: '0.65rem' }}>
-                          <strong style={{ color: 'var(--color-navy)' }}>FAQ #{idx + 1}</strong>
-                          <div style={{ display: 'flex', gap: '0.6rem', alignItems: 'center' }}>
+                        <div className="panel-heading u-mb-xs">
+                          <strong className="u-text-navy">FAQ #{idx + 1}</strong>
+                          <div className="u-cluster-sm">
                             <label className="checkbox-label">
                               <input
                                 type="checkbox"
@@ -1261,7 +1249,6 @@ export default function Admin() {
                             <button
                               type="button"
                               className="button button-danger"
-                              style={{ minHeight: '30px', padding: '0.2rem 0.55rem' }}
                               onClick={() => removeFaqItem(idx)}
                             >
                               Remove
@@ -1278,7 +1265,7 @@ export default function Admin() {
                             onChange={(e) => updateFaqItem(idx, 'question', e.target.value)}
                           />
                         </div>
-                        <div className="field" style={{ marginBottom: 0 }}>
+                        <div className="field u-mb-0">
                           <label>Answer</label>
                           <textarea
                             rows="2"
@@ -1339,7 +1326,7 @@ export default function Admin() {
                     />
                   </div>
 
-                  <hr style={{ border: 0, borderTop: '1px solid var(--color-border-subtle)', margin: '1.25rem 0' }} />
+                  <hr className="admin-divider" />
 
                   <form onSubmit={handleSaveExternalMediaUrl}>
                     <div className="field">
@@ -1359,17 +1346,16 @@ export default function Admin() {
                 </section>
 
                 <section className="project-list-section">
-                  <div className="list-heading" style={{ flexWrap: 'wrap', gap: '0.5rem' }}>
+                  <div className="list-heading u-wrap">
                     <h2>
                       Central Media Library <span>({visibleMedia.length})</span>
                     </h2>
-                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.4rem' }}>
+                    <div className="u-cluster-xs">
                       {['All', 'Portfolio', 'Branding', 'Documents', 'General'].map((f) => (
                         <button
                           key={f}
                           type="button"
                           className={`button ${mediaFilter === f ? 'button-primary' : 'button-quiet'}`}
-                          style={{ minHeight: '32px', padding: '0.25rem 0.65rem', fontSize: '0.78rem' }}
                           onClick={() => setMediaFilter(f)}
                         >
                           {f}
@@ -1384,46 +1370,22 @@ export default function Admin() {
                     </div>
                   ) : (
                     <div
-                      style={{
-                        display: 'grid',
-                        gridTemplateColumns: 'repeat(auto-fill, minmax(220px, 1fr))',
-                        gap: '1rem'
-                      }}
                     >
                       {visibleMedia.map((asset) => (
-                        <article className="project-item" key={asset.id} style={{ padding: '0.9rem' }}>
+                        <article className="project-item admin-media-card" key={asset.id}>
                           {asset.fileType === 'image' ? (
                             <img
                               src={asset.url}
                               alt={asset.title}
-                              style={{
-                                width: '100%',
-                                height: '140px',
-                                objectFit: 'cover',
-                                borderRadius: '8px',
-                                marginBottom: '0.65rem',
-                                border: '1px solid var(--color-border-subtle)'
-                              }}
                             />
                           ) : (
                             <div
-                              style={{
-                                height: '140px',
-                                borderRadius: '8px',
-                                marginBottom: '0.65rem',
-                                background: 'var(--color-surface-cool)',
-                                display: 'flex',
-                                alignItems: 'center',
-                                justifyContent: 'center',
-                                color: 'var(--color-navy)',
-                                fontSize: '2rem'
-                              }}
                             >
                               <i className="fas fa-file-pdf" />
                             </div>
                           )}
-                          <h3 style={{ fontSize: '0.95rem', marginBottom: '0.35rem' }}>{asset.title}</h3>
-                          <div className="badge-row" style={{ marginBottom: '0.65rem' }}>
+                          <h3 className="admin-media-title">{asset.title}</h3>
+                          <div className="badge-row u-mb-xs">
                             <span className="pill">{asset.folder}</span>
                             {asset.sizeLabel && <span className="pill">{asset.sizeLabel}</span>}
                           </div>
@@ -1553,13 +1515,6 @@ export default function Admin() {
                       {(workForm.gallery || []).map((slide, gIdx) => (
                         <div
                           key={gIdx}
-                          style={{
-                            display: 'grid',
-                            gridTemplateColumns: '1.3fr 1fr auto',
-                            gap: '0.45rem',
-                            marginBottom: '0.45rem',
-                            alignItems: 'center'
-                          }}
                         >
                           <input
                             type="text"
@@ -1586,7 +1541,6 @@ export default function Admin() {
                       <button
                         type="button"
                         className="button button-quiet"
-                        style={{ minHeight: '34px', fontSize: '0.8rem' }}
                         onClick={addGallerySlide}
                       >
                         + Add Gallery Image
@@ -1706,18 +1660,17 @@ export default function Admin() {
                ============================================================== */}
             {activeTab === 'inquiries' && (
               <section className="panel">
-                <div className="panel-heading" style={{ flexWrap: 'wrap' }}>
+                <div className="panel-heading u-wrap">
                   <div>
                     <p className="eyebrow">CLIENT LEAD DESK</p>
                     <h2>Quote Requests &amp; Contact Submissions ({visibleInquiries.length})</h2>
                   </div>
-                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.45rem' }}>
+                  <div className="u-cluster-sm">
                     {['all', 'new', 'quoted', 'completed', 'archived'].map((st) => (
                       <button
                         key={st}
                         type="button"
                         className={`button ${inquiryFilter === st ? 'button-primary' : 'button-quiet'}`}
-                        style={{ minHeight: '34px', padding: '0.35rem 0.7rem', fontSize: '0.78rem', textTransform: 'capitalize' }}
                         onClick={() => setInquiryFilter(st)}
                       >
                         {st}
@@ -1756,7 +1709,7 @@ export default function Admin() {
                                 <span className="pill">{inq.contact}</span>
                               </div>
                             </div>
-                            <div className="project-actions" style={{ flexWrap: 'wrap' }}>
+                            <div className="project-actions u-wrap">
                               <a href={reply.href} target="_blank" rel="noopener noreferrer" className="button button-primary">
                                 <i className={reply.icon} /> {reply.label}
                               </a>
@@ -1764,7 +1717,6 @@ export default function Admin() {
                                 aria-label="Update inquiry status"
                                 value={inq.status}
                                 onChange={(e) => handleInquiryStatus(inq.id, e.target.value)}
-                                style={{ width: 'auto', minHeight: '32px', padding: '0.25rem 0.55rem', fontSize: '0.78rem' }}
                               >
                                 <option value="new">New</option>
                                 <option value="quoted">Quoted</option>
@@ -1776,7 +1728,7 @@ export default function Admin() {
                               </button>
                             </div>
                           </div>
-                          <p style={{ marginTop: '0.75rem', whiteSpace: 'pre-wrap' }}>{inq.message}</p>
+                          <p className="admin-inquiry-body">{inq.message}</p>
                         </article>
                       );
                     })}
@@ -1915,7 +1867,7 @@ export default function Admin() {
                ============================================================== */}
             {activeTab === 'settings' && (
               <form onSubmit={handleSaveSettings}>
-                <section className="panel" style={{ marginBottom: '1.5rem' }}>
+                <section className="panel u-mb-lg">
                   <div className="panel-heading">
                     <div>
                       <p className="eyebrow">BRANDING &amp; IDENTITY</p>
@@ -2000,7 +1952,7 @@ export default function Admin() {
                   </div>
                 </section>
 
-                <section className="panel" style={{ marginBottom: '1.5rem' }}>
+                <section className="panel u-mb-lg">
                   <div className="panel-heading">
                     <div>
                       <p className="eyebrow">SOCIAL CHANNELS</p>
@@ -2082,9 +2034,9 @@ export default function Admin() {
                     </div>
                   </div>
 
-                  <hr style={{ border: 0, borderTop: '1px solid var(--color-border-subtle)', margin: '1.35rem 0' }} />
-                  <h3 style={{ marginBottom: '0.35rem', color: 'var(--color-navy)' }}>Per-Page SEO Metadata</h3>
-                  <p style={{ fontSize: '0.85rem', color: 'var(--color-charcoal-muted)', marginBottom: '1rem' }}>
+                  <hr className="admin-divider" />
+                  <h3 className="admin-section-subtitle">Per-Page SEO Metadata</h3>
+                  <p className="admin-helper-text">
                     Customize search titles and social link descriptions for each public page.
                   </p>
 
@@ -2106,12 +2058,12 @@ export default function Admin() {
                       });
                     };
                     return (
-                      <div className="service-editor-card" key={rt.path} style={{ marginBottom: '0.9rem' }}>
-                        <strong style={{ display: 'block', marginBottom: '0.6rem', color: 'var(--color-navy)' }}>
+                      <div className="service-editor-card u-mb-sm" key={rt.path}>
+                        <strong className="admin-route-label">
                           {rt.label}
                         </strong>
                         <div className="field-row">
-                          <div className="field" style={{ marginBottom: '0.5rem' }}>
+                          <div className="field u-mb-xs">
                             <label>Page SEO Title</label>
                             <input
                               type="text"
@@ -2119,7 +2071,7 @@ export default function Admin() {
                               onChange={(e) => updateRouteSeo('title', e.target.value)}
                             />
                           </div>
-                          <div className="field" style={{ marginBottom: '0.5rem' }}>
+                          <div className="field u-mb-xs">
                             <label>Social Preview Image URL (Optional)</label>
                             <input
                               type="text"
@@ -2128,7 +2080,7 @@ export default function Admin() {
                             />
                           </div>
                         </div>
-                        <div className="field" style={{ marginBottom: 0 }}>
+                        <div className="field u-mb-0">
                           <label>Meta Description</label>
                           <input
                             type="text"
@@ -2156,7 +2108,7 @@ export default function Admin() {
             <div className="panel-heading">
               <div>
                 <p className="eyebrow">PUBLIC CARD PREVIEW ({workForm.status.toUpperCase()})</p>
-                <h2 style={{ margin: 0 }}>{workForm.title}</h2>
+                <h2 className="u-m-0">{workForm.title}</h2>
               </div>
               <button type="button" className="button button-quiet" onClick={() => setPreviewOpen(false)}>
                 Close
@@ -2169,8 +2121,8 @@ export default function Admin() {
               {workForm.completionDate && <span className="pill">{workForm.completionDate}</span>}
             </div>
             {workForm.image && <img src={workForm.image} alt={workForm.title} className="preview-media" />}
-            <p style={{ marginTop: '0.9rem', color: 'var(--color-charcoal-body)' }}>{workForm.description}</p>
-            <div className="form-actions" style={{ marginTop: '1.25rem' }}>
+            <p className="admin-preview-desc">{workForm.description}</p>
+            <div className="form-actions u-mt-md">
               <button type="button" className="button button-primary" onClick={() => handleSaveWork(null, 'published')}>
                 Approve &amp; Publish Live
               </button>
@@ -2181,6 +2133,4 @@ export default function Admin() {
           </div>
         </div>
       )}
-    </>
-  );
-}
+    </div>); }

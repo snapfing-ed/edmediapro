@@ -306,7 +306,7 @@ export default async function handler(req, res) {
       await writeStoredState(state);
       await appendAuditLog(
         isUpdate ? 'Updated Work' : 'Published Work',
-        `${title} (${CATEGORY_MAP[category].label} Â· ${status})`
+        `${title} (${CATEGORY_MAP[category].label}  —  ${status})`
       );
 
       return res.status(isUpdate ? 200 : 201).json({

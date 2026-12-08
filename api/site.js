@@ -60,7 +60,7 @@ export const DEFAULT_PAGES = {
   announcementText: 'Same-day document printing & WhatsApp ordering available Mon–Sat (08:00–18:00 CAT).',
   announcementLinkText: 'Order on WhatsApp',
   announcementLinkUrl: '/contact',
-  heroEyebrow: 'Print Â· Design Â· Software',
+  heroEyebrow: 'Print  —  Design  —  Software',
   heroHeadline: 'Print, design & software for the businesses Zambia is building.',
   heroSubline:
     'From a same-day print job to a custom business system, ED MEDIA PRO handles printing, branding and software under one roof — serving organizations in Mansa, Kabwe, Lusaka and clients worldwide.',
@@ -422,7 +422,7 @@ export default async function handler(req, res) {
               : nextSettings.pageSeo || DEFAULT_SETTINGS.pageSeo
         };
         logAction = 'Updated Settings & SEO';
-        logDetail = `${nextSettings.businessName} Â· ${nextSettings.locations}`;
+        logDetail = `${nextSettings.businessName}  —  ${nextSettings.locations}`;
       }
 
       const updatedLogs = [
