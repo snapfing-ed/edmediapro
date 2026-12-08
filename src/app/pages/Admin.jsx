@@ -1043,8 +1043,7 @@ export default function Admin() {
                           <span>Update ZMW pricing &amp; deliverables</span>
                         </div>
                       </button>
-                      <button type="button" className="shortcut-card" onClick={() => setActiveTab('pages')}>
-                        <span className="shortcut-icon"><i className="fas fa-bullhorn" aria-hidden="true" /></span>
+                      <button type="button" className="shortcut-card" onClick={() => setActiveTab('ads')}><span className="shortcut-icon"><i className="fas fa-bullhorn" aria-hidden="true" /></span>
                         <div>
                           <strong>Top Announcement &amp; FAQs</strong>
                           <span>Control site-wide banner &amp; Ask ED answers</span>
@@ -1234,6 +1233,110 @@ export default function Admin() {
             {/* ==============================================================
                 TAB 3: PAGES & CONTENT (Homepage, About, Company Info, FAQs, Announcements)
                ============================================================== */}
+            {/* ==============================================================
+                TOP BAR ADS & FESTIVE PROMOS
+               ============================================================== */}
+            {activeTab === 'ads' && (
+              <form onSubmit={handleSavePages}>
+                <section className="panel">
+                  <div className="panel-heading u-wrap">
+                    <div>
+                      <p className="eyebrow">TOP HEADER CAMPAIGN &amp; SEASONAL LIGHTING</p>
+                      <h2>Top Bar Ads, Animated Banners &amp; Video Strips</h2>
+                    </div>
+                    <div className="u-cluster-sm">
+                      <label className="checkbox-label">
+                        <input
+                          type="checkbox"
+                          checked={Boolean(pages.announcementEnabled)}
+                          onChange={(e) => updatePageField('announcementEnabled', e.target.checked)}
+                        />
+                        Ad Campaign Active (Live)
+                      </label>
+                      <button type="submit" className="button button-primary" disabled={saving}>
+                        {saving ? 'Publishing Ad...' : 'Publish Top Bar Ad'}
+                      </button>
+                    </div>
+                  </div>
+
+                  <p className="admin-helper-text">
+                    Live preview of how your top promo bar renders above the navigation bar across desktop and mobile:
+                  </p>
+
+                  <div className={`ad-preview-bar ${(pages.announcementMode || 'festive') === 'festive' ? 'festive' : ''}`}>
+                    <div className="ad-preview-inner">
+                      {pages.announcementMediaUrl && (
+                        /\.(mp4|webm|ogg)($|\?)/i.test(pages.announcementMediaUrl) || pages.announcementMode === 'video' ? (
+                          <video src={pages.announcementMediaUrl} autoPlay loop muted playsInline className="ad-preview-media" />
+                        ) : (
+                          <img src={pages.announcementMediaUrl} alt="Ad Preview" className="ad-preview-media" />
+                        )
+                      )}
+                      <span>{pages.announcementText || 'Festive Season Promo — 20% Off Printing, Branding & Websites!'}</span>
+                      {pages.announcementLinkText && (
+                        <span className="pill">{pages.announcementLinkText} &rarr;</span>
+                      )}
+                    </div>
+                  </div>
+
+                  <div className="field-row">
+                    <div className="field">
+                      <label>Ad Display Style</label>
+                      <select
+                        value={pages.announcementMode || 'festive'}
+                        onChange={(e) => updatePageField('announcementMode', e.target.value)}
+                      >
+                        <option value="festive">Festive Animated Gradient Banner</option>
+                        <option value="static">Classic Solid Navy Notice</option>
+                        <option value="gif">Animated GIF / Image Banner</option>
+                        <option value="video">Looping MP4 / WebM Video Strip</option>
+                      </select>
+                    </div>
+                    <div className="field">
+                      <label>Animated GIF, Banner Image, or MP4 Video URL (Optional)</label>
+                      <input
+                        type="url"
+                        placeholder="https://... (.gif, .webp, .mp4, .webm)"
+                        value={pages.announcementMediaUrl || ''}
+                        onChange={(e) => updatePageField('announcementMediaUrl', e.target.value)}
+                      />
+                    </div>
+                  </div>
+
+                  <div className="field">
+                    <label>Promo Headline / Ad Copy</label>
+                    <input
+                      type="text"
+                      placeholder="e.g. Festive Season Special: 20% Off Flyers, Calendars & Corporate Websites!"
+                      value={pages.announcementText || ''}
+                      onChange={(e) => updatePageField('announcementText', e.target.value)}
+                    />
+                  </div>
+
+                  <div className="field-row">
+                    <div className="field">
+                      <label>Call-to-Action Button Label</label>
+                      <input
+                        type="text"
+                        placeholder="e.g. Claim Festive Offer"
+                        value={pages.announcementLinkText || ''}
+                        onChange={(e) => updatePageField('announcementLinkText', e.target.value)}
+                      />
+                    </div>
+                    <div className="field">
+                      <label>Destination URL (/contact, /services, or WhatsApp link)</label>
+                      <input
+                        type="text"
+                        placeholder="/contact"
+                        value={pages.announcementLinkUrl || ''}
+                        onChange={(e) => updatePageField('announcementLinkUrl', e.target.value)}
+                      />
+                    </div>
+                  </div>
+                </section>
+              </form>
+            )}
+
             {activeTab === 'pages' && (
               <form onSubmit={handleSavePages}>
                 {/* Announcements Banner */}
