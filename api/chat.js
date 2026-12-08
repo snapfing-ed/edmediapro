@@ -1,6 +1,54 @@
 // api/chat.js
 import { resumeContext } from '../src/data/resume-context.js';
 
+async function getLiveCmsContext() {
+  if (!process.env.KV_REST_API_URL || !process.env.KV_REST_API_TOKEN) return '';
+  try {
+    const base = process.env.KV_REST_API_URL.replace(/\/$/, '');
+    const res = await fetch(`${base}/get/edmedia_site_config`, {
+      headers: { Authorization: `Bearer ${process.env.KV_REST_API_TOKEN}` }
+    });
+    if (!res.ok) return '';
+    const data = await res.json();
+    let cfg = data?.result;
+    if (typeof cfg === 'string') {
+      cfg = JSON.parse(cfg);
+      if (typeof cfg === 'string') cfg = JSON.parse(cfg);
+    }
+    if (!cfg || typeof cfg !== 'object') return '';
+
+    const lines = ['\n\nLIVE CMS BUSINESS DATA (AUTHORITATIVE):'];
+    if (cfg.settings) {
+      lines.push(`- Phone/WhatsApp: ${cfg.settings.phoneDisplay || '+260 775 948 814'}`);
+      lines.push(`- Email: ${cfg.settings.email || 'edmediapro7@gmail.com'}`);
+      lines.push(`- Locations: ${cfg.settings.locations || 'Mansa, Kabwe & Lusaka, Zambia'}`);
+      lines.push(`- Hours: ${cfg.settings.hours || 'Mon – Sat: 08:00 – 18:00 CAT'}`);
+    }
+    if (Array.isArray(cfg.services)) {
+      lines.push('- Active Services & Rates:');
+      cfg.services
+        .filter((s) => s.active !== false)
+        .forEach((s) => {
+          const itemStr = (s.items || [])
+            .map((it) => `${it.name}${it.price ? ` (${it.price})` : ''}`)
+            .join(', ');
+          lines.push(
+            `  * ${s.title} [${s.pricingNote || 'Custom Quote'} | Turnaround: ${s.turnaround}]: ${s.summary}${itemStr ? ` — Deliverables: ${itemStr}` : ''}`
+          );
+        });
+    }
+    if (Array.isArray(cfg.pages?.faqs)) {
+      lines.push('- Approved FAQs:');
+      cfg.pages.faqs
+        .filter((f) => f.active !== false)
+        .forEach((f) => lines.push(`  * Q: ${f.question} | A: ${f.answer}`));
+    }
+    return lines.join('\n');
+  } catch {
+    return '';
+  }
+}
+
 export default async function handler(req, res) {
   res.setHeader('Access-Control-Allow-Origin', '*');
   res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS');
@@ -57,7 +105,7 @@ export default async function handler(req, res) {
       },
       body: JSON.stringify({
         systemInstruction: {
-          parts: [{ text: resumeContext }]
+          parts: [{ text: resumeContext + (await getLiveCmsContext()) }]
         },
         contents,
         generationConfig: {
