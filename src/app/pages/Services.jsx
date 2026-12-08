@@ -1,102 +1,135 @@
-import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import AppLayout from '../components/AppLayout.jsx';
-import { servicePillars as defaultPillars, orderSteps } from '../../data/services.js';
+import { useSiteData } from '../hooks/useSiteData.js';
 
 export default function Services() {
-  const [pillars, setPillars] = useState(defaultPillars);
-  const [info, setInfo] = useState({
-    locations: 'Mansa, Kabwe & Lusaka, Zambia',
-    hours: 'Monday â€“ Saturday: 08:00 â€“ 18:00 CAT',
-    phoneDisplay: '+260 775 948 814',
-    email: 'edmediapro7@gmail.com'
-  });
-
-  useEffect(() => {
-    fetch('/api/site')
-      .then((r) => (r.ok ? r.json() : null))
-      .then((data) => {
-        if (Array.isArray(data?.services) && data.services.length) setPillars(data.services);
-        if (data?.settings) setInfo((prev) => ({ ...prev, ...data.settings }));
-      })
-      .catch(() => {});
-  }, []);
+  const { services, orderSteps, settings } = useSiteData();
+  const waHref = `https://wa.me/${settings.whatsappNumber || '260775948814'}?text=${encodeURIComponent(
+    'Hello ED MEDIA PRO, I would like to request a quote.'
+  )}`;
 
   return (
     <AppLayout>
       <section className="page-banner">
         <div className="page-banner-inner">
-          <span className="section-eyebrow">Service Centre &amp; Digital Studio</span>
-          <h1>Commercial Printing, Graphic Design &amp; Software Engineering</h1>
+          <span className="section-eyebrow">What We Deliver</span>
+          <h1>Printing, Design &amp; Custom Software Under One Roof</h1>
           <p>
-            Everything your business, school, church, or organization needs to communicate professionally and operate digitallyâ€”handled with speed and confidentiality.
+            Fast turnaround, transparent pricing, and reliable execution for businesses, schools, churches, and individuals.
           </p>
         </div>
       </section>
+
       <section className="section">
         <div className="section-container">
-          <div className="services-grid" id="servicesGrid">
-            {pillars.map((pillar) => (
-              <article className="featured-card" id={pillar.id} key={pillar.id}>
-                <div className="featured-card-top">
-                  <span className="featured-icon"><i className={pillar.icon || 'fas fa-briefcase'} /></span>
-                  <span className="featured-tag">{pillar.turnaround}</span>
+          <div className="services-grid">
+            {services.map((pillar) => (
+              <article className="service-pillar-card" id={pillar.id} key={pillar.id}>
+                <div className="service-card-top">
+                  <div className="service-icon-box">
+                    <i className={pillar.icon || 'fas fa-briefcase'} aria-hidden="true" />
+                  </div>
+                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.4rem', justifyContent: 'flex-end' }}>
+                    {pillar.pricingNote && (
+                      <span
+                        className="service-turnaround"
+                        style={{ background: '#0f2544', color: '#ffffff', borderColor: '#0f2544', fontWeight: 700 }}
+                      >
+                        {pillar.pricingNote}
+                      </span>
+                    )}
+                    {pillar.turnaround && <span className="service-turnaround">{pillar.turnaround}</span>}
+                  </div>
                 </div>
-                <h3>{pillar.title}</h3>
-                <p>{pillar.summary}</p>
-                <ul className="featured-bullets">
-                  {(pillar.items || []).map((item) => (
-                    <li key={item.name}>
-                      <i className="fas fa-check" /> {item.name}
+
+                <div>
+                  <span className="section-eyebrow" style={{ fontSize: '0.74rem' }}>
+                    {pillar.badge}
+                  </span>
+                  <h3>{pillar.title}</h3>
+                </div>
+
+                <p className="service-pillar-summary">{pillar.summary}</p>
+
+                <ul className="service-checklist">
+                  {(pillar.items || []).map((item, idx) => (
+                    <li key={idx}>
+                      <i className="fas fa-check-circle" aria-hidden="true" />
+                      <div style={{ flex: 1 }}>
+                        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: '0.5rem', flexWrap: 'wrap' }}>
+                          <strong>{item.name}</strong>
+                          {item.price && (
+                            <span
+                              style={{
+                                fontSize: '0.8rem',
+                                fontWeight: 700,
+                                color: '#0f2544',
+                                background: '#eef2ff',
+                                padding: '0.15rem 0.55rem',
+                                borderRadius: '999px',
+                                whiteSpace: 'nowrap'
+                              }}
+                            >
+                              {item.price}
+                            </span>
+                          )}
+                        </div>
+                        {item.detail && <span>{item.detail}</span>}
+                      </div>
                     </li>
                   ))}
                 </ul>
+
                 <Link
                   to={`/contact?service=${encodeURIComponent(pillar.quoteCategory || pillar.title)}`}
-                  className="featured-link"
+                  className="btn btn-primary"
+                  style={{ width: '100%', justifyContent: 'center', marginTop: '0.5rem' }}
                 >
-                  {pillar.ctaText || 'Request a Quote'} <i className="fas fa-arrow-right" />
+                  <i className="fas fa-paper-plane" aria-hidden="true" /> {pillar.ctaText || 'Request a Quote'}
                 </Link>
               </article>
             ))}
           </div>
-          <div className="centre-info-strip">
-            <div className="centre-info-item">
-              <h4><i className="fas fa-map-marker-alt" /> Service Locations</h4>
-              <p>{info.locations} â€” with courier and remote delivery.</p>
-            </div>
-            <div className="centre-info-item">
-              <h4><i className="fas fa-clock" /> Operating Hours</h4>
-              <p>{info.hours}.</p>
-            </div>
-            <div className="centre-info-item">
-              <h4><i className="fas fa-shield-alt" /> Strict Confidentiality</h4>
-              <p>Sensitive documents and records are handled privately.</p>
-            </div>
-            <div className="centre-info-item">
-              <h4><i className="fab fa-whatsapp" /> Quick File Submission</h4>
-              <p>Send files to <strong>{info.phoneDisplay}</strong> or <strong>{info.email}</strong>.</p>
-            </div>
-          </div>
         </div>
       </section>
+
       <section className="section section-alt">
         <div className="section-container">
           <div className="section-header">
-            <span className="section-eyebrow">Workflow</span>
-            <h2 className="section-title">4-Step Order &amp; Delivery Process</h2>
+            <span className="section-eyebrow">Simple Workflow</span>
+            <h2 className="section-title">How Ordering &amp; Delivery Works</h2>
           </div>
           <div className="steps-grid">
-            {orderSteps.map((step) => (
-              <div className="step-card" key={step.step}>
-                <div className="step-header">
-                  <span className="step-number">STEP {step.step}</span>
-                  <div className="icon-box icon-box-sm"><i className={step.icon} /></div>
-                </div>
-                <h3>{step.title}</h3>
-                <p>{step.description}</p>
+            {orderSteps.map((s) => (
+              <div className="step-card" key={s.step}>
+                <span className="step-number">STEP {s.step}</span>
+                <h3>
+                  <i className={s.icon} style={{ marginRight: '0.4rem' }} aria-hidden="true" />
+                  {s.title}
+                </h3>
+                <p>{s.description}</p>
               </div>
             ))}
+          </div>
+
+          <div className="centre-info-strip">
+            <div className="centre-info-item">
+              <h4><i className="fas fa-map-marker-alt" /> Service Areas</h4>
+              <p>{settings.locations}</p>
+            </div>
+            <div className="centre-info-item">
+              <h4><i className="fas fa-clock" /> Operating Hours</h4>
+              <p>{settings.hours}</p>
+            </div>
+            <div className="centre-info-item">
+              <h4><i className="fab fa-whatsapp" /> Direct Desk</h4>
+              <p>
+                <a href={waHref} target="_blank" rel="noopener noreferrer" style={{ textDecoration: 'underline' }}>
+                  {settings.phoneDisplay}
+                </a>{' '}
+                · {settings.email}
+              </p>
+            </div>
           </div>
         </div>
       </section>
