@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import logoWhite from '../../assets/logo-white.png';
 
 export default function Footer() {
   const year = new Date().getFullYear();
@@ -8,7 +9,7 @@ export default function Footer() {
         <div className="footer-grid">
           <div className="footer-col">
             <Link to="/" className="footer-brand-link" aria-label="ED MEDIA PRO home">
-              <img src="/src/assets/logo-white.png" alt="" className="brand-logo-img" width="36" height="36" />
+              <img src={logoWhite} alt="ED MEDIA PRO logo" className="brand-logo-img" width="36" height="36" />
               <span className="brand-lockup"><span className="brand-name">ED MEDIA PRO</span><span className="brand-sub">Quality Our Priority</span></span>
             </Link>
             <p className="footer-tagline">Commercial printing, document services, graphic design, and custom web & software engineering led by Edward Jr. Kasongo.</p>
