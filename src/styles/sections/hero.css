@@ -6,27 +6,46 @@
   min-height: min(82vh, 700px);
   background-color: var(--color-navy);
   color: var(--on-navy);
+  overflow: hidden;
 }
 
-/* Banner image: artwork remains on the right, text remains on the left */
-.hero-fullbleed {
+/* Shift hero banner image further right so artwork balances cleanly with left text */
+.hero-fullbleed::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 42%;
   background-image:
-    linear-gradient(90deg, rgba(15, 37, 68, 1) 0%, rgba(15, 37, 68, 0.96) 38%, rgba(15, 37, 68, 0.45) 68%, rgba(15, 37, 68, 0.12) 100%),
+    linear-gradient(90deg, rgba(15, 37, 68, 1) 0%, rgba(15, 37, 68, 0.78) 22%, rgba(15, 37, 68, 0.18) 58%, rgba(15, 37, 68, 0.06) 100%),
     url('../../assets/hero.jpg');
   background-size: cover;
   background-position: right center;
+  background-repeat: no-repeat;
+  pointer-events: none;
+  z-index: 0;
+}
+
+@media (max-width: 1024px) {
+  .hero-fullbleed::after {
+    left: 30%;
+  }
 }
 
 @media (max-width: 800px) {
-  .hero-fullbleed {
+  .hero-fullbleed::after {
+    left: 0;
     background-image:
-      linear-gradient(180deg, rgba(15, 37, 68, 0.28) 0%, rgba(15, 37, 68, 0.96) 100%),
+      linear-gradient(180deg, rgba(15, 37, 68, 0.35) 0%, rgba(15, 37, 68, 0.96) 100%),
       url('../../assets/hero.jpg');
-    background-position: 68% center;
+    background-position: 72% center;
   }
 }
 
 .hero-inner {
+  position: relative;
+  z-index: 1;
   width: 100%;
   max-width: var(--container-max);
   margin: 0 auto;
@@ -51,7 +70,7 @@
   font-size: clamp(1.02rem, 1.6vw, 1.2rem);
   line-height: 1.65;
   color: var(--on-navy-muted);
-  max-width: 54ch;
+  max-width: 50ch;
   margin-bottom: 2.25rem;
 }
 
