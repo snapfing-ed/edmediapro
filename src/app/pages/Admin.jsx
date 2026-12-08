@@ -18,6 +18,7 @@ const EMPTY_WORK_FORM = {
   client: '',
   completionDate: '',
   image: '',
+  gallery: [],
   summary: '',
   description: '',
   tech: '',
@@ -52,7 +53,7 @@ export default function Admin() {
     announcementText: '',
     announcementLinkText: 'Request Quote',
     announcementLinkUrl: '/contact',
-    heroEyebrow: 'Print · Design · Software',
+    heroEyebrow: 'Print Â· Design Â· Software',
     heroHeadline: '',
     heroSubline: '',
     heroPrimaryCta: 'Explore Services',
@@ -87,7 +88,7 @@ export default function Admin() {
     whatsappNumber: '260775948814',
     email: 'edmediapro7@gmail.com',
     locations: 'Mansa, Kabwe & Lusaka, Zambia',
-    hours: 'Mon – Sat: 08:00 – 18:00 CAT',
+    hours: 'Mon â€“ Sat: 08:00 â€“ 18:00 CAT',
     linkedinUrl: '',
     instagramUrl: '',
     githubUrl: '',
@@ -236,7 +237,7 @@ export default function Admin() {
         title: 'New Service Category',
         icon: 'fas fa-briefcase',
         summary: 'Describe what ED MEDIA PRO delivers under this service pillar.',
-        turnaround: '24 – 48 Hours',
+        turnaround: '24 â€“ 48 Hours',
         pricingNote: 'Starting from ZMW 250 / Custom Quote',
         ctaText: 'Request a Quote',
         quoteCategory: 'General / Combined Package',
@@ -422,7 +423,7 @@ export default function Admin() {
   const copyMediaUrl = async (url) => {
     try {
       await navigator.clipboard.writeText(url);
-      setFeedback({ type: 'success', text: 'Asset URL copied to clipboard — ready to paste into Portfolio or Settings.' });
+      setFeedback({ type: 'success', text: 'Asset URL copied to clipboard â€” ready to paste into Portfolio or Settings.' });
     } catch {
       setFeedback({ type: 'error', text: 'Could not copy automatically.' });
     }
@@ -431,6 +432,27 @@ export default function Admin() {
   // ============================================================================
   // 4. Portfolio / Work Handlers
   // ============================================================================
+    const addGallerySlide = () => {
+    setWorkForm((prev) => ({
+      ...prev,
+      gallery: [...(prev.gallery || []), { src: '', title: '' }]
+    }));
+  };
+
+  const updateGallerySlide = (idx, field, value) => {
+    setWorkForm((prev) => ({
+      ...prev,
+      gallery: (prev.gallery || []).map((g, i) => (i === idx ? { ...g, [field]: value } : g))
+    }));
+  };
+
+  const removeGallerySlide = (idx) => {
+    setWorkForm((prev) => ({
+      ...prev,
+      gallery: (prev.gallery || []).filter((_, i) => i !== idx)
+    }));
+  };
+
   const handleCategoryChange = (category) => {
     const found = BUSINESS_CATEGORIES.find((c) => c.value === category);
     const defaultTags = BUSINESS_CATEGORIES.map((c) => c.defaultTag);
@@ -456,6 +478,7 @@ export default function Admin() {
       client: item.client || '',
       completionDate: item.completionDate || '',
       image: item.image || '',
+      gallery: Array.isArray(item.gallery) ? item.gallery : [],
       summary: item.summary || '',
       description: item.description || '',
       tech: Array.isArray(item.tech) ? item.tech.join(', ') : '',
@@ -546,7 +569,7 @@ export default function Admin() {
   const getReplyHref = (inq) => {
     const contact = String(inq.contact || '').trim();
     if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact)) {
-      const sub = encodeURIComponent(`Re: ${inq.service} — ED MEDIA PRO Quote`);
+      const sub = encodeURIComponent(`Re: ${inq.service} â€” ED MEDIA PRO Quote`);
       const body = encodeURIComponent(`Hello ${inq.name},\n\nThank you for reaching out to ED MEDIA PRO regarding ${inq.service}.\n\n`);
       return { href: `mailto:${contact}?subject=${sub}&body=${body}`, label: 'Reply via Email', icon: 'fas fa-envelope' };
     }
@@ -653,7 +676,7 @@ export default function Admin() {
       <header className="admin-topbar">
         <a className="admin-brand" href="/">
           <img src={logo} alt="ED MEDIA PRO" className="brand-logo-img" width="34" height="34" />
-          <span>ED MEDIA PRO · Website CMS</span>
+          <span>ED MEDIA PRO Â· Website CMS</span>
         </a>
         <div className="topbar-actions">
           <a className="site-link" href="/">Home &rarr;</a>
@@ -665,7 +688,7 @@ export default function Admin() {
 
       <main className="admin-main">
         <section className="intro">
-          <p className="eyebrow">ED MEDIA PRO · CONTENT &amp; OPERATIONS SYSTEM</p>
+          <p className="eyebrow">ED MEDIA PRO Â· CONTENT &amp; OPERATIONS SYSTEM</p>
           <h1>Website &amp; Business Operations</h1>
           <p className="intro-copy">
             Manage business services &amp; pricing, pages &amp; FAQs, media assets, quote inquiries, testimonials, and SEO settings.
@@ -806,7 +829,7 @@ export default function Admin() {
                   <div className="kpi-card">
                     <span className="kpi-label">Published Work</span>
                     <div className="kpi-value">{publishedCount}</div>
-                    <p className="kpi-sub">{draftCount} draft(s) · {approvedReviewsCount} review(s)</p>
+                    <p className="kpi-sub">{draftCount} draft(s) Â· {approvedReviewsCount} review(s)</p>
                   </div>
                 </div>
 
@@ -872,7 +895,7 @@ export default function Admin() {
                     <div className="service-editor-card" key={srv.id}>
                       <div className="panel-heading" style={{ marginBottom: '0.85rem', flexWrap: 'wrap' }}>
                         <h3 style={{ margin: 0, color: 'var(--color-navy)' }}>
-                          #{idx + 1} · {srv.title || 'Untitled Service'}
+                          #{idx + 1} Â· {srv.title || 'Untitled Service'}
                         </h3>
                         <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap' }}>
                           <button
@@ -927,7 +950,7 @@ export default function Admin() {
                           <label>Category Badge</label>
                           <input
                             type="text"
-                            placeholder="e.g. Service Centre · Fast Turnaround"
+                            placeholder="e.g. Service Centre Â· Fast Turnaround"
                             value={srv.badge || ''}
                             onChange={(e) => updateServiceField(idx, 'badge', e.target.value)}
                           />
@@ -1047,7 +1070,7 @@ export default function Admin() {
                     <label>Announcement Message</label>
                     <input
                       type="text"
-                      placeholder="e.g. Same-day printing & WhatsApp ordering open Mon–Sat (08:00–18:00 CAT)."
+                      placeholder="e.g. Same-day printing & WhatsApp ordering open Monâ€“Sat (08:00â€“18:00 CAT)."
                       value={pages.announcementText || ''}
                       onChange={(e) => updatePageField('announcementText', e.target.value)}
                     />
@@ -1167,7 +1190,7 @@ export default function Admin() {
                   </div>
 
                   <div className="field">
-                    <label>Company Overview — Paragraph 1</label>
+                    <label>Company Overview â€” Paragraph 1</label>
                     <textarea
                       rows="2"
                       value={pages.aboutBody1 || ''}
@@ -1176,7 +1199,7 @@ export default function Admin() {
                   </div>
 
                   <div className="field">
-                    <label>Company Overview — Paragraph 2</label>
+                    <label>Company Overview â€” Paragraph 2</label>
                     <textarea
                       rows="2"
                       value={pages.aboutBody2 || ''}
@@ -1514,7 +1537,7 @@ export default function Admin() {
                       </div>
                     </div>
 
-                    <div className="field">
+                                        <div className="field">
                       <label htmlFor="wImage">Cover Image URL (Paste from Media Library or HTTPS)</label>
                       <input
                         id="wImage"
@@ -1523,6 +1546,51 @@ export default function Admin() {
                         value={workForm.image}
                         onChange={(e) => setWorkForm({ ...workForm, image: e.target.value })}
                       />
+                    </div>
+
+                    <div className="field">
+                      <label>Project Gallery Images (Optional — Multi-Image Lightbox)</label>
+                      {(workForm.gallery || []).map((slide, gIdx) => (
+                        <div
+                          key={gIdx}
+                          style={{
+                            display: 'grid',
+                            gridTemplateColumns: '1.3fr 1fr auto',
+                            gap: '0.45rem',
+                            marginBottom: '0.45rem',
+                            alignItems: 'center'
+                          }}
+                        >
+                          <input
+                            type="text"
+                            placeholder="Image URL (paste from Media Library)"
+                            value={slide.src}
+                            onChange={(e) => updateGallerySlide(gIdx, 'src', e.target.value)}
+                          />
+                          <input
+                            type="text"
+                            placeholder="Caption (e.g. Flyer Front)"
+                            value={slide.title}
+                            onChange={(e) => updateGallerySlide(gIdx, 'title', e.target.value)}
+                          />
+                          <button
+                            type="button"
+                            className="button button-danger"
+                            onClick={() => removeGallerySlide(gIdx)}
+                            title="Remove gallery image"
+                          >
+                            &times;
+                          </button>
+                        </div>
+                      ))}
+                      <button
+                        type="button"
+                        className="button button-quiet"
+                        style={{ minHeight: '34px', fontSize: '0.8rem' }}
+                        onClick={addGallerySlide}
+                      >
+                        + Add Gallery Image
+                      </button>
                     </div>
 
                     <div className="field">
@@ -1987,7 +2055,7 @@ export default function Admin() {
                   </div>
 
                   <div className="field">
-                    <label>Meta Description (150–160 characters recommended)</label>
+                    <label>Meta Description (150â€“160 characters recommended)</label>
                     <textarea
                       rows="2"
                       value={settings.seoDescription || ''}
@@ -1995,7 +2063,7 @@ export default function Admin() {
                     />
                   </div>
 
-                  <div className="field-row">
+                                    <div className="field-row">
                     <div className="field">
                       <label>SEO Keywords (comma-separated)</label>
                       <input
@@ -2013,6 +2081,64 @@ export default function Admin() {
                       />
                     </div>
                   </div>
+
+                  <hr style={{ border: 0, borderTop: '1px solid var(--color-border-subtle)', margin: '1.35rem 0' }} />
+                  <h3 style={{ marginBottom: '0.35rem', color: 'var(--color-navy)' }}>Per-Page SEO Metadata</h3>
+                  <p style={{ fontSize: '0.85rem', color: 'var(--color-charcoal-muted)', marginBottom: '1rem' }}>
+                    Customize search titles and social link descriptions for each public page.
+                  </p>
+
+                  {[
+                    { path: '/', label: 'Home Page (/)' },
+                    { path: '/services', label: 'Services & Pricing (/services)' },
+                    { path: '/work', label: 'Selected Work (/work)' },
+                    { path: '/about', label: 'About Us (/about)' },
+                    { path: '/contact', label: 'Contact & Quote Desk (/contact)' }
+                  ].map((rt) => {
+                    const currentRouteSeo = settings.pageSeo?.[rt.path] || { title: '', description: '', ogImage: '' };
+                    const updateRouteSeo = (field, val) => {
+                      setSettings({
+                        ...settings,
+                        pageSeo: {
+                          ...(settings.pageSeo || {}),
+                          [rt.path]: { ...currentRouteSeo, [field]: val }
+                        }
+                      });
+                    };
+                    return (
+                      <div className="service-editor-card" key={rt.path} style={{ marginBottom: '0.9rem' }}>
+                        <strong style={{ display: 'block', marginBottom: '0.6rem', color: 'var(--color-navy)' }}>
+                          {rt.label}
+                        </strong>
+                        <div className="field-row">
+                          <div className="field" style={{ marginBottom: '0.5rem' }}>
+                            <label>Page SEO Title</label>
+                            <input
+                              type="text"
+                              value={currentRouteSeo.title || ''}
+                              onChange={(e) => updateRouteSeo('title', e.target.value)}
+                            />
+                          </div>
+                          <div className="field" style={{ marginBottom: '0.5rem' }}>
+                            <label>Social Preview Image URL (Optional)</label>
+                            <input
+                              type="text"
+                              value={currentRouteSeo.ogImage || ''}
+                              onChange={(e) => updateRouteSeo('ogImage', e.target.value)}
+                            />
+                          </div>
+                        </div>
+                        <div className="field" style={{ marginBottom: 0 }}>
+                          <label>Meta Description</label>
+                          <input
+                            type="text"
+                            value={currentRouteSeo.description || ''}
+                            onChange={(e) => updateRouteSeo('description', e.target.value)}
+                          />
+                        </div>
+                      </div>
+                    );
+                  })}
 
                   <button type="submit" className="button button-primary" disabled={saving}>
                     {saving ? 'Saving Settings...' : 'Save Website Settings & SEO'}

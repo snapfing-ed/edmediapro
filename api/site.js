@@ -11,7 +11,7 @@ export const DEFAULT_SETTINGS = {
   whatsappNumber: '260775948814',
   email: 'edmediapro7@gmail.com',
   locations: 'Mansa, Kabwe & Lusaka, Zambia',
-  hours: 'Mon – Sat: 08:00 – 18:00 CAT',
+  hours: 'Mon â€“ Sat: 08:00 â€“ 18:00 CAT',
   linkedinUrl: 'https://www.linkedin.com/in/edward-jr-kasongo-b0a852259',
   instagramUrl: 'https://www.instagram.com/edwardjrkasongo',
   githubUrl: 'https://github.com/AstroTechZM',
@@ -20,18 +20,50 @@ export const DEFAULT_SETTINGS = {
     'Commercial printing, document services, graphic design, and custom web & mobile software under one roof in Mansa, Kabwe & Lusaka, Zambia.',
   seoKeywords: 'ED MEDIA PRO, printing Zambia, graphic design Mansa, software development Kabwe, Lusaka web design',
   ogImageUrl: 'https://edmediapro.vercel.app/og-banner.png',
-  accentColor: '#0f2544'
+    accentColor: '#0f2544',
+  pageSeo: {
+    '/': {
+      title: 'ED MEDIA PRO | Print, Design & Software in Zambia',
+      description:
+        'Commercial printing, branding & graphic design, and custom web & software systems under one roof in Mansa, Kabwe & Lusaka, Zambia.',
+      ogImage: 'https://edmediapro.vercel.app/og-banner.png'
+    },
+    '/services': {
+      title: 'Services & Pricing | ED MEDIA PRO Zambia',
+      description:
+        'Same-day printing, document services, graphic design packages, and custom software development with transparent turnaround times.',
+      ogImage: 'https://edmediapro.vercel.app/og-banner.png'
+    },
+    '/work': {
+      title: 'Selected Work & Case Studies | ED MEDIA PRO',
+      description:
+        'Explore completed print runs, brand campaigns, and full-stack software systems built by ED MEDIA PRO across Zambia.',
+      ogImage: 'https://edmediapro.vercel.app/og-banner.png'
+    },
+    '/about': {
+      title: 'About Us & Capabilities | ED MEDIA PRO',
+      description:
+        'Learn how ED MEDIA PRO combines software engineering, visual storytelling, and confidential document services under one roof.',
+      ogImage: 'https://edmediapro.vercel.app/og-banner.png'
+    },
+    '/contact': {
+      title: 'Request a Quote or Order via WhatsApp | ED MEDIA PRO',
+      description:
+        'Send your print files, design brief, or software project requirements online or directly on WhatsApp (+260 775 948 814).',
+      ogImage: 'https://edmediapro.vercel.app/og-banner.png'
+    }
+  }
 };
 
 export const DEFAULT_PAGES = {
   announcementEnabled: false,
-  announcementText: 'Same-day document printing & WhatsApp ordering available Mon–Sat (08:00–18:00 CAT).',
+  announcementText: 'Same-day document printing & WhatsApp ordering available Monâ€“Sat (08:00â€“18:00 CAT).',
   announcementLinkText: 'Order on WhatsApp',
   announcementLinkUrl: '/contact',
-  heroEyebrow: 'Print · Design · Software',
+  heroEyebrow: 'Print Â· Design Â· Software',
   heroHeadline: 'Print, design & software for the businesses Zambia is building.',
   heroSubline:
-    'From a same-day print job to a custom business system, ED MEDIA PRO handles printing, branding and software under one roof — serving organizations in Mansa, Kabwe, Lusaka and clients worldwide.',
+    'From a same-day print job to a custom business system, ED MEDIA PRO handles printing, branding and software under one roof â€” serving organizations in Mansa, Kabwe, Lusaka and clients worldwide.',
   heroPrimaryCta: 'Explore Services',
   heroSecondaryCta: 'Request a Quote',
   aboutEyebrow: 'About Us',
@@ -276,7 +308,7 @@ export default async function handler(req, res) {
           title: String(srv.title || '').trim().slice(0, 120),
           icon: String(srv.icon || 'fas fa-briefcase').trim().slice(0, 50),
           summary: String(srv.summary || '').trim().slice(0, 600),
-          turnaround: String(srv.turnaround || '24 – 48 Hrs').trim().slice(0, 50),
+          turnaround: String(srv.turnaround || '24 â€“ 48 Hrs').trim().slice(0, 50),
           pricingNote: String(srv.pricingNote || '').trim().slice(0, 120),
           ctaText: String(srv.ctaText || 'Request a Quote').trim().slice(0, 60),
           quoteCategory: String(srv.quoteCategory || srv.title || 'General Inquiry').trim().slice(0, 80),
@@ -370,10 +402,27 @@ export default async function handler(req, res) {
           seoDescription: String(body.settings.seoDescription || nextSettings.seoDescription).trim().slice(0, 320),
           seoKeywords: String(body.settings.seoKeywords || nextSettings.seoKeywords).trim().slice(0, 260),
           ogImageUrl: String(body.settings.ogImageUrl || nextSettings.ogImageUrl).trim().slice(0, 260),
-          accentColor: String(body.settings.accentColor || nextSettings.accentColor).trim().slice(0, 20)
+                    accentColor: String(body.settings.accentColor || nextSettings.accentColor).trim().slice(0, 20),
+          pageSeo:
+            body.settings.pageSeo && typeof body.settings.pageSeo === 'object'
+              ? Object.fromEntries(
+                  ['/', '/services', '/work', '/about', '/contact'].map((route) => {
+                    const entry = body.settings.pageSeo[route] || {};
+                    const fallback = DEFAULT_SETTINGS.pageSeo[route] || {};
+                    return [
+                      route,
+                      {
+                        title: String(entry.title || fallback.title || '').trim().slice(0, 140),
+                        description: String(entry.description || fallback.description || '').trim().slice(0, 320),
+                        ogImage: String(entry.ogImage || fallback.ogImage || '').trim().slice(0, 260)
+                      }
+                    ];
+                  })
+                )
+              : nextSettings.pageSeo || DEFAULT_SETTINGS.pageSeo
         };
         logAction = 'Updated Settings & SEO';
-        logDetail = `${nextSettings.businessName} · ${nextSettings.locations}`;
+        logDetail = `${nextSettings.businessName} Â· ${nextSettings.locations}`;
       }
 
       const updatedLogs = [

@@ -184,6 +184,22 @@ function safeWebUrl(value) {
   }
 }
 
+function sanitizeGallery(rawGallery) {
+  if (!Array.isArray(rawGallery)) return [];
+  return rawGallery
+    .map((item, idx) => {
+      const src = String(item?.src || '').trim();
+      const title = String(item?.title || `Gallery Image ${idx + 1}`).trim().slice(0, 100);
+      const validSrc =
+        /^https?:\/\//i.test(src) ||
+        /^src\/assets\/[a-zA-Z0-9_./-]+$/.test(src) ||
+        /^data:image\/(png|jpe?g|webp|gif);base64,/i.test(src);
+      return validSrc && !src.includes('..') ? { src, title } : null;
+    })
+    .filter(Boolean)
+    .slice(0, 12);
+}
+
 export default async function handler(req, res) {
   res.setHeader('Access-Control-Allow-Origin', '*');
   res.setHeader('Access-Control-Allow-Methods', 'GET, POST, PUT, DELETE, OPTIONS');
@@ -290,7 +306,7 @@ export default async function handler(req, res) {
       await writeStoredState(state);
       await appendAuditLog(
         isUpdate ? 'Updated Work' : 'Published Work',
-        `${title} (${CATEGORY_MAP[category].label} · ${status})`
+        `${title} (${CATEGORY_MAP[category].label} Â· ${status})`
       );
 
       return res.status(isUpdate ? 200 : 201).json({
