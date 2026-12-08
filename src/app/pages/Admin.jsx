@@ -671,131 +671,177 @@ export default function Admin() {
   const visibleMedia =
     mediaFilter === 'All' ? mediaList : mediaList.filter((m) => m.folder === mediaFilter);
 
-  return (<div className="admin-shell"><header className="admin-topbar">
-        <a className="admin-brand" href="/">
-          <img src={logo} alt="ED MEDIA PRO" className="brand-logo-img" width="34" height="34" />
-          <span>ED MEDIA PRO  —  Website CMS</span>
-        </a>
-        <div className="topbar-actions">
-          <a className="site-link" href="/">Home &rarr;</a>
-          <a className="site-link" href="/services">Services &rarr;</a>
-          <a className="site-link" href="/work">Work &rarr;</a>
-          <a className="site-link" href="/about">About &rarr;</a>
-        </div>
-      </header>
-
-      <main className="admin-main">
-        <section className="intro">
-          <p className="eyebrow">ED MEDIA PRO  —  CONTENT &amp; OPERATIONS SYSTEM</p>
-          <h1>Website &amp; Business Operations</h1>
-          <p className="intro-copy">
-            Manage business services &amp; pricing, pages &amp; FAQs, media assets, quote inquiries, testimonials, and SEO settings.
-          </p>
-        </section>
-
-        {!activeToken ? (
-          <section className="panel login-panel">
+  return (<div className="admin-shell">
+      {!activeToken ? (
+        <div className="admin-auth-screen">
+          <div className="admin-auth-card">
+            <div className="admin-auth-brand">
+              <img src={logo} alt="ED MEDIA PRO" className="brand-logo-img" width="42" height="42" />
+              <div>
+                <span className="admin-auth-badge">OPERATIONS &amp; CMS CONSOLE</span>
+                <h1>ED MEDIA PRO</h1>
+              </div>
+            </div>
+            <p className="admin-auth-copy">
+              Sign in with your administrator secret token to manage client quote inquiries, service rates, portfolio projects, media assets, and live site configuration.
+            </p>
             <form onSubmit={handleConnect} className="login-form">
-              <label htmlFor="adminToken">Admin Secret Token</label>
+              <label htmlFor="adminToken">Administrator Secret Token</label>
               <div className="login-controls">
                 <input
                   id="adminToken"
                   type="password"
-                  placeholder="Paste ADMIN_SECRET_TOKEN"
+                  placeholder="Enter ADMIN_SECRET_TOKEN"
                   value={token}
                   onChange={(e) => setToken(e.target.value)}
                   required
                 />
                 <button className="button button-primary" type="submit" disabled={loading}>
-                  {loading ? 'Connecting...' : 'Sign In'}
+                  <i className="fas fa-lock" aria-hidden="true" />
+                  {loading ? 'Authenticating...' : 'Access Console'}
                 </button>
               </div>
             </form>
-            {authMessage && <p className="feedback error">{authMessage}</p>}
-          </section>
-        ) : (
-          <>
-            <div className="workspace-bar">
-              <div className={`storage-status ${persistentStorage ? 'ready' : 'warning'}`}>
-                {persistentStorage ? (
-                  <>
-                    <i className="fas fa-check-circle" aria-hidden="true" /> Upstash Redis Connected (
-                    <code>KV_REST_API_URL</code>)
-                  </>
-                ) : (
-                  <>
-                    <i className="fas fa-exclamation-triangle" aria-hidden="true" /> Redis not connected
-                  </>
-                )}
+            {authMessage && <p className="feedback error u-mt-md">{authMessage}</p>}
+            <div className="admin-auth-footer">
+              <a href="/">&larr; Return to Public Website</a>
+            </div>
+          </div>
+        </div>
+      ) : (
+        <div className="admin-console">
+          {/* Persistent Navy Command Sidebar */}
+          <aside className="admin-sidebar" aria-label="Management System Navigation">
+            <div className="sidebar-brand">
+              <img src={logo} alt="ED MEDIA PRO" className="brand-logo-img" width="36" height="36" />
+              <div>
+                <strong>ED MEDIA PRO</strong>
+                <span>Management System</span>
               </div>
-              <button className="button button-quiet" type="button" onClick={handleSignOut}>
-                Sign out
-              </button>
             </div>
 
-            <nav className="cms-nav" aria-label="CMS Modules">
+            <div className="sidebar-group">
+              <span className="sidebar-group-label">OPERATIONS</span>
               <button
                 type="button"
                 className={`cms-tab ${activeTab === 'overview' ? 'active' : ''}`}
                 onClick={() => { setActiveTab('overview'); setFeedback({ type: '', text: '' }); }}
               >
-                <i className="fas fa-chart-line" /> Overview
-              </button>
-              <button
-                type="button"
-                className={`cms-tab ${activeTab === 'services' ? 'active' : ''}`}
-                onClick={() => { setActiveTab('services'); setFeedback({ type: '', text: '' }); }}
-              >
-                <i className="fas fa-concierge-bell" /> Services &amp; Pricing{' '}
-                <span className="cms-tab-badge">{activeServicesCount}</span>
-              </button>
-              <button
-                type="button"
-                className={`cms-tab ${activeTab === 'pages' ? 'active' : ''}`}
-                onClick={() => { setActiveTab('pages'); setFeedback({ type: '', text: '' }); }}
-              >
-                <i className="fas fa-file-alt" /> Pages &amp; Content
-              </button>
-              <button
-                type="button"
-                className={`cms-tab ${activeTab === 'media' ? 'active' : ''}`}
-                onClick={() => { setActiveTab('media'); setFeedback({ type: '', text: '' }); }}
-              >
-                <i className="fas fa-photo-video" /> Media Library{' '}
-                <span className="cms-tab-badge">{mediaList.length}</span>
-              </button>
-              <button
-                type="button"
-                className={`cms-tab ${activeTab === 'portfolio' ? 'active' : ''}`}
-                onClick={() => { setActiveTab('portfolio'); setFeedback({ type: '', text: '' }); }}
-              >
-                <i className="fas fa-briefcase" /> Portfolio <span className="cms-tab-badge">{projects.length}</span>
+                <i className="fas fa-chart-pie" aria-hidden="true" />
+                <span>Executive Overview</span>
               </button>
               <button
                 type="button"
                 className={`cms-tab ${activeTab === 'inquiries' ? 'active' : ''}`}
                 onClick={() => { setActiveTab('inquiries'); setFeedback({ type: '', text: '' }); }}
               >
-                <i className="fas fa-inbox" /> Inquiries{' '}
-                <span className="cms-tab-badge">
-                  {newInquiriesCount > 0 ? `${newInquiriesCount} New` : inquiries.length}
-                </span>
+                <i className="fas fa-inbox" aria-hidden="true" />
+                <span>Quote Inquiries</span>
+                <span className={`cms-tab-badge ${newInquiriesCount > 0 ? 'alert' : ''}`}>{inquiries.length}</span>
+              </button>
+              <button
+                type="button"
+                className={`cms-tab ${activeTab === 'services' ? 'active' : ''}`}
+                onClick={() => { setActiveTab('services'); setFeedback({ type: '', text: '' }); }}
+              >
+                <i className="fas fa-tags" aria-hidden="true" />
+                <span>Services &amp; Pricing</span>
+                <span className="cms-tab-badge">{activeServicesCount}</span>
+              </button>
+            </div>
+
+            <div className="sidebar-group">
+              <span className="sidebar-group-label">CONTENT &amp; ASSETS</span>
+              <button
+                type="button"
+                className={`cms-tab ${activeTab === 'portfolio' ? 'active' : ''}`}
+                onClick={() => { setActiveTab('portfolio'); setFeedback({ type: '', text: '' }); }}
+              >
+                <i className="fas fa-briefcase" aria-hidden="true" />
+                <span>Portfolio &amp; Work</span>
+                <span className="cms-tab-badge">{projects.length}</span>
+              </button>
+              <button
+                type="button"
+                className={`cms-tab ${activeTab === 'media' ? 'active' : ''}`}
+                onClick={() => { setActiveTab('media'); setFeedback({ type: '', text: '' }); }}
+              >
+                <i className="fas fa-photo-video" aria-hidden="true" />
+                <span>Media Library</span>
+                <span className="cms-tab-badge">{mediaList.length}</span>
+              </button>
+              <button
+                type="button"
+                className={`cms-tab ${activeTab === 'pages' ? 'active' : ''}`}
+                onClick={() => { setActiveTab('pages'); setFeedback({ type: '', text: '' }); }}
+              >
+                <i className="fas fa-file-alt" aria-hidden="true" />
+                <span>Pages &amp; FAQs</span>
               </button>
               <button
                 type="button"
                 className={`cms-tab ${activeTab === 'testimonials' ? 'active' : ''}`}
                 onClick={() => { setActiveTab('testimonials'); setFeedback({ type: '', text: '' }); }}
               >
-                <i className="fas fa-star" /> Testimonials <span className="cms-tab-badge">{approvedReviewsCount}</span>
+                <i className="fas fa-star" aria-hidden="true" />
+                <span>Client Reviews</span>
+                <span className="cms-tab-badge">{approvedReviewsCount}</span>
               </button>
+            </div>
+
+            <div className="sidebar-group">
+              <span className="sidebar-group-label">SYSTEM</span>
               <button
                 type="button"
                 className={`cms-tab ${activeTab === 'settings' ? 'active' : ''}`}
                 onClick={() => { setActiveTab('settings'); setFeedback({ type: '', text: '' }); }}
               >
-                <i className="fas fa-sliders-h" /> Website Settings
+                <i className="fas fa-sliders-h" aria-hidden="true" />
+                <span>Site &amp; SEO Settings</span>
               </button>
-            </nav>
+            </div>
+
+            <div className="sidebar-footer">
+              <div className={`storage-pill ${persistentStorage ? 'ready' : 'warning'}`}>
+                <span className="status-dot" />
+                <span>{persistentStorage ? 'Redis KV Online' : 'Local Memory Mode'}</span>
+              </div>
+              <button className="sidebar-signout" type="button" onClick={handleSignOut}>
+                <i className="fas fa-sign-out-alt" aria-hidden="true" /> Sign Out
+              </button>
+            </div>
+          </aside>
+
+          {/* Main Workspace Area */}
+          <div className="admin-workspace">
+            <header className="admin-topbar">
+              <div className="topbar-title-group">
+                <span className="topbar-crumb">ED MEDIA PRO / MANAGEMENT CONSOLE</span>
+                <h1 className="topbar-heading">
+                  {activeTab === 'overview' && 'Executive Operations Overview'}
+                  {activeTab === 'inquiries' && 'Client Quote Inquiries & Leads'}
+                  {activeTab === 'services' && 'Service Catalog & Pricing Matrix'}
+                  {activeTab === 'portfolio' && 'Portfolio & Project Registry'}
+                  {activeTab === 'media' && 'Digital Media & Asset Repository'}
+                  {activeTab === 'pages' && 'Public Pages, Banners & FAQs'}
+                  {activeTab === 'testimonials' && 'Client Testimonials & Social Proof'}
+                  {activeTab === 'settings' && 'System Configuration & Per-Page SEO'}
+                </h1>
+              </div>
+
+              <div className="topbar-actions">
+                <a className="site-link" href="/" target="_blank" rel="noopener noreferrer">
+                  <i className="fas fa-external-link-alt" aria-hidden="true" /> Live Site
+                </a>
+                <a className="site-link" href="/services" target="_blank" rel="noopener noreferrer">Services</a>
+                <a className="site-link" href="/work" target="_blank" rel="noopener noreferrer">Work</a>
+                <button className="button button-quiet mobile-signout" type="button" onClick={handleSignOut}>
+                  Sign out
+                </button>
+              </div>
+            </header>
+
+            <main className="admin-main">
 
             {feedback.text && (
               <p className={`global-feedback ${feedback.type} u-mb-md`} role="status">
@@ -810,22 +856,22 @@ export default function Admin() {
               <>
                 <div className="kpi-grid">
                   <div className="kpi-card">
-                    <span className="kpi-label">Active Services</span>
+                    <div className="kpi-header"><span className="kpi-label">Active Services</span><span className="kpi-icon"><i className="fas fa-concierge-bell" /></span></div>
                     <div className="kpi-value">{activeServicesCount}</div>
                     <p className="kpi-sub">Published service pillars &amp; pricing</p>
                   </div>
                   <div className="kpi-card">
-                    <span className="kpi-label">Quote Requests</span>
+                    <div className="kpi-header"><span className="kpi-label">Quote Requests</span><span className="kpi-icon"><i className="fas fa-file-invoice-dollar" /></span></div>
                     <div className="kpi-value">{newInquiriesCount}</div>
                     <p className="kpi-sub">{inquiries.length} total client inquiries</p>
                   </div>
                   <div className="kpi-card">
-                    <span className="kpi-label">Media Assets</span>
+                    <div className="kpi-header"><span className="kpi-label">Media Assets</span><span className="kpi-icon"><i className="fas fa-images" /></span></div>
                     <div className="kpi-value">{mediaList.length}</div>
                     <p className="kpi-sub">Images &amp; documents in library</p>
                   </div>
                   <div className="kpi-card">
-                    <span className="kpi-label">Published Work</span>
+                    <div className="kpi-header"><span className="kpi-label">Published Work</span><span className="kpi-icon"><i className="fas fa-briefcase" /></span></div>
                     <div className="kpi-value">{publishedCount}</div>
                     <p className="kpi-sub">{draftCount} draft(s)  —  {approvedReviewsCount} review(s)</p>
                   </div>
