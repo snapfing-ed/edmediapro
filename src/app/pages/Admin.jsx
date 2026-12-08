@@ -80,6 +80,10 @@ export default function Admin() {
   const [inquiries, setInquiries] = useState([]);
   const [inquiryFilter, setInquiryFilter] = useState('all');
   const [inquirySearch, setInquirySearch] = useState('');
+  const [replyingId, setReplyingId] = useState('');
+  const [replySubject, setReplySubject] = useState('');
+  const [replyBody, setReplyBody] = useState('');
+  const [sendingReply, setSendingReply] = useState(false);
   const [portfolioSearch, setPortfolioSearch] = useState('');
   const [testimonials, setTestimonials] = useState([]);
   const [testimonialForm, setTestimonialForm] = useState(EMPTY_TESTIMONIAL_FORM);
@@ -545,6 +549,38 @@ export default function Admin() {
   // ============================================================================
   // 5. Inquiries & Testimonials Handlers
   // ============================================================================
+    const openInAppReply = (inq) => {
+    setReplyingId(inq.id);
+    setReplySubject(`Re: ${inq.service} — ED MEDIA PRO Quote`);
+    setReplyBody(`Thank you for reaching out to ED MEDIA PRO regarding ${inq.service}.\n\nHere are the details and quotation for your request:\n- Deliverable: \n- Turnaround Time: \n- Total Quote (ZMW): \n\nLet us know once you are ready to proceed!`);
+  };
+
+  const handleSendInAppReply = async (event, inq) => {
+    event.preventDefault();
+    if (!replyBody.trim()) return;
+    setSendingReply(true);
+    setFeedback({ type: '', text: '' });
+    try {
+      const data = await apiRequest('/api/contact', {
+        method: 'PUT',
+        body: JSON.stringify({
+          id: inq.id,
+          replySubject,
+          replyMessage: replyBody
+        })
+      });
+      if (Array.isArray(data.inquiries)) setInquiries(data.inquiries);
+      setReplyingId('');
+      setReplyBody('');
+      setFeedback({ type: 'success', text: `Quote reply sent directly to ${inq.name} (${inq.contact}) and marked as QUOTED.` });
+      loadAllData().catch(() => {});
+    } catch (error) {
+      setFeedback({ type: 'error', text: error.message });
+    } finally {
+      setSendingReply(false);
+    }
+  };
+
   const handleInquiryStatus = async (id, status) => {
     try {
       const data = await apiRequest('/api/contact', {
@@ -785,6 +821,16 @@ export default function Admin() {
                 <span className="tab-label-wrap"><i className="fas fa-concierge-bell" /> Services &amp; Pricing</span>
                 <span className="cms-tab-badge">{activeServicesCount}</span>
               </button>
+                            <button
+                type="button"
+                className={`cms-tab ${activeTab === 'ads' ? 'active' : ''}`}
+                onClick={() => { setActiveTab('ads'); setFeedback({ type: '', text: '' }); setMobileNavOpen(false); }}
+              >
+                <span className="tab-label-wrap"><i className="fas fa-bullhorn" /> Top Bar Ads &amp; Promos</span>
+                <span className={`cms-tab-badge ${pages.announcementEnabled ? 'alert' : ''}`}>
+                  {pages.announcementEnabled ? 'ON' : 'OFF'}
+                </span>
+              </button>
               <button
                 type="button"
                 className={`cms-tab ${activeTab === 'pages' ? 'active' : ''}`}
@@ -861,7 +907,8 @@ export default function Admin() {
                 <h1>
                   {activeTab === 'overview' && 'Operations Command Center'}
                   {activeTab === 'services' && 'Services & Pricing Catalog'}
-                  {activeTab === 'pages' && 'Pages, Announcements & FAQs'}
+                  {activeTab === 'ads' && 'Top Bar Ads, Festive Banners & Video Promos'}
+                  {activeTab === 'pages' && 'Pages & FAQs'}
                   {activeTab === 'media' && 'Digital Media & Asset Library'}
                   {activeTab === 'portfolio' && 'Portfolio & Project Showcases'}
                   {activeTab === 'inquiries' && 'Client Quote & Service Desk'}
@@ -1818,21 +1865,28 @@ export default function Admin() {
             )}
 
             {/* ==============================================================
-                TAB 6: INQUIRIES
+                TAB 6: INQUIRIES (With Direct In-App Quote Reply)
                ============================================================== */}
             {activeTab === 'inquiries' && (
               <section className="panel">
                 <div className="panel-heading u-wrap">
                   <div>
                     <p className="eyebrow">CLIENT LEAD DESK</p>
-                    <h2>Quote Requests &amp; Contact Submissions ({visibleInquiries.length})</h2>
+                    <h2>Quote Requests &amp; Direct Replies ({visibleInquiries.length})</h2>
                   </div>
                   <div className="u-cluster-sm">
+                    <input
+                      type="text"
+                      className="admin-search-input"
+                      placeholder="Search client or service..."
+                      value={inquirySearch}
+                      onChange={(e) => setInquirySearch(e.target.value)}
+                    />
                     {['all', 'new', 'quoted', 'completed', 'archived'].map((st) => (
                       <button
                         key={st}
                         type="button"
-                        className={`button ${inquiryFilter === st ? 'button-primary' : 'button-quiet'}`}
+                        className={`button button-sm ${inquiryFilter === st ? 'button-primary' : 'button-quiet'}`}
                         onClick={() => setInquiryFilter(st)}
                       >
                         {st}
@@ -1847,11 +1901,11 @@ export default function Admin() {
                   <div className="project-list">
                     {visibleInquiries.map((inq) => {
                       const reply = getReplyHref(inq);
+                      const isEmailContact = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(inq.contact || '').trim());
+                      const isComposing = replyingId === inq.id;
+
                       return (
-                        <article
-                          className={`project-item ${inq.status === 'new' ? 'is-draft' : ''}`}
-                          key={inq.id}
-                        >
+                        <article className="project-item" key={inq.id}>
                           <div className="project-item-head">
                             <div>
                               <h3>{inq.name}</h3>
@@ -1869,12 +1923,25 @@ export default function Admin() {
                                 </span>
                                 <span className="pill">{inq.service}</span>
                                 <span className="pill">{inq.contact}</span>
+                                {inq.createdAt && (
+                                  <span className="pill">{new Date(inq.createdAt).toLocaleDateString()}</span>
+                                )}
                               </div>
                             </div>
                             <div className="project-actions u-wrap">
-                              <a href={reply.href} target="_blank" rel="noopener noreferrer" className="button button-primary">
-                                <i className={reply.icon} /> {reply.label}
-                              </a>
+                              {isEmailContact ? (
+                                <button
+                                  type="button"
+                                  className="button button-primary button-sm"
+                                  onClick={() => (isComposing ? setReplyingId('') : openInAppReply(inq))}
+                                >
+                                  <i className="fas fa-paper-plane" /> {isComposing ? 'Close Reply' : 'Reply Here'}
+                                </button>
+                              ) : (
+                                <a href={reply.href} target="_blank" rel="noopener noreferrer" className="button button-primary button-sm">
+                                  <i className={reply.icon} /> {reply.label}
+                                </a>
+                              )}
                               <select
                                 aria-label="Update inquiry status"
                                 value={inq.status}
@@ -1885,12 +1952,58 @@ export default function Admin() {
                                 <option value="completed">Completed</option>
                                 <option value="archived">Archived</option>
                               </select>
-                              <button type="button" className="button button-danger" onClick={() => handleDeleteInquiry(inq)}>
+                              <button type="button" className="button button-danger button-sm" onClick={() => handleDeleteInquiry(inq)}>
                                 Delete
                               </button>
                             </div>
                           </div>
+
                           <p className="admin-inquiry-body">{inq.message}</p>
+
+                          {Array.isArray(inq.replies) && inq.replies.length > 0 && (
+                            <div className="inquiry-thread">
+                              {inq.replies.map((rep) => (
+                                <div className="inquiry-reply-bubble" key={rep.id}>
+                                  <div className="inquiry-reply-meta">
+                                    <span>Sent Reply: {rep.subject}</span>
+                                    <span>{new Date(rep.sentAt).toLocaleString()}</span>
+                                  </div>
+                                  <div style={{ whiteSpace: 'pre-wrap' }}>{rep.message}</div>
+                                </div>
+                              ))}
+                            </div>
+                          )}
+
+                          {isComposing && (
+                            <form className="inquiry-reply-box" onSubmit={(e) => handleSendInAppReply(e, inq)}>
+                              <div className="field">
+                                <label>Subject</label>
+                                <input
+                                  type="text"
+                                  value={replySubject}
+                                  onChange={(e) => setReplySubject(e.target.value)}
+                                  required
+                                />
+                              </div>
+                              <div className="field">
+                                <label>Direct Quote Message to {inq.name} ({inq.contact})</label>
+                                <textarea
+                                  rows="5"
+                                  value={replyBody}
+                                  onChange={(e) => setReplyBody(e.target.value)}
+                                  required
+                                />
+                              </div>
+                              <div className="form-actions">
+                                <button type="submit" className="button button-primary button-sm" disabled={sendingReply}>
+                                  <i className="fas fa-paper-plane" /> {sendingReply ? 'Sending Email...' : 'Send Quote Reply Now'}
+                                </button>
+                                <button type="button" className="button button-quiet button-sm" onClick={() => setReplyingId('')}>
+                                  Cancel
+                                </button>
+                              </div>
+                            </form>
+                          )}
                         </article>
                       );
                     })}

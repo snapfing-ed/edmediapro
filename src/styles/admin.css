@@ -145,7 +145,7 @@
   width: 100%;
   max-width: 460px;
   padding: 2rem;
-  border-top: 4px solid #0f2544;
+  border: 1px solid #e2e8f0;
 }
 
 .admin-shell .login-badge {
@@ -386,8 +386,7 @@
 
 .admin-shell .kpi-card {
   background: #ffffff;
-  border: 1px solid #cbd5e1;
-  border-top: 3px solid #0f2544;
+  border: 1px solid #e2e8f0;
   border-radius: 12px;
   padding: 1.15rem 1.2rem;
   text-align: left;
@@ -1036,4 +1035,81 @@
   .admin-shell .kpi-grid {
     grid-template-columns: 1fr;
   }
+}
+
+/* ==========================================================================
+   TOP BAR ADS & IN-APP QUOTE REPLY THREADS
+   ========================================================================== */
+@keyframes edFestiveShimmer {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.ad-preview-bar {
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid #cbd5e1;
+  background: #0b1c36;
+  color: #ffffff;
+  margin-bottom: 1rem;
+}
+
+.ad-preview-bar.festive {
+  background: linear-gradient(90deg, #0b1c36, #163b70, #7f1d1d, #0f2544);
+  background-size: 240% 240%;
+  animation: edFestiveShimmer 8s ease infinite;
+}
+
+.ad-preview-inner {
+  padding: 0.65rem 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  text-align: center;
+  font-size: 0.86rem;
+  font-weight: 600;
+}
+
+.ad-preview-media {
+  max-height: 44px;
+  max-width: 220px;
+  border-radius: 6px;
+  object-fit: cover;
+}
+
+.inquiry-reply-box {
+  margin-top: 0.95rem;
+  padding: 0.95rem;
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+}
+
+.inquiry-thread {
+  margin-top: 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.inquiry-reply-bubble {
+  background: #eef3f9;
+  border: 1px solid #d5e0ee;
+  border-radius: 8px;
+  padding: 0.65rem 0.85rem;
+  font-size: 0.84rem;
+  color: #1e242b;
+}
+
+.inquiry-reply-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-family: var(--font-mono, monospace);
+  font-size: 0.72rem;
+  color: #475569;
+  margin-bottom: 0.3rem;
 }
