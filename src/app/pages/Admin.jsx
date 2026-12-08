@@ -29,6 +29,17 @@ const EMPTY_WORK_FORM = {
   status: 'published'
 };
 
+const EMPTY_TESTIMONIAL_FORM = {
+  id: '',
+  clientName: '',
+  organization: '',
+  serviceCategory: 'Printing & Document Services',
+  quote: '',
+  rating: 5,
+  approved: true,
+  featured: false
+};
+
 export default function Admin() {
   const [token, setToken] = useState('');
   const [activeToken, setActiveToken] = useState('');
@@ -36,6 +47,11 @@ export default function Admin() {
 
   const [projects, setProjects] = useState([]);
   const [services, setServices] = useState(defaultPillars);
+  const [inquiries, setInquiries] = useState([]);
+  const [inquiryFilter, setInquiryFilter] = useState('all');
+  const [testimonials, setTestimonials] = useState([]);
+  const [testimonialForm, setTestimonialForm] = useState(EMPTY_TESTIMONIAL_FORM);
+
   const [settings, setSettings] = useState({
     businessName: 'ED MEDIA PRO',
     tagline: 'Quality Our Priority',
@@ -74,14 +90,17 @@ export default function Admin() {
   const loadAllData = async (overrideToken = activeToken) => {
     setLoading(true);
     try {
-      const [projData, siteData] = await Promise.all([
+      const [projData, siteData, inqData] = await Promise.all([
         apiRequest('/api/projects', {}, overrideToken),
-        apiRequest('/api/site', {}, overrideToken)
+        apiRequest('/api/site', {}, overrideToken),
+        apiRequest('/api/contact', {}, overrideToken).catch(() => ({ inquiries: [] }))
       ]);
       if (!projData.authenticated) throw new Error('Invalid admin token.');
       setProjects(Array.isArray(projData.projects) ? projData.projects : []);
       setPersistentStorage(Boolean(projData.persistentStorage));
       if (Array.isArray(siteData.services)) setServices(siteData.services);
+      if (Array.isArray(siteData.testimonials)) setTestimonials(siteData.testimonials);
+      if (Array.isArray(inqData.inquiries)) setInquiries(inqData.inquiries);
       if (siteData.settings) setSettings((prev) => ({ ...prev, ...siteData.settings }));
       if (Array.isArray(siteData.auditLogs)) setAuditLogs(siteData.auditLogs);
       return true;
@@ -118,10 +137,13 @@ export default function Admin() {
     sessionStorage.removeItem('edmedia_admin_token');
     setActiveToken('');
     setWorkForm(EMPTY_WORK_FORM);
+    setTestimonialForm(EMPTY_TESTIMONIAL_FORM);
     setFeedback({ type: '', text: '' });
   };
 
+  // ============================================================================
   // Portfolio / Work Handlers
+  // ============================================================================
   const handleCategoryChange = (category) => {
     const found = BUSINESS_CATEGORIES.find((c) => c.value === category);
     const defaultTags = BUSINESS_CATEGORIES.map((c) => c.defaultTag);
@@ -167,10 +189,7 @@ export default function Admin() {
     setSaving(true);
     setFeedback({ type: '', text: '' });
 
-    const payload = {
-      ...workForm,
-      status: overrideStatus || workForm.status
-    };
+    const payload = { ...workForm, status: overrideStatus || workForm.status };
     const isUpdate = Boolean(payload.id);
 
     try {
@@ -202,9 +221,7 @@ export default function Admin() {
     if (!window.confirm(`Remove "${item.title}" from the portfolio?`)) return;
     setFeedback({ type: '', text: '' });
     try {
-      const data = await apiRequest(`/api/projects?id=${encodeURIComponent(item.id)}`, {
-        method: 'DELETE'
-      });
+      const data = await apiRequest(`/api/projects?id=${encodeURIComponent(item.id)}`, { method: 'DELETE' });
       if (Array.isArray(data.projects)) setProjects(data.projects);
       if (workForm.id === item.id) setWorkForm(EMPTY_WORK_FORM);
       setFeedback({ type: 'success', text: `"${item.title}" removed.` });
@@ -214,7 +231,121 @@ export default function Admin() {
     }
   };
 
+  // ============================================================================
+  // Customer Inquiries Handlers
+  // ============================================================================
+  const handleInquiryStatus = async (id, status) => {
+    setFeedback({ type: '', text: '' });
+    try {
+      const data = await apiRequest('/api/contact', {
+        method: 'PUT',
+        body: JSON.stringify({ id, status })
+      });
+      if (Array.isArray(data.inquiries)) setInquiries(data.inquiries);
+      setFeedback({ type: 'success', text: `Inquiry marked as ${status.toUpperCase()}.` });
+      loadAllData().catch(() => {});
+    } catch (error) {
+      setFeedback({ type: 'error', text: error.message });
+    }
+  };
+
+  const handleDeleteInquiry = async (inq) => {
+    if (!window.confirm(`Delete quote request from "${inq.name}"?`)) return;
+    try {
+      const data = await apiRequest(`/api/contact?id=${encodeURIComponent(inq.id)}`, { method: 'DELETE' });
+      if (Array.isArray(data.inquiries)) setInquiries(data.inquiries);
+      setFeedback({ type: 'success', text: 'Inquiry deleted.' });
+    } catch (error) {
+      setFeedback({ type: 'error', text: error.message });
+    }
+  };
+
+  const getReplyHref = (inq) => {
+    const contact = String(inq.contact || '').trim();
+    if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact)) {
+      const sub = encodeURIComponent(`Re: ${inq.service} — ED MEDIA PRO Quote`);
+      const body = encodeURIComponent(`Hello ${inq.name},\n\nThank you for reaching out to ED MEDIA PRO regarding ${inq.service}.\n\n`);
+      return { href: `mailto:${contact}?subject=${sub}&body=${body}`, label: 'Reply via Email', icon: 'fas fa-envelope' };
+    }
+    const digits = contact.replace(/[^\d]/g, '');
+    const waDigits = digits.startsWith('0') ? `260${digits.slice(1)}` : digits || settings.whatsappNumber;
+    const text = encodeURIComponent(`Hello ${inq.name}, thank you for requesting a quote from ED MEDIA PRO regarding ${inq.service}.`);
+    return { href: `https://wa.me/${waDigits}?text=${text}`, label: 'Reply on WhatsApp', icon: 'fab fa-whatsapp' };
+  };
+
+  // ============================================================================
+  // Testimonials Handlers
+  // ============================================================================
+  const handleSaveTestimonial = async (event) => {
+    event.preventDefault();
+    setSaving(true);
+    setFeedback({ type: '', text: '' });
+
+    const isUpdate = Boolean(testimonialForm.id);
+    const entry = {
+      ...testimonialForm,
+      id: testimonialForm.id || `test-${Date.now()}`,
+      createdAt: new Date().toISOString()
+    };
+
+    const nextList = isUpdate
+      ? testimonials.map((t) => (t.id === entry.id ? entry : t))
+      : [entry, ...testimonials];
+
+    try {
+      const data = await apiRequest('/api/site', {
+        method: 'PUT',
+        body: JSON.stringify({ testimonials: nextList })
+      });
+      if (Array.isArray(data.testimonials)) setTestimonials(data.testimonials);
+      if (Array.isArray(data.auditLogs)) setAuditLogs(data.auditLogs);
+      setTestimonialForm(EMPTY_TESTIMONIAL_FORM);
+      setFeedback({
+        type: 'success',
+        text: isUpdate ? 'Client review updated.' : 'Client review saved.'
+      });
+    } catch (error) {
+      setFeedback({ type: 'error', text: error.message });
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  const toggleTestimonialApproved = async (target) => {
+    const nextList = testimonials.map((t) =>
+      t.id === target.id ? { ...t, approved: t.approved === false } : t
+    );
+    try {
+      const data = await apiRequest('/api/site', {
+        method: 'PUT',
+        body: JSON.stringify({ testimonials: nextList })
+      });
+      if (Array.isArray(data.testimonials)) setTestimonials(data.testimonials);
+      setFeedback({ type: 'success', text: 'Review visibility updated.' });
+    } catch (error) {
+      setFeedback({ type: 'error', text: error.message });
+    }
+  };
+
+  const handleDeleteTestimonial = async (target) => {
+    if (!window.confirm(`Delete review from "${target.clientName}"?`)) return;
+    const nextList = testimonials.filter((t) => t.id !== target.id);
+    try {
+      const data = await apiRequest('/api/site', {
+        method: 'PUT',
+        body: JSON.stringify({ testimonials: nextList })
+      });
+      if (Array.isArray(data.testimonials)) setTestimonials(data.testimonials);
+      if (testimonialForm.id === target.id) setTestimonialForm(EMPTY_TESTIMONIAL_FORM);
+      setFeedback({ type: 'success', text: 'Testimonial removed.' });
+    } catch (error) {
+      setFeedback({ type: 'error', text: error.message });
+    }
+  };
+
+  // ============================================================================
   // Services Handlers
+  // ============================================================================
   const updateServiceField = (idx, field, value) => {
     setServices((prev) => prev.map((srv, i) => (i === idx ? { ...srv, [field]: value } : srv)));
   };
@@ -257,7 +388,6 @@ export default function Admin() {
         icon: 'fas fa-briefcase',
         summary: 'Describe what ED MEDIA PRO delivers under this service pillar.',
         turnaround: '24 – 48 Hours',
-        pricingNote: '',
         ctaText: 'Request a Quote',
         quoteCategory: 'General / Combined Package',
         active: true,
@@ -284,7 +414,9 @@ export default function Admin() {
     }
   };
 
+  // ============================================================================
   // Settings Handler
+  // ============================================================================
   const handleSaveSettings = async (event) => {
     event.preventDefault();
     setSaving(true);
@@ -307,6 +439,11 @@ export default function Admin() {
   const publishedCount = projects.filter((p) => p.status !== 'draft').length;
   const draftCount = projects.filter((p) => p.status === 'draft').length;
   const activeServicesCount = services.filter((s) => s.active !== false).length;
+  const newInquiriesCount = inquiries.filter((i) => i.status === 'new').length;
+  const approvedReviewsCount = testimonials.filter((t) => t.approved !== false).length;
+
+  const visibleInquiries =
+    inquiryFilter === 'all' ? inquiries : inquiries.filter((i) => i.status === inquiryFilter);
 
   return (
     <>
@@ -318,16 +455,16 @@ export default function Admin() {
         <div className="topbar-actions">
           <a className="site-link" href="/services">Services &rarr;</a>
           <a className="site-link" href="/work">Work &rarr;</a>
-          <a className="site-link" href="/">Home &rarr;</a>
+          <a className="site-link" href="/about">About &rarr;</a>
         </div>
       </header>
 
       <main className="admin-main">
         <section className="intro">
-          <p className="eyebrow">ED MEDIA PRO · CONTENT MANAGEMENT SYSTEM</p>
-          <h1>Website &amp; Service Operations</h1>
+          <p className="eyebrow">ED MEDIA PRO · CONTENT &amp; OPERATIONS SYSTEM</p>
+          <h1>Website &amp; Business Operations</h1>
           <p className="intro-copy">
-            Manage business service offerings, publish client deliverables, preview drafts, and update company contact settings.
+            Manage quote inquiries, service offerings, portfolio deliverables, client reviews, and business settings.
           </p>
         </section>
 
@@ -381,6 +518,16 @@ export default function Admin() {
               </button>
               <button
                 type="button"
+                className={`cms-tab ${activeTab === 'inquiries' ? 'active' : ''}`}
+                onClick={() => { setActiveTab('inquiries'); setFeedback({ type: '', text: '' }); }}
+              >
+                <i className="fas fa-inbox" /> Inquiries{' '}
+                <span className="cms-tab-badge">
+                  {newInquiriesCount > 0 ? `${newInquiriesCount} New` : inquiries.length}
+                </span>
+              </button>
+              <button
+                type="button"
                 className={`cms-tab ${activeTab === 'services' ? 'active' : ''}`}
                 onClick={() => { setActiveTab('services'); setFeedback({ type: '', text: '' }); }}
               >
@@ -395,10 +542,17 @@ export default function Admin() {
               </button>
               <button
                 type="button"
+                className={`cms-tab ${activeTab === 'testimonials' ? 'active' : ''}`}
+                onClick={() => { setActiveTab('testimonials'); setFeedback({ type: '', text: '' }); }}
+              >
+                <i className="fas fa-star" /> Testimonials <span className="cms-tab-badge">{approvedReviewsCount}</span>
+              </button>
+              <button
+                type="button"
                 className={`cms-tab ${activeTab === 'settings' ? 'active' : ''}`}
                 onClick={() => { setActiveTab('settings'); setFeedback({ type: '', text: '' }); }}
               >
-                <i className="fas fa-sliders-h" /> Website Settings
+                <i className="fas fa-sliders-h" /> Settings
               </button>
             </nav>
 
@@ -415,6 +569,11 @@ export default function Admin() {
               <>
                 <div className="kpi-grid">
                   <div className="kpi-card">
+                    <span className="kpi-label">New Quote Requests</span>
+                    <div className="kpi-value">{newInquiriesCount}</div>
+                    <p className="kpi-sub">{inquiries.length} total inquiries received</p>
+                  </div>
+                  <div className="kpi-card">
                     <span className="kpi-label">Active Services</span>
                     <div className="kpi-value">{activeServicesCount}</div>
                     <p className="kpi-sub">Published service pillars on /services</p>
@@ -422,19 +581,12 @@ export default function Admin() {
                   <div className="kpi-card">
                     <span className="kpi-label">Published Work</span>
                     <div className="kpi-value">{publishedCount}</div>
-                    <p className="kpi-sub">Live case studies &amp; campaigns on /work</p>
+                    <p className="kpi-sub">{draftCount} draft(s) pending review</p>
                   </div>
                   <div className="kpi-card">
-                    <span className="kpi-label">Saved Drafts</span>
-                    <div className="kpi-value">{draftCount}</div>
-                    <p className="kpi-sub">Entries queued for review before publishing</p>
-                  </div>
-                  <div className="kpi-card">
-                    <span className="kpi-label">Service Locations</span>
-                    <div className="kpi-value" style={{ fontSize: '1.2rem', paddingTop: '0.45rem' }}>
-                      {settings.locations}
-                    </div>
-                    <p className="kpi-sub">{settings.hours}</p>
+                    <span className="kpi-label">Client Reviews</span>
+                    <div className="kpi-value">{approvedReviewsCount}</div>
+                    <p className="kpi-sub">Approved testimonials live on /about</p>
                   </div>
                 </div>
 
@@ -442,20 +594,20 @@ export default function Admin() {
                   <div className="panel-heading">
                     <div>
                       <p className="eyebrow">AUDIT TRAIL</p>
-                      <h2>Recent CMS Activity</h2>
+                      <h2>Recent CMS &amp; Operations Activity</h2>
                     </div>
-                    <div style={{ display: 'flex', gap: '0.5rem' }}>
-                      <button type="button" className="button button-primary" onClick={() => setActiveTab('portfolio')}>
-                        + Add Work Entry
+                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem' }}>
+                      <button type="button" className="button button-primary" onClick={() => setActiveTab('inquiries')}>
+                        View Quote Inbox ({newInquiriesCount})
                       </button>
-                      <button type="button" className="button button-quiet" onClick={() => setActiveTab('services')}>
-                        Edit Services
+                      <button type="button" className="button button-quiet" onClick={() => setActiveTab('portfolio')}>
+                        + Add Work Entry
                       </button>
                     </div>
                   </div>
 
                   {auditLogs.length === 0 ? (
-                    <div className="empty-state">No recent CMS edits recorded yet. Updates to Services, Work, or Settings will appear here.</div>
+                    <div className="empty-state">No recent CMS edits recorded yet.</div>
                   ) : (
                     <div className="audit-list">
                       {auditLogs.map((log) => (
@@ -463,9 +615,7 @@ export default function Admin() {
                           <div>
                             <strong>{log.action}:</strong> {log.detail}
                           </div>
-                          <span className="audit-time">
-                            {new Date(log.timestamp).toLocaleString()}
-                          </span>
+                          <span className="audit-time">{new Date(log.timestamp).toLocaleString()}</span>
                         </div>
                       ))}
                     </div>
@@ -475,7 +625,115 @@ export default function Admin() {
             )}
 
             {/* ==============================================================
-                TAB 2: SERVICES MANAGEMENT
+                TAB 2: CUSTOMER INQUIRIES & QUOTE REQUESTS
+               ============================================================== */}
+            {activeTab === 'inquiries' && (
+              <section className="panel">
+                <div className="panel-heading" style={{ flexWrap: 'wrap' }}>
+                  <div>
+                    <p className="eyebrow">CLIENT LEAD DESK</p>
+                    <h2>Quote Requests &amp; Contact Submissions ({visibleInquiries.length})</h2>
+                  </div>
+                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.45rem' }}>
+                    {['all', 'new', 'quoted', 'completed', 'archived'].map((st) => (
+                      <button
+                        key={st}
+                        type="button"
+                        className={`button ${inquiryFilter === st ? 'button-primary' : 'button-quiet'}`}
+                        style={{ minHeight: '34px', padding: '0.35rem 0.7rem', fontSize: '0.78rem', textTransform: 'capitalize' }}
+                        onClick={() => setInquiryFilter(st)}
+                      >
+                        {st}
+                      </button>
+                    ))}
+                    <button
+                      type="button"
+                      className="button button-quiet"
+                      style={{ minHeight: '34px', padding: '0.35rem 0.7rem' }}
+                      onClick={() => loadAllData()}
+                      title="Refresh inbox"
+                    >
+                      <i className={`fas fa-sync-alt ${loading ? 'fa-spin' : ''}`} />
+                    </button>
+                  </div>
+                </div>
+
+                {visibleInquiries.length === 0 ? (
+                  <div className="empty-state">
+                    No customer inquiries in this view yet. Submissions from <code>/contact</code> automatically appear here.
+                  </div>
+                ) : (
+                  <div className="project-list">
+                    {visibleInquiries.map((inq) => {
+                      const reply = getReplyHref(inq);
+                      return (
+                        <article
+                          className={`project-item ${inq.status === 'new' ? 'is-draft' : ''}`}
+                          key={inq.id}
+                        >
+                          <div className="project-item-head">
+                            <div>
+                              <h3>{inq.name}</h3>
+                              <div className="badge-row">
+                                <span
+                                  className={`pill ${
+                                    inq.status === 'new'
+                                      ? 'draft'
+                                      : inq.status === 'completed'
+                                      ? 'published'
+                                      : 'featured'
+                                  }`}
+                                >
+                                  {inq.status}
+                                </span>
+                                <span className="pill">{inq.service}</span>
+                                <span className="pill">{inq.contact}</span>
+                                <span className="pill">
+                                  {new Date(inq.createdAt).toLocaleString()}
+                                </span>
+                              </div>
+                            </div>
+
+                            <div className="project-actions" style={{ flexWrap: 'wrap' }}>
+                              <a
+                                href={reply.href}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="button button-primary"
+                              >
+                                <i className={reply.icon} /> {reply.label}
+                              </a>
+                              <select
+                                aria-label="Update inquiry status"
+                                value={inq.status}
+                                onChange={(e) => handleInquiryStatus(inq.id, e.target.value)}
+                                style={{ width: 'auto', minHeight: '32px', padding: '0.25rem 0.55rem', fontSize: '0.78rem' }}
+                              >
+                                <option value="new">New</option>
+                                <option value="quoted">Quoted</option>
+                                <option value="completed">Completed</option>
+                                <option value="archived">Archived</option>
+                              </select>
+                              <button
+                                type="button"
+                                className="button button-danger"
+                                onClick={() => handleDeleteInquiry(inq)}
+                              >
+                                Delete
+                              </button>
+                            </div>
+                          </div>
+                          <p style={{ marginTop: '0.75rem', whiteSpace: 'pre-wrap' }}>{inq.message}</p>
+                        </article>
+                      );
+                    })}
+                  </div>
+                )}
+              </section>
+            )}
+
+            {/* ==============================================================
+                TAB 3: SERVICES MANAGEMENT
                ============================================================== */}
             {activeTab === 'services' && (
               <section className="panel">
@@ -583,7 +841,7 @@ export default function Admin() {
             )}
 
             {/* ==============================================================
-                TAB 3: PORTFOLIO & WORK (WITH DRAFT/PUBLISH & PREVIEW)
+                TAB 4: PORTFOLIO & WORK
                ============================================================== */}
             {activeTab === 'portfolio' && (
               <div className="workspace-grid">
@@ -866,7 +1124,175 @@ export default function Admin() {
             )}
 
             {/* ==============================================================
-                TAB 4: WEBSITE SETTINGS
+                TAB 5: TESTIMONIALS & CLIENT REVIEWS
+               ============================================================== */}
+            {activeTab === 'testimonials' && (
+              <div className="workspace-grid">
+                <section className="panel editor-panel">
+                  <div className="panel-heading">
+                    <div>
+                      <p className="eyebrow">SOCIAL PROOF</p>
+                      <h2>{testimonialForm.id ? 'Edit Client Review' : 'Add Client Testimonial'}</h2>
+                    </div>
+                  </div>
+
+                  <form onSubmit={handleSaveTestimonial}>
+                    <div className="field">
+                      <label htmlFor="tName">
+                        Client Name <span>*</span>
+                      </label>
+                      <input
+                        id="tName"
+                        type="text"
+                        placeholder="e.g. Pastor M. Mwansa"
+                        value={testimonialForm.clientName}
+                        onChange={(e) => setTestimonialForm({ ...testimonialForm, clientName: e.target.value })}
+                        required
+                      />
+                    </div>
+
+                    <div className="field-row">
+                      <div className="field">
+                        <label htmlFor="tOrg">Organization / Role</label>
+                        <input
+                          id="tOrg"
+                          type="text"
+                          placeholder="e.g. Grace Assembly Kabwe"
+                          value={testimonialForm.organization}
+                          onChange={(e) => setTestimonialForm({ ...testimonialForm, organization: e.target.value })}
+                        />
+                      </div>
+
+                      <div className="field">
+                        <label htmlFor="tService">Service Delivered</label>
+                        <select
+                          id="tService"
+                          value={testimonialForm.serviceCategory}
+                          onChange={(e) => setTestimonialForm({ ...testimonialForm, serviceCategory: e.target.value })}
+                        >
+                          <option>Printing &amp; Document Services</option>
+                          <option>Graphic Design &amp; Branding</option>
+                          <option>Web &amp; Software Solutions</option>
+                          <option>Business &amp; Admin Services</option>
+                        </select>
+                      </div>
+                    </div>
+
+                    <div className="field">
+                      <label htmlFor="tQuote">
+                        Client Review / Quote <span>*</span>
+                      </label>
+                      <textarea
+                        id="tQuote"
+                        rows="4"
+                        placeholder="Write the client's feedback on turnaround, print quality, or software delivery..."
+                        value={testimonialForm.quote}
+                        onChange={(e) => setTestimonialForm({ ...testimonialForm, quote: e.target.value })}
+                        required
+                      />
+                    </div>
+
+                    <div className="checkbox-row">
+                      <label className="checkbox-label">
+                        <input
+                          type="checkbox"
+                          checked={testimonialForm.approved !== false}
+                          onChange={(e) => setTestimonialForm({ ...testimonialForm, approved: e.target.checked })}
+                        />
+                        Approved (Show on /about)
+                      </label>
+                      <label className="checkbox-label">
+                        <input
+                          type="checkbox"
+                          checked={Boolean(testimonialForm.featured)}
+                          onChange={(e) => setTestimonialForm({ ...testimonialForm, featured: e.target.checked })}
+                        />
+                        Featured Review
+                      </label>
+                    </div>
+
+                    <div className="form-actions">
+                      <button type="submit" className="button button-primary" disabled={saving}>
+                        {saving ? 'Saving...' : testimonialForm.id ? 'Update Review' : 'Save Review'}
+                      </button>
+                      {testimonialForm.id && (
+                        <button
+                          type="button"
+                          className="button button-quiet"
+                          onClick={() => setTestimonialForm(EMPTY_TESTIMONIAL_FORM)}
+                        >
+                          Cancel
+                        </button>
+                      )}
+                    </div>
+                  </form>
+                </section>
+
+                <section className="project-list-section">
+                  <div className="list-heading">
+                    <h2>
+                      Client Testimonials <span>({testimonials.length})</span>
+                    </h2>
+                  </div>
+
+                  {testimonials.length === 0 ? (
+                    <div className="empty-state">
+                      No client reviews added yet. Add your first client testimonial using the form.
+                    </div>
+                  ) : (
+                    <div className="project-list">
+                      {testimonials.map((t) => (
+                        <article
+                          className={`project-item ${t.approved === false ? 'is-draft' : ''}`}
+                          key={t.id}
+                        >
+                          <div className="project-item-head">
+                            <div>
+                              <h3>{t.clientName}</h3>
+                              <div className="badge-row">
+                                <span className={`pill ${t.approved === false ? 'draft' : 'published'}`}>
+                                  {t.approved === false ? 'Hidden' : 'Approved'}
+                                </span>
+                                {t.featured && <span className="pill featured">Featured</span>}
+                                {t.organization && <span className="pill">{t.organization}</span>}
+                                <span className="pill">{t.serviceCategory}</span>
+                              </div>
+                            </div>
+                            <div className="project-actions">
+                              <button
+                                type="button"
+                                className="button button-quiet"
+                                onClick={() => toggleTestimonialApproved(t)}
+                              >
+                                {t.approved === false ? 'Approve' : 'Hide'}
+                              </button>
+                              <button
+                                type="button"
+                                className="button button-quiet"
+                                onClick={() => setTestimonialForm(t)}
+                              >
+                                Edit
+                              </button>
+                              <button
+                                type="button"
+                                className="button button-danger"
+                                onClick={() => handleDeleteTestimonial(t)}
+                              >
+                                Delete
+                              </button>
+                            </div>
+                          </div>
+                          <p>&ldquo;{t.quote}&rdquo;</p>
+                        </article>
+                      ))}
+                    </div>
+                  )}
+                </section>
+              </div>
+            )}
+
+            {/* ==============================================================
+                TAB 6: WEBSITE SETTINGS
                ============================================================== */}
             {activeTab === 'settings' && (
               <section className="panel">

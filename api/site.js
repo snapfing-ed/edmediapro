@@ -89,8 +89,11 @@ export default async function handler(req, res) {
       const stored = await readSiteConfig();
       const authed = isAuthorized(req);
       const allServices = mergeServices(stored.services);
+      const allTestimonials = Array.isArray(stored.testimonials) ? stored.testimonials : [];
+
       return res.status(200).json({
         services: authed ? allServices : allServices.filter((s) => s.active !== false),
+        testimonials: authed ? allTestimonials : allTestimonials.filter((t) => t.approved !== false),
         settings: { ...DEFAULT_SETTINGS, ...(stored.settings || {}) },
         auditLogs: authed ? (Array.isArray(stored.auditLogs) ? stored.auditLogs : []) : [],
         persistentStorage: hasPersistentStorage()
@@ -115,6 +118,7 @@ export default async function handler(req, res) {
       const logs = Array.isArray(current.auditLogs) ? current.auditLogs : [];
 
       let nextServices = mergeServices(current.services);
+      let nextTestimonials = Array.isArray(current.testimonials) ? current.testimonials : [];
       let nextSettings = { ...DEFAULT_SETTINGS, ...(current.settings || {}) };
       let logAction = 'Updated Site Config';
       let logDetail = 'Saved configuration';
@@ -145,6 +149,25 @@ export default async function handler(req, res) {
         logDetail = `${nextServices.length} service pillars saved`;
       }
 
+      if (Array.isArray(body.testimonials)) {
+        nextTestimonials = body.testimonials
+          .filter((t) => String(t?.clientName || '').trim() && String(t?.quote || '').trim())
+          .slice(0, 40)
+          .map((t) => ({
+            id: String(t.id || `test-${randomUUID()}`).trim(),
+            clientName: String(t.clientName).trim().slice(0, 100),
+            organization: String(t.organization || '').trim().slice(0, 120),
+            serviceCategory: String(t.serviceCategory || 'ED MEDIA PRO').trim().slice(0, 80),
+            quote: String(t.quote).trim().slice(0, 800),
+            rating: Math.max(1, Math.min(5, Number(t.rating) || 5)),
+            approved: t.approved !== false,
+            featured: Boolean(t.featured),
+            createdAt: t.createdAt || new Date().toISOString()
+          }));
+        logAction = 'Updated Testimonials';
+        logDetail = `${nextTestimonials.length} client reviews saved`;
+      }
+
       if (body.settings && typeof body.settings === 'object') {
         nextSettings = {
           ...nextSettings,
@@ -173,13 +196,16 @@ export default async function handler(req, res) {
       ].slice(0, 30);
 
       await writeSiteConfig({
+        ...current,
         services: nextServices,
+        testimonials: nextTestimonials,
         settings: nextSettings,
         auditLogs: updatedLogs
       });
 
       return res.status(200).json({
         services: nextServices,
+        testimonials: nextTestimonials,
         settings: nextSettings,
         auditLogs: updatedLogs
       });
