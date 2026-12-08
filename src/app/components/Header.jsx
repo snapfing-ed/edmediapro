@@ -3,7 +3,7 @@ import logo from '../../assets/logo.png';
 
 export default function Header() {
   return (
-    <header className="navbar" id="navbar">
+    <header className="navbar" style={{ position: "sticky", top: 0 }} id="navbar">
       <div className="nav-container">
         <Link to="/" className="nav-brand" aria-label="ED MEDIA PRO home">
           <img src={logo} alt="ED MEDIA PRO logo" className="brand-logo-img" width="36" height="36" />
