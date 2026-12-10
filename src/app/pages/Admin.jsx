@@ -1856,6 +1856,17 @@ export default function Admin() {
                       />
                     </div>
 
+                                        <div className="field">
+                      <label htmlFor="wLiveUrl">Live Website / Demo URL (Optional)</label>
+                      <input
+                        id="wLiveUrl"
+                        type="url"
+                        placeholder="https://... (Leave blank if offline or internal system)"
+                        value={workForm.liveUrl}
+                        onChange={(e) => setWorkForm({ ...workForm, liveUrl: e.target.value })}
+                      />
+                    </div>
+
                     <div className="field-row">
                       <div className="field">
                         <label htmlFor="wStatus">Publication Status</label>
