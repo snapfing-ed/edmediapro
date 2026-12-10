@@ -1,8 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
-  <rect width="64" height="64" rx="14" fill="#0F2544"/>
-  <rect x="4" y="4" width="56" height="56" rx="10" stroke="#FFFFFF" stroke-opacity="0.18" stroke-width="1.5"/>
-  <!-- Geometric E -->
-  <path d="M16 20H30V25H21.5V29.5H28.5V34.5H21.5V39H30V44H16V20Z" fill="#FFFFFF"/>
-  <!-- Geometric D -->
-  <path d="M34 20H41.5C47.8 20 52 24.6 52 32C52 39.4 47.8 44 41.5 44H34V20ZM39.5 25V39H41.3C44.7 39 46.5 36.4 46.5 32C46.5 27.6 44.7 25 41.3 25H39.5Z" fill="#FFFFFF"/>
-</svg>

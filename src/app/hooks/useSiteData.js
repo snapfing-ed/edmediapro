@@ -8,7 +8,7 @@ const DEFAULT_STATE = {
     heroEyebrow: 'Print · Design · Software',
     heroHeadline: 'Print, design & software for the businesses Zambia is building.',
     heroSubline:
-      'From a same-day print job to a custom business system, ED MEDIA PRO handles printing, branding and software under one roof — serving organizations in Mansa, Kabwe, Lusaka and clients worldwide.',
+      'From a same-day print job to a custom business system, ED MEDIA PRO handles printing, branding and software under one roof — serving organizations in Mansa and clients worldwide.',
     heroPrimaryCta: 'Explore Services',
     heroSecondaryCta: 'Request a Quote'
   },
@@ -18,11 +18,11 @@ const DEFAULT_STATE = {
     phoneDisplay: '+260 775 948 814',
     whatsappNumber: '260775948814',
     email: 'edmediapro7@gmail.com',
-    locations: 'Mansa, Kabwe & Lusaka, Zambia',
+    locations: 'Mansa, Zambia',
     hours: 'Mon – Sat: 08:00 – 18:00 CAT',
     linkedinUrl: 'https://www.linkedin.com/in/edward-jr-kasongo-b0a852259',
     instagramUrl: 'https://www.instagram.com/edwardjrkasongo',
-    githubUrl: 'https://github.com/AstroTechZM'
+    githubUrl: 'https://github.snapging-ed'
   }
 };
 

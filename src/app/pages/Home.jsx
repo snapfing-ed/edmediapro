@@ -16,15 +16,14 @@ export default function Home() {
       <section className="hero-fullbleed" id="hero">
         <div className="hero-inner">
           <h1 className="hero-headline">Print, design & software for the <span>businesses Zambia is building.</span></h1>
-          <p className="hero-subline">From a same-day print job to a custom business system, ED MEDIA PRO handles printing, branding and software under one roof — serving organizations in Mansa, Kabwe, Lusaka and clients worldwide.</p>
+          <p className="hero-subline">From a same-day print job to a custom business system, ED MEDIA PRO handles printing, branding and software under one roof.</p>
           <div className="hero-cta-row"><Link to="/services" className="hero-btn-primary">{pages.heroPrimaryCta || "Explore Services"}</Link><Link to="/contact" className="hero-btn-outline">{pages.heroSecondaryCta || "Request a Quote"}</Link></div>
         </div>
       </section>
       <section className="stats-band" aria-label="ED MEDIA PRO at a glance">
         <div className="stats-inner">
-          <div className="stat-item"><span className="stat-value">20+</span><span className="stat-label">Businesses, schools & ministries served</span></div>
+          <div className="stat-item"><span className="stat-value">20+</span><span className="stat-label">Businesses, Schools & Ministries served</span></div>
           <div className="stat-item"><span className="stat-value">24h</span><span className="stat-label">Print & document turnaround</span></div>
-          <div className="stat-item"><span className="stat-value">3</span><span className="stat-label">Cities served: Mansa, Kabwe & Lusaka</span></div>
           <div className="stat-item"><span className="stat-value">24-72h</span><span className="stat-label">Design turnaround</span></div>
         </div>
       </section>
