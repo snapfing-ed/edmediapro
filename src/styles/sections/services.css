@@ -1,15 +1,20 @@
 /* src/styles/sections/services.css */
 /* Subpage Banner */
 .page-banner {
-  padding: 3.25rem 0 2.75rem;
+  padding: clamp(3.5rem, 7vw, 5.5rem) 0 clamp(3rem, 5vw, 4.5rem);
   background-color: var(--color-navy);
   color: var(--color-white);
+  border-bottom: 1px solid var(--on-navy-line);
 }
 
 .page-banner-inner {
   max-width: calc(var(--container-max) + 3rem);
   margin: 0 auto;
   padding-inline: 1.5rem;
+}
+
+.page-banner-inner > * {
+  max-width: 760px;
 }
 
 .page-banner .section-eyebrow {
@@ -27,6 +32,48 @@
   color: var(--on-navy-muted);
   font-size: 1.02rem;
   max-width: 68ch;
+  line-height: 1.7;
+}
+
+.page-banner .banner-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+.page-banner .btn-light,
+.page-banner .btn-outline-light {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  min-height: 44px;
+  padding: 0.75rem 1.15rem;
+  border: 1px solid var(--color-white);
+  border-radius: var(--radius-sm);
+  font-size: 0.9rem;
+  font-weight: 700;
+  transition: background-color var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.page-banner .btn-light {
+  color: var(--color-navy);
+  background: var(--color-white);
+}
+
+.page-banner .btn-light:hover {
+  background: var(--color-navy-tint);
+}
+
+.page-banner .btn-outline-light {
+  color: var(--color-white);
+  background: transparent;
+}
+
+.page-banner .btn-outline-light:hover {
+  color: var(--color-navy);
+  background: var(--color-white);
 }
 
 /* Strict 3-Column Equal-Height Service Grid */
@@ -173,6 +220,7 @@
   border-radius: var(--radius-md);
   box-shadow: var(--shadow-card);
   transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+  min-width: 0;
 }
 
 .service-pillar-card:hover {
@@ -311,6 +359,384 @@
   font-size: 0.8rem;
   font-weight: 600;
   color: var(--color-navy);
+}
+
+.pillar-card-actions {
+  display: grid;
+  gap: 0.6rem;
+  margin-top: auto;
+  padding-top: 0.35rem;
+}
+
+.pillar-card-actions .btn {
+  min-height: 44px;
+}
+
+/* Rate card */
+.rate-tabs {
+  display: flex;
+  gap: 0.55rem;
+  overflow-x: auto;
+  padding: 0.2rem 0 0.85rem;
+  margin-bottom: 1.5rem;
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-border-strong) transparent;
+}
+
+.rate-tab-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  flex: 0 0 auto;
+  min-height: 42px;
+  padding: 0.6rem 0.9rem;
+  color: var(--color-charcoal-body);
+  background: var(--color-white);
+  border: var(--border-subtle);
+  border-radius: var(--radius-full);
+  font-size: 0.84rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: color var(--transition-fast), background-color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.rate-tab-btn:hover,
+.rate-tab-btn.active {
+  color: var(--color-white);
+  background: var(--color-navy);
+  border-color: var(--color-navy);
+}
+
+.rate-tab-btn:focus-visible,
+.btn-rate-wa:focus-visible,
+.btn-rate-quote:focus-visible {
+  outline: 2px solid var(--color-navy);
+  outline-offset: 3px;
+}
+
+.rate-tables-stack {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.rate-table-card,
+.policy-card,
+.faq-card {
+  min-width: 0;
+  background: var(--color-white);
+  border: var(--border-subtle);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+}
+
+.rate-table-card {
+  overflow: hidden;
+}
+
+.rate-table-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.35rem 1.5rem;
+  border-bottom: var(--border-subtle);
+}
+
+.rate-table-header h3 {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  color: var(--color-navy);
+  font-size: 1.15rem;
+}
+
+.rate-table-header h3 i {
+  font-size: 0.95rem;
+}
+
+.rate-table-wrap {
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: thin;
+}
+
+.rate-table {
+  width: 100%;
+  min-width: 760px;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.rate-table th,
+.rate-table td {
+  padding: 0.95rem 1rem;
+  vertical-align: middle;
+  border-bottom: var(--border-subtle);
+}
+
+.rate-table th {
+  color: var(--color-charcoal-muted);
+  background: var(--color-canvas);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.045em;
+  text-transform: uppercase;
+}
+
+.rate-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.rate-table tbody tr:hover {
+  background: #fbfcfe;
+}
+
+.rate-cell-name {
+  width: 22%;
+  color: var(--color-charcoal);
+  font-size: 0.9rem;
+}
+
+.rate-cell-detail {
+  width: 39%;
+  color: var(--color-charcoal-body);
+  font-size: 0.85rem;
+  line-height: 1.55;
+}
+
+.rate-cell-price {
+  width: 16%;
+}
+
+.rate-cell-action {
+  width: 23%;
+}
+
+.rate-action-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.btn-rate-wa,
+.btn-rate-quote {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  min-height: 36px;
+  padding: 0.45rem 0.7rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.78rem;
+  font-weight: 700;
+  white-space: nowrap;
+  transition: background-color var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.btn-rate-wa {
+  color: var(--color-white);
+  background: var(--color-navy);
+  border: 1px solid var(--color-navy);
+}
+
+.btn-rate-wa:hover {
+  background: var(--color-navy-hover);
+}
+
+.btn-rate-quote {
+  color: var(--color-navy);
+  background: var(--color-white);
+  border: 1px solid var(--color-navy-border);
+}
+
+.btn-rate-quote:hover {
+  background: var(--color-navy-tint);
+  border-color: var(--color-navy);
+}
+
+.policy-grid,
+.faq-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+  margin-top: 1.5rem;
+}
+
+.policy-card,
+.faq-card {
+  padding: 1.4rem;
+}
+
+.policy-card h3 {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  margin-bottom: 0.9rem;
+  color: var(--color-navy);
+  font-size: 1rem;
+  line-height: 1.45;
+}
+
+.policy-card h3 i {
+  flex: 0 0 auto;
+  margin-top: 0.2rem;
+}
+
+.policy-card ul {
+  display: grid;
+  gap: 0.7rem;
+  color: var(--color-charcoal-body);
+  font-size: 0.87rem;
+  line-height: 1.6;
+}
+
+.policy-card strong {
+  color: var(--color-charcoal);
+}
+
+.faq-card h3 {
+  margin-bottom: 0.5rem;
+  color: var(--color-navy);
+  font-size: 1rem;
+  line-height: 1.45;
+}
+
+.faq-card p {
+  color: var(--color-charcoal-body);
+  font-size: 0.9rem;
+  line-height: 1.65;
+}
+
+.centre-info-item p {
+  overflow-wrap: anywhere;
+  line-height: 1.6;
+}
+
+.centre-info-item a:hover {
+  color: var(--color-navy);
+}
+
+@media (max-width: 760px) {
+  .policy-grid,
+  .faq-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .rate-table-header {
+    align-items: flex-start;
+    flex-direction: column;
+    padding: 1.15rem;
+  }
+
+  .rate-table th,
+  .rate-table td {
+    padding: 0.8rem;
+  }
+
+  .rate-table,
+  .rate-table tbody {
+    display: block;
+    width: 100%;
+    min-width: 0;
+  }
+
+  .rate-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  .rate-table tbody {
+    display: grid;
+    gap: 0.75rem;
+    padding: 0.75rem;
+    background: var(--color-canvas);
+  }
+
+  .rate-table tbody tr {
+    display: grid;
+    gap: 0;
+    padding: 0.25rem 0.85rem;
+    background: var(--color-white);
+    border: var(--border-subtle);
+    border-radius: var(--radius-sm);
+  }
+
+  .rate-table tbody tr:hover {
+    background: var(--color-white);
+  }
+
+  .rate-table tbody td {
+    display: grid;
+    grid-template-columns: minmax(5.5rem, 0.38fr) minmax(0, 1fr);
+    align-items: start;
+    gap: 0.75rem;
+    width: auto;
+    padding: 0.65rem 0;
+    border-bottom: var(--border-subtle);
+    font-size: 0.84rem;
+  }
+
+  .rate-table tbody td:last-child {
+    border-bottom: 0;
+  }
+
+  .rate-table tbody td::before {
+    content: attr(data-label);
+    color: var(--color-charcoal-muted);
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.035em;
+    line-height: 1.45;
+    text-transform: uppercase;
+  }
+
+  .rate-cell-name,
+  .rate-cell-detail,
+  .rate-cell-price,
+  .rate-cell-action {
+    width: auto;
+  }
+
+  .rate-action-group {
+    gap: 0.4rem;
+  }
+
+  .btn-rate-wa,
+  .btn-rate-quote {
+    min-height: 38px;
+    padding-inline: 0.65rem;
+  }
+}
+
+@media (max-width: 560px) {
+  .page-banner .banner-actions {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .page-banner .banner-actions .btn {
+    width: 100%;
+  }
+
+  .service-pillar-card,
+  .policy-card,
+  .faq-card {
+    padding: 1.2rem;
+  }
+
+  .centre-info-strip {
+    padding: 1.25rem;
+  }
 }
 
 .pillar-meta-row i {

@@ -142,7 +142,7 @@ export default function Services() {
                   {pillar.turnaround && <span className="service-turnaround">{pillar.turnaround}</span>}
                 </div>
 
-                <div className="rate-table-wrap">
+                <div className="rate-table-wrap" role="region" aria-label={`${pillar.title} rates`} tabIndex="0">
                   <table className="rate-table">
                     <thead>
                       <tr>
@@ -155,14 +155,14 @@ export default function Services() {
                     <tbody>
                       {(pillar.items || []).map((item, idx) => (
                         <tr key={idx}>
-                          <td className="rate-cell-name">
+                          <td className="rate-cell-name" data-label="Service">
                             <strong>{item.name}</strong>
                           </td>
-                          <td className="rate-cell-detail">{item.detail || 'Standard specification'}</td>
-                          <td className="rate-cell-price">
+                          <td className="rate-cell-detail" data-label="Details">{item.detail || 'Standard specification'}</td>
+                          <td className="rate-cell-price" data-label="Rate (ZMW)">
                             <span className="service-price">{item.price || 'Custom Quote'}</span>
                           </td>
-                          <td className="rate-cell-action">
+                          <td className="rate-cell-action" data-label="Order or inquire">
                             <div className="rate-action-group">
                               <a
                                 href={buildWhatsAppLink(item.name, item.price)}
